@@ -1,0 +1,8 @@
+bien,Global_active_power,Global_reactive_power,Voltage,Global_intensity,Sub_metering_1,Sub_metering_2,Sub_metering_3
+Global_active_power,1.0,0.3124,-0.3794,0.9994,0.4964,0.4402,0.6955
+Global_reactive_power,0.3124,1.0,-0.1475,0.3285,0.3286,0.2568,0.1035
+Voltage,-0.3794,-0.1475,1.0,-0.3928,-0.2077,-0.1629,-0.2773
+Global_intensity,0.9994,0.3285,-0.3928,1.0,0.5048,0.4475,0.6857
+Sub_metering_1,0.4964,0.3286,-0.2077,0.5048,1.0,0.1156,0.1953
+Sub_metering_2,0.4402,0.2568,-0.1629,0.4475,0.1156,1.0,0.1244
+Sub_metering_3,0.6955,0.1035,-0.2773,0.6857,0.1953,0.1244,1.0
