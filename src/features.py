@@ -16,9 +16,10 @@ tóm tắt mức tiêu thụ gần đây và độ biến động, chỉ dùng d
 dự báo. Các trường lịch có thể biết trước cho giờ cần dự báo. Cặp sin/cos biểu
 diễn liên tục chu kỳ trong ngày và chu kỳ trong năm; chẳng hạn 23 giờ gần với
 0 giờ. Cuối tuần được biểu diễn bằng cờ nhị phân vì đây là phân biệt giữa hai
-trạng thái. Cờ báo giá trị thiếu, nếu được tạo ở bước tiền xử lý sau này, cũng
-nên là nhị phân để mô hình nhận biết giá trị nào đã được điền thay cho quan
-sát bị thiếu.
+trạng thái. ``is_filled`` cho biết phép đo tại ``t`` đã được điền tiến;
+``ffill_is_missing`` được tạo từ ``Global_active_power_ffill.isna()`` trước
+khi điền trung vị để đánh dấu trạng thái còn thiếu. Hai cờ này cùng phân biệt
+số đo thật, số đo đã điền tiến và số đo còn thiếu.
 
 Không dùng mã hóa one-hot trong bộ tạo đặc trưng này: hai biến tuần hoàn chính
 được biểu diễn gọn bằng các cặp sin/cos, cuối tuần vốn đã là biến nhị phân,
@@ -42,6 +43,16 @@ import pandas as pd
 
 TARGET_COLUMN = "Global_active_power"
 TARGET_NAME = "target_t_plus_1"
+MEASUREMENT_COLUMNS = (
+    "Global_active_power",
+    "Global_reactive_power",
+    "Voltage",
+    "Global_intensity",
+    "Sub_metering_1",
+    "Sub_metering_2",
+    "Sub_metering_3",
+)
+FFILL_COLUMNS = {name: f"{name}_ffill" for name in MEASUREMENT_COLUMNS}
 LAG_HOURS = (1, 24, 168)
 ROLLING_HOURS = (3, 24, 168)
 
@@ -84,8 +95,23 @@ def _with_hourly_datetime_index(hourly: pd.DataFrame) -> pd.DataFrame:
 
     frame.index = index
     frame.index.name = "timestamp"
-    if TARGET_COLUMN not in frame.columns:
-        raise ValueError(f"Missing required target source column: {TARGET_COLUMN}")
+    required = {TARGET_COLUMN, "is_filled", *FFILL_COLUMNS.values()}
+    missing = sorted(required.difference(frame.columns))
+    if missing:
+        raise ValueError(f"Missing required hourly columns: {missing}")
+
+    # The shared missingness flag is valid only if all seven forward-filled
+    # measurement columns have the same remaining-NaN pattern.
+    shared_missing = pd.to_numeric(
+        frame[FFILL_COLUMNS[TARGET_COLUMN]], errors="coerce"
+    ).isna()
+    for column, ffill_column in FFILL_COLUMNS.items():
+        column_missing = pd.to_numeric(frame[ffill_column], errors="coerce").isna()
+        if not column_missing.equals(shared_missing):
+            raise ValueError(
+                "Forward-filled measurement columns must share one missingness "
+                f"pattern; {ffill_column} differs."
+            )
     return frame
 
 
@@ -99,21 +125,49 @@ def make_supervised_features(hourly: pd.DataFrame) -> pd.DataFrame:
 
     Missing feature values at the start of the series and around missing
     measurements are intentionally left as NaN for the later preprocessing
-    stage. The target is never filled.
+    stage. The label is taken from the raw target and is never filled.
     """
     frame = _with_hourly_datetime_index(hourly)
     target = pd.to_numeric(frame[TARGET_COLUMN], errors="coerce")
+    power_ffill = pd.to_numeric(frame[FFILL_COLUMNS[TARGET_COLUMN]], errors="coerce")
+    is_filled = pd.to_numeric(frame["is_filled"], errors="coerce")
+    if is_filled.isna().any() or not is_filled.isin((0, 1)).all():
+        raise ValueError("is_filled must contain only non-missing binary values 0 or 1.")
+    ffill_is_missing = power_ffill.isna()
+    if (is_filled.eq(1) & ffill_is_missing).any():
+        raise ValueError("A value cannot be both forward-filled and still missing.")
 
     features: dict[str, pd.Series] = {}
 
-    # The forecast origin is t: the last observed hour is the 1-hour lag.
+    # The 1-hour lag is the forward-filled measurement at t; 24h and 168h
+    # lags are the corresponding values at t-24 and t-168.
     lag_shifts = {1: 0, 24: 24, 168: 168}
     for lag in LAG_HOURS:
-        features[f"power_lag_{lag}h"] = target.shift(lag_shifts[lag])
+        features[f"power_lag_{lag}h"] = power_ffill.shift(lag_shifts[lag])
 
-    # The row is indexed by t, so a trailing window naturally ends at t.
+    # Add the other six measurements at t. Global_active_power at t is already
+    # represented by power_lag_1h, so it is not duplicated.
+    for column in MEASUREMENT_COLUMNS:
+        if column == TARGET_COLUMN:
+            continue
+        features[f"{column}_at_t"] = pd.to_numeric(
+            frame[FFILL_COLUMNS[column]], errors="coerce"
+        )
+
+    # These flags describe the input hour t. The missing-after-ffill flag must
+    # be created before the later fold-local median imputation.
+    features["is_filled"] = is_filled.astype("int8")
+    features["ffill_is_missing"] = ffill_is_missing.astype("int8")
+
+    # Optional coverage feature for partial hours, if supplied by Hân.
+    if "n_valid_min" in frame.columns:
+        features["n_valid_min_at_t"] = pd.to_numeric(
+            frame["n_valid_min"], errors="coerce"
+        )
+
+    # The row is indexed by t, so each trailing window ends at t.
     for window in ROLLING_HOURS:
-        rolling = target.rolling(
+        rolling = power_ffill.rolling(
             window=window,
             min_periods=window,
         )
@@ -151,9 +205,10 @@ def assert_no_future_leakage(
     """Assert that measurement-based inputs at t use no measurements after t.
 
     The check independently rebuilds every expected lag and trailing window
-    from the hourly target, checks that calendar values describe t+1, and
-    checks that the only label is the target shifted to t+1. It also rejects
-    undeclared columns, which could otherwise silently carry future data.
+    from the forward-filled hourly inputs, checks that current-hour values and
+    missingness flags are aligned to t, checks that calendar values describe
+    t+1, and checks that the label is the unfilled target shifted to t+1. It
+    also rejects undeclared columns, which could silently carry future data.
     Call this after ``make_supervised_features`` while developing the feature
     pipeline. These assertions verify temporal construction; train/test
     splitting and fold-local imputation/scaling are checked in the modeling
@@ -161,6 +216,8 @@ def assert_no_future_leakage(
     """
     frame = _with_hourly_datetime_index(hourly)
     target = pd.to_numeric(frame[TARGET_COLUMN], errors="coerce")
+    power_ffill = pd.to_numeric(frame[FFILL_COLUMNS[TARGET_COLUMN]], errors="coerce")
+    is_filled = pd.to_numeric(frame["is_filled"], errors="coerce")
     expected_index = frame.index
 
     assert supervised.index.equals(expected_index), (
@@ -170,6 +227,11 @@ def assert_no_future_leakage(
     expected_columns = {
         *(f"power_lag_{lag}h" for lag in LAG_HOURS),
         *(
+            f"{column}_at_t"
+            for column in MEASUREMENT_COLUMNS
+            if column != TARGET_COLUMN
+        ),
+        *(
             name
             for window in ROLLING_HOURS
             for name in (
@@ -177,6 +239,8 @@ def assert_no_future_leakage(
                 f"power_rolling_std_{window}h",
             )
         ),
+        "is_filled",
+        "ffill_is_missing",
         "hour",
         "day_of_week",
         "month",
@@ -187,6 +251,8 @@ def assert_no_future_leakage(
         "month_cos",
         TARGET_NAME,
     }
+    if "n_valid_min" in frame.columns:
+        expected_columns.add("n_valid_min_at_t")
     assert set(supervised.columns) == expected_columns, (
         "Unexpected/missing columns: review them for accidental future inputs."
     )
@@ -203,10 +269,28 @@ def assert_no_future_leakage(
 
     lag_shifts = {1: 0, 24: 24, 168: 168}
     for lag in LAG_HOURS:
-        assert_same_values(f"power_lag_{lag}h", target.shift(lag_shifts[lag]))
+        assert_same_values(
+            f"power_lag_{lag}h", power_ffill.shift(lag_shifts[lag])
+        )
+
+    for column in MEASUREMENT_COLUMNS:
+        if column == TARGET_COLUMN:
+            continue
+        assert_same_values(
+            f"{column}_at_t",
+            pd.to_numeric(frame[FFILL_COLUMNS[column]], errors="coerce"),
+        )
+
+    assert_same_values("is_filled", is_filled.astype("int8"))
+    assert_same_values("ffill_is_missing", power_ffill.isna().astype("int8"))
+    if "n_valid_min" in frame.columns:
+        assert_same_values(
+            "n_valid_min_at_t",
+            pd.to_numeric(frame["n_valid_min"], errors="coerce"),
+        )
 
     for window in ROLLING_HOURS:
-        rolling = target.rolling(window=window, min_periods=window)
+        rolling = power_ffill.rolling(window=window, min_periods=window)
         assert_same_values(f"power_rolling_mean_{window}h", rolling.mean())
         assert_same_values(f"power_rolling_std_{window}h", rolling.std())
 
