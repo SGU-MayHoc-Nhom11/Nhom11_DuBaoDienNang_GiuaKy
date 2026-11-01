@@ -1,4 +1,4 @@
-# Câu gợi ý nhận xét EDA (số liệu tự điền từ notebook 02_eda)
+# Nhận xét EDA (số liệu tự điền từ notebook 02_eda)
 
 - **[Phân bố]** Công suất trung bình theo giờ có trung bình 1,092 kW, trung vị 0,803 kW, độ lệch chuẩn 0,898 kW; giá trị nhỏ nhất 0,124 kW và lớn nhất 6,561 kW. Độ lệch (skewness) bằng 1,30, phân bố lệch phải: phần lớn các giờ tiêu thụ thấp, thỉnh thoảng có giờ tiêu thụ cao.
 - **[RQ1-giờ]** Công suất trung bình cao nhất lúc 20h (1,899 kW) và thấp nhất lúc 4h (0,444 kW), gấp 4,3 lần. Đỉnh trong khung 5h–12h là lúc 7h (1,502 kW); đỉnh trong khung 17h–23h là lúc 20h (1,899 kW).
