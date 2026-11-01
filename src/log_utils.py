@@ -8,6 +8,7 @@ from __future__ import annotations
 from datetime import date
 from pathlib import Path
 
+import pandas as pd
 from openpyxl import load_workbook
 
 COLS = ["ID", "Ngày", "Người chạy", "Mô hình", "Bộ đặc trưng", "Cách chia dữ liệu",
@@ -47,3 +48,11 @@ def log_run(path, *, nguoi, mo_hinh, bo_dac_trung, cach_chia, tham_so,
         ws.cell(row=r, column=c, value=v)
     wb.save(path)
     return exp_id
+
+
+def read_log(path) -> pd.DataFrame:
+    """Doc cac dong da ghi (bo dong vi du EXP-000) thanh DataFrame, de kiem tra trung / doi chieu so lieu."""
+    ws = load_workbook(path, data_only=True)["Experiment_Log"]
+    rows = [[c.value for c in row[:len(COLS)]] for row in ws.iter_rows(min_row=3)]
+    df = pd.DataFrame(rows, columns=COLS)
+    return df[df["ID"].notna() & (df["ID"] != "")].reset_index(drop=True)
