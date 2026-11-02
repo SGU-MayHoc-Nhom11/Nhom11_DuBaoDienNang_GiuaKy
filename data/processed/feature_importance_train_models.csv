@@ -1,0 +1,53 @@
+﻿model,importance_type,feature,importance,rank
+Random Forest,impurity,power_lag_1h,0.0905493530048473,2
+Random Forest,impurity,power_lag_24h,0.022335278386828045,14
+Random Forest,impurity,power_lag_168h,0.026055508292303336,9
+Random Forest,impurity,Global_reactive_power_at_t,0.023927575597266784,10
+Random Forest,impurity,Voltage_at_t,0.02308956866085298,13
+Random Forest,impurity,Global_intensity_at_t,0.47119780782187376,1
+Random Forest,impurity,Sub_metering_1_at_t,0.013842862465372993,18
+Random Forest,impurity,Sub_metering_2_at_t,0.02659917246700808,7
+Random Forest,impurity,Sub_metering_3_at_t,0.03408208099266533,4
+Random Forest,impurity,is_filled,5.908400312019648e-07,26
+Random Forest,impurity,ffill_is_missing,5.298767585397999e-05,25
+Random Forest,impurity,n_valid_min_at_t,0.00024275263859958678,24
+Random Forest,impurity,power_rolling_mean_3h,0.026513150221468565,8
+Random Forest,impurity,power_rolling_std_3h,0.023236526239257028,12
+Random Forest,impurity,power_rolling_mean_24h,0.02331000328541606,11
+Random Forest,impurity,power_rolling_std_24h,0.020579691545069403,16
+Random Forest,impurity,power_rolling_mean_168h,0.022161690590628936,15
+Random Forest,impurity,power_rolling_std_168h,0.019917588741141082,17
+Random Forest,impurity,hour,0.038922344046067245,3
+Random Forest,impurity,day_of_week,0.012005483971284387,19
+Random Forest,impurity,month,0.007005846292650818,21
+Random Forest,impurity,is_weekend,0.0031827400864114052,23
+Random Forest,impurity,hour_sin,0.029089061113906745,5
+Random Forest,impurity,hour_cos,0.026851976784749505,6
+Random Forest,impurity,month_sin,0.006309429036486432,22
+Random Forest,impurity,month_cos,0.008938929201959002,20
+XGBoost (selected CV-Train),gain (XGBoost estimator default),power_lag_1h,0.07823360711336136,2
+XGBoost (selected CV-Train),gain (XGBoost estimator default),power_lag_24h,0.005816441494971514,23
+XGBoost (selected CV-Train),gain (XGBoost estimator default),power_lag_168h,0.007771560922265053,16
+XGBoost (selected CV-Train),gain (XGBoost estimator default),Global_reactive_power_at_t,0.006927298381924629,18
+XGBoost (selected CV-Train),gain (XGBoost estimator default),Voltage_at_t,0.006608242634683847,20
+XGBoost (selected CV-Train),gain (XGBoost estimator default),Global_intensity_at_t,0.6203364133834839,1
+XGBoost (selected CV-Train),gain (XGBoost estimator default),Sub_metering_1_at_t,0.01355907041579485,9
+XGBoost (selected CV-Train),gain (XGBoost estimator default),Sub_metering_2_at_t,0.011365164071321487,11
+XGBoost (selected CV-Train),gain (XGBoost estimator default),Sub_metering_3_at_t,0.016559671610593796,7
+XGBoost (selected CV-Train),gain (XGBoost estimator default),is_filled,0.0,25
+XGBoost (selected CV-Train),gain (XGBoost estimator default),ffill_is_missing,0.004237942397594452,24
+XGBoost (selected CV-Train),gain (XGBoost estimator default),n_valid_min_at_t,0.006143845617771149,22
+XGBoost (selected CV-Train),gain (XGBoost estimator default),power_rolling_mean_3h,0.010186588391661644,13
+XGBoost (selected CV-Train),gain (XGBoost estimator default),power_rolling_std_3h,0.007140748202800751,17
+XGBoost (selected CV-Train),gain (XGBoost estimator default),power_rolling_mean_24h,0.009696668945252895,14
+XGBoost (selected CV-Train),gain (XGBoost estimator default),power_rolling_std_24h,0.009344831109046936,15
+XGBoost (selected CV-Train),gain (XGBoost estimator default),power_rolling_mean_168h,0.011171269230544567,12
+XGBoost (selected CV-Train),gain (XGBoost estimator default),power_rolling_std_168h,0.012183960527181625,10
+XGBoost (selected CV-Train),gain (XGBoost estimator default),hour,0.03495102375745773,4
+XGBoost (selected CV-Train),gain (XGBoost estimator default),day_of_week,0.01513246726244688,8
+XGBoost (selected CV-Train),gain (XGBoost estimator default),month,0.006765230093151331,19
+XGBoost (selected CV-Train),gain (XGBoost estimator default),is_weekend,0.0,26
+XGBoost (selected CV-Train),gain (XGBoost estimator default),hour_sin,0.03405161574482918,5
+XGBoost (selected CV-Train),gain (XGBoost estimator default),hour_cos,0.04391403868794441,3
+XGBoost (selected CV-Train),gain (XGBoost estimator default),month_sin,0.006365015637129545,21
+XGBoost (selected CV-Train),gain (XGBoost estimator default),month_cos,0.021537290886044502,6
