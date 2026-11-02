@@ -6,6 +6,8 @@ Chon/tinh chinh mo hinh bang TimeSeriesSplit TRONG Train; Test chi chay 1 lan.
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 import pandas as pd
 from sklearn.model_selection import TimeSeriesSplit
 
@@ -14,6 +16,10 @@ TRAIN_END = "2009-11-30 23:59:59"
 TEST_START = "2009-12-01 00:00:00"
 TEST_END = "2010-11-30 23:59:59"
 N_SPLITS = 5  # TimeSeriesSplit 5 fold
+TIME_COL = "forecast_origin"   # cot thoi gian trong features.csv (gio t)
+TARGET = "target_t_plus_1"     # nhan = cong suat gio t+1 (chua dien)
+WARMUP_ROWS = 168              # dong dau chuoi thieu lag/rolling 168h
+NAIVE_COLS = ["naive_t1", "naive_t24"]  # cot phu tro, KHONG phai dac trung
 
 
 def time_split(df: pd.DataFrame, time_col: str | None = None):
@@ -59,3 +65,31 @@ def split_summary(train: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame:
 def get_cv(n_splits: int = N_SPLITS) -> TimeSeriesSplit:
     """TimeSeriesSplit dung chung cho moi nguoi (chi dung tren Train)."""
     return TimeSeriesSplit(n_splits=n_splits)
+
+
+def load_model_data(path, drop_naive_na: bool = True) -> pd.DataFrame:
+    """Doc features.csv va ap QUY TAC LOC DONG DUNG CHUNG cho MOI mo hinh (baseline, RF, XGBoost).
+
+    Quy tac (de so sanh cong bang, cung tap dong cho moi mo hinh):
+      1. Bo 168 dong dau chuoi (khong du lich su lag/rolling 168h).
+      2. Bo dong co nhan t+1 bi thieu (nhan khong duoc dien).
+      3. Neu drop_naive_na=True: bo dong khong tinh duoc Naive t-1 / t-24
+         (de baseline va mo hinh duoc cham tren CUNG tap dong).
+    Cot Naive duoc tao TRUOC khi bo dong (dich theo thoi gian, freq='h'), chi dung du lieu qua khu.
+    Tra ve DataFrame co DatetimeIndex; cot dac trung = moi cot khac TARGET va NAIVE_COLS.
+    """
+    df = pd.read_csv(Path(path), parse_dates=[TIME_COL]).set_index(TIME_COL).sort_index()
+    assert df.index.is_unique, "Co moc thoi gian trung"
+    # nhan cua dong t la P(t+1) => P(t) = nhan cua dong t-1 ; P(t-23) = nhan cua dong t-24
+    df["naive_t1"] = df[TARGET].shift(1, freq="h").reindex(df.index)
+    df["naive_t24"] = df[TARGET].shift(24, freq="h").reindex(df.index)
+    df = df.iloc[WARMUP_ROWS:]
+    keep = df[TARGET].notna()
+    if drop_naive_na:
+        keep &= df[NAIVE_COLS].notna().all(axis=1)
+    return df[keep]
+
+
+def feature_columns(df: pd.DataFrame) -> list:
+    """Danh sach cot dac trung (loai nhan va cot Naive)."""
+    return [c for c in df.columns if c not in [TARGET] + NAIVE_COLS]
