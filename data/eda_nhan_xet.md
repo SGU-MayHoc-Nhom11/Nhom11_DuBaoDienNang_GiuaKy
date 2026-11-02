@@ -1,0 +1,25 @@
+# Nhận xét EDA (số liệu tự điền từ notebook 02_eda)
+
+- **[Phân bố]** Công suất trung bình theo giờ có trung bình 1,092 kW, trung vị 0,803 kW, độ lệch chuẩn 0,898 kW; giá trị nhỏ nhất 0,124 kW và lớn nhất 6,561 kW. Độ lệch (skewness) bằng 1,30, phân bố lệch phải: phần lớn các giờ tiêu thụ thấp, thỉnh thoảng có giờ tiêu thụ cao.
+- **[RQ1-giờ]** Công suất trung bình cao nhất lúc 20h (1,899 kW) và thấp nhất lúc 4h (0,444 kW), gấp 4,3 lần. Đỉnh trong khung 5h–12h là lúc 7h (1,502 kW); đỉnh trong khung 17h–23h là lúc 20h (1,899 kW).
+- **[RQ1-cuối tuần]** Trung bình cả ngày: ngày thường 1,035 kW, cuối tuần 1,234 kW; cuối tuần cao hơn ngày thường 19,2%.
+- **[RQ1-cuối tuần]** Chênh lệch giữa cuối tuần và ngày thường lớn nhất lúc 7h: cuối tuần thấp hơn 0,754 kW (0,961 so với 1,715 kW).
+- **[RQ1-thứ]** Thứ có công suất trung bình cao nhất là T7 (1,248 kW), thấp nhất là T5 (0,982 kW); chênh nhau 27,2%.
+- **[RQ1-mùa]** Tháng có công suất trung bình cao nhất là tháng 12 (1,490 kW), thấp nhất là tháng 8 (0,573 kW).
+- **[RQ1-mùa]** Trung bình theo mùa: Xuân 1,103 kW; Hè 0,727 kW; Thu 1,135 kW; Đông 1,418 kW. Mùa cao nhất là Đông, thấp nhất là Hè, chênh nhau 95,1%.
+- **[RQ1-mùa]** Giữa mùa Đông và mùa Hè, chênh lệch theo giờ lớn nhất lúc 20h (Đông 2,493 kW, Hè 1,000 kW).
+- **[RQ1-xu hướng]** Trung bình theo năm vận hành (tháng 12 đến tháng 11): năm 1 1,106 kW; năm 2 1,102 kW; năm 3 1,071 kW; năm 4 1,088 kW. Năm 4 so với năm 1: thấp hơn 1,6%.
+- **[RQ1-xu hướng]** Có 2 tháng đo được dưới 90% số giờ (cần thận trọng khi đọc giá trị các tháng này): 08/2010, 09/2010.
+- **[RQ1-chu kỳ]** Hệ số tự tương quan tại độ trễ 1 giờ là 0,713; tại 12 giờ là 0,239; tại 24 giờ là 0,436; tại 48 giờ là 0,401; tại 168 giờ là 0,461.
+- **[RQ1-chu kỳ]** Các đỉnh tự tương quan cao nhất (không kể độ trễ 1) xuất hiện tại độ trễ: 168 giờ (0,461), 24 giờ (0,436), 72 giờ (0,412), 96 giờ (0,403), 48 giờ (0,401), 144 giờ (0,397).
+- **[RQ1-công tơ phụ]** Sub_metering_1 đạt trung bình cao nhất lúc 21h (169,2 Wh/giờ), thấp nhất lúc 5h (2,1 Wh/giờ).
+- **[RQ1-công tơ phụ]** Sub_metering_2 đạt trung bình cao nhất lúc 14h (148,5 Wh/giờ), thấp nhất lúc 5h (18,9 Wh/giờ).
+- **[RQ1-công tơ phụ]** Sub_metering_3 đạt trung bình cao nhất lúc 8h (759,5 Wh/giờ), thấp nhất lúc 3h (101,5 Wh/giờ).
+- **[RQ2]** Voltage: Pearson r = -0,379 (mức yếu); Spearman ρ = -0,342 (mức yếu).
+- **[RQ2]** Global_intensity: Pearson r = 0,999 (mức mạnh); Spearman ρ = 0,998 (mức mạnh).
+- **[RQ2]** Sub_metering_1: Pearson r = 0,496 (mức trung bình); Spearman ρ = 0,442 (mức trung bình).
+- **[RQ2]** Sub_metering_2: Pearson r = 0,440 (mức trung bình); Spearman ρ = 0,188 (mức rất yếu). Hai hệ số chênh nhau trên 0,1: quan hệ có thể phi tuyến hoặc chịu ảnh hưởng của giá trị cực đoan.
+- **[RQ2]** Sub_metering_3: Pearson r = 0,696 (mức trung bình); Spearman ρ = 0,694 (mức trung bình).
+- **[RQ2-công tơ phụ]** Tỷ lệ điện năng ba công tơ phụ ghi nhận so với tổng điện năng cả hộ: Sub_metering_1 6,2%; Sub_metering_2 7,1%; Sub_metering_3 35,5%; phần còn lại không qua công tơ phụ nào chiếm 51,2%.
+- **[RQ2-tương quan trễ]** Tương quan Pearson giữa công suất giờ t+1 và biến tại giờ t, xếp từ cao xuống thấp: Global_intensity 0,714; Global_active_power 0,713; Sub_metering_3 0,455; Sub_metering_1 0,297; Voltage -0,288; Sub_metering_2 0,251; Global_reactive_power 0,238.
+- **[RQ2-so sánh]** So sánh với tương quan cùng giờ: Global_intensity cùng giờ có r = 0,999, còn Global_intensity giờ t với công suất giờ t+1 có r = 0,714.
