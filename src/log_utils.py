@@ -1,8 +1,3 @@
-"""Ghi 1 lan chay vao logs/experiment_log.xlsx (Nhom 11).
-
-Dung: log_run(path, id=..., nguoi='Linh', mo_hinh='Linear Regression', ...)
-Tu dong tim dong trong dau tien (tu dong 3) va giu nguyen dinh dang san co.
-"""
 from __future__ import annotations
 
 from datetime import date
@@ -17,7 +12,7 @@ VALID_EVAL = {"CV-Train", "Train", "Test"}
 
 
 def _next_row(ws) -> int:
-    r = 3  # dong 1 = header, dong 2 = vi du EXP-000
+    r = 2  # dong 1 = header; dong EXP-000 (vi du) da xoa nen du lieu bat dau tu dong 2
     while ws.cell(row=r, column=1).value not in (None, ""):
         r += 1
     return r
@@ -53,6 +48,35 @@ def log_run(path, *, nguoi, mo_hinh, bo_dac_trung, cach_chia, tham_so,
 def read_log(path) -> pd.DataFrame:
     """Doc cac dong da ghi (bo dong vi du EXP-000) thanh DataFrame, de kiem tra trung / doi chieu so lieu."""
     ws = load_workbook(path, data_only=True)["Experiment_Log"]
-    rows = [[c.value for c in row[:len(COLS)]] for row in ws.iter_rows(min_row=3)]
+    rows = [[c.value for c in row[:len(COLS)]] for row in ws.iter_rows(min_row=2)]
     df = pd.DataFrame(rows, columns=COLS)
-    return df[df["ID"].notna() & (df["ID"] != "")].reset_index(drop=True)
+    df = df[df["ID"].notna() & (df["ID"] != "")]
+    return df[df["ID"] != "EXP-000"].reset_index(drop=True)  # EXP-000 = dong vi du
+
+
+def validate_log(path) -> pd.DataFrame:
+    """Kiem tra log truoc khi hop nhat. In canh bao, tra ve bang cac dong co van de."""
+    df = read_log(path)
+    issues = []
+    def add(i, msg): issues.append({"ID": df.loc[i, "ID"], "Van de": msg})
+    ids = df["ID"].tolist()
+    for i, v in enumerate(ids):
+        if ids.count(v) > 1: add(i, "ID trung")
+    nums = [int(x.split("-")[1]) for x in ids if str(x).startswith("EXP-")]
+    if nums != sorted(nums) or (nums and nums != list(range(nums[0], nums[0] + len(nums)))):
+        issues.append({"ID": "-", "Van de": "ID khong lien tuc/khong tang dan"})
+    key = ["Mô hình", "Bộ đặc trưng", "Tham số", "Tập đánh giá", "RMSE", "MAE", "R²"]
+    for i in df[df.duplicated(key, keep="first")].index: add(i, "Trung noi dung voi dong truoc (chay lai bi ghi 2 lan?)")
+    for i, r in df.iterrows():
+        if r["Tập đánh giá"] not in VALID_EVAL: add(i, f"Tap danh gia sai: {r['Tập đánh giá']}")
+        if any(pd.isna(r[c]) for c in ["RMSE", "MAE", "R²", "Người chạy", "Mô hình", "Tham số"]): add(i, "Thieu o bat buoc")
+        if "random_state" not in str(r["Tham số"]) and not str(r["Mô hình"]).startswith("Naive"):
+            add(i, "Tham so thieu random_state=42")
+        if "TODO" in str(r["Nhận xét"]) or not str(r["Nhận xét"]).strip(): add(i, "Nhan xet con TODO/trong")
+        if pd.notna(r["RMSE"]) and pd.notna(r["MAE"]) and r["MAE"] > r["RMSE"]: add(i, "MAE > RMSE (vo ly)")
+    test = df[df["Tập đánh giá"] == "Test"]
+    for m, g in test.groupby("Mô hình"):
+        if len(g) > 1: issues.append({"ID": ", ".join(g["ID"]), "Van de": f"{m}: Test chay {len(g)} lan (chi duoc 1 lan)"})
+    out = pd.DataFrame(issues, columns=["ID", "Van de"])
+    print("Log OK" if out.empty else f"Co {len(out)} van de:"); 
+    return out
