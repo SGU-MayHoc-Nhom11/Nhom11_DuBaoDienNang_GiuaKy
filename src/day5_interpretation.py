@@ -76,10 +76,10 @@ def _draw_pipeline() -> None:
     boxes = [
         ("Hourly source", "data/processed/\nhourly_clean.csv\n\nContinuous hourly grid;\nobservations and missing flags", "#f1f1f1"),
         ("Feature construction", "src/features.py\n\nMeasurements through t;\ncalendar for t+1;\nlabel = Global_active_power(t+1)", "#f1f1f1"),
-        ("Chronological split", "src/modeling.py\n& src/split.py\n\nTrain: target Dec 2006–Nov 2009\nTest: target Dec 2009–Nov 2010", "#f1f1f1"),
+        ("Common rows + split", "src/split.py\n\nDrop 168 warm-up rows, missing labels\nand rows without Naive t-1/t-24\nSplit by label timestamp t+1", "#f1f1f1"),
         ("Train-only modeling", "Median imputer inside each fold\nStandardScaler for Linear Regression\nTimeSeriesSplit 5-fold;\nXGBoost selected by CV-Train RMSE", "#e5e5e5"),
         ("Frozen model", "models/\nxgboost_best_train_cv.joblib\n\nSelected configuration is fixed;\nno further tuning", "#e5e5e5"),
-        ("One-time Test evaluation", "Predict observed Test labels once\nsrc/evaluate.py: RMSE, MAE, R²\n\nResult recorded as Test in\nNhung's standalone log", "#dcdcdc"),
+        ("One-time Test evaluation", "Predict the shared Test rows once\nsrc/evaluate.py: RMSE, MAE, R²\n\nResult recorded in\nlogs/experiment_log.xlsx", "#dcdcdc"),
     ]
     x0, gap, width, y, height = 0.02, 0.014, 0.145, 0.33, 0.48
     for i, (title, body, color) in enumerate(boxes):

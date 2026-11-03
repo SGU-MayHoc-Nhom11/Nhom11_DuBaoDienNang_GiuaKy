@@ -23,7 +23,11 @@ NAIVE_COLS = ["naive_t1", "naive_t24"]  # cot phu tro, KHONG phai dac trung
 
 
 def time_split(df: pd.DataFrame, time_col: str | None = None):
-    """Tra ve (train, test). `df` co DatetimeIndex, hoac chi dinh `time_col`."""
+    """Tra ve (train, test), chia theo thoi diem cua nhan t+1.
+
+    Chi so van la gio goc t; moc phan tap duoc tinh tu index + mot gio de
+    Train/Test dung chuan quy uoc cua nhom.
+    """
     d = df.copy()
     if time_col is not None:
         d[time_col] = pd.to_datetime(d[time_col])
@@ -32,8 +36,11 @@ def time_split(df: pd.DataFrame, time_col: str | None = None):
         raise TypeError("Can DatetimeIndex hoac truyen time_col")
     d = d.sort_index()
 
-    train = d.loc[TRAIN_START:TRAIN_END]
-    test = d.loc[TEST_START:TEST_END]
+    label_time = d.index + pd.Timedelta(hours=1)
+    train_mask = (label_time >= pd.Timestamp(TRAIN_START)) & (label_time <= pd.Timestamp(TRAIN_END))
+    test_mask = (label_time >= pd.Timestamp(TEST_START)) & (label_time <= pd.Timestamp(TEST_END))
+    train = d.loc[train_mask]
+    test = d.loc[test_mask]
     check_no_overlap(train, test)
     return train, test
 
@@ -56,8 +63,8 @@ def split_summary(train: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame:
             "Tap": name,
             "So mau": len(d),
             "Ty le (%)": round(100 * len(d) / n, 2),
-            "Bat dau": d.index.min(),
-            "Ket thuc": d.index.max(),
+            "Bat dau": d.index.min() + pd.Timedelta(hours=1),
+            "Ket thuc": d.index.max() + pd.Timedelta(hours=1),
         })
     return pd.DataFrame(rows)
 
@@ -67,8 +74,8 @@ def get_cv(n_splits: int = N_SPLITS) -> TimeSeriesSplit:
     return TimeSeriesSplit(n_splits=n_splits)
 
 
-def load_model_data(path, drop_naive_na: bool = True) -> pd.DataFrame:
-    """Doc features.csv va ap QUY TAC LOC DONG DUNG CHUNG cho MOI mo hinh (baseline, RF, XGBoost).
+def prepare_model_data(features: pd.DataFrame, drop_naive_na: bool = True) -> pd.DataFrame:
+    """Apply the shared model-row filter to a features table in memory.
 
     Quy tac (de so sanh cong bang, cung tap dong cho moi mo hinh):
       1. Bo 168 dong dau chuoi (khong du lich su lag/rolling 168h).
@@ -78,8 +85,16 @@ def load_model_data(path, drop_naive_na: bool = True) -> pd.DataFrame:
     Cot Naive duoc tao TRUOC khi bo dong (dich theo thoi gian, freq='h'), chi dung du lieu qua khu.
     Tra ve DataFrame co DatetimeIndex; cot dac trung = moi cot khac TARGET va NAIVE_COLS.
     """
-    df = pd.read_csv(Path(path), parse_dates=[TIME_COL]).set_index(TIME_COL).sort_index()
+    df = features.copy()
+    if TIME_COL in df.columns:
+        df[TIME_COL] = pd.to_datetime(df[TIME_COL])
+        df = df.set_index(TIME_COL)
+    if not isinstance(df.index, pd.DatetimeIndex):
+        raise TypeError(f"Can DatetimeIndex hoac cot {TIME_COL!r}")
+    df = df.sort_index()
     assert df.index.is_unique, "Co moc thoi gian trung"
+    if TARGET not in df.columns:
+        raise ValueError(f"Thieu cot nhan {TARGET!r}")
     # nhan cua dong t la P(t+1) => P(t) = nhan cua dong t-1 ; P(t-23) = nhan cua dong t-24
     df["naive_t1"] = df[TARGET].shift(1, freq="h").reindex(df.index)
     df["naive_t24"] = df[TARGET].shift(24, freq="h").reindex(df.index)
@@ -87,7 +102,13 @@ def load_model_data(path, drop_naive_na: bool = True) -> pd.DataFrame:
     keep = df[TARGET].notna()
     if drop_naive_na:
         keep &= df[NAIVE_COLS].notna().all(axis=1)
-    return df[keep]
+    return df.loc[keep]
+
+
+def load_model_data(path, drop_naive_na: bool = True) -> pd.DataFrame:
+    """Doc features.csv va ap dung bo loc dong chung cho tat ca mo hinh."""
+    df = pd.read_csv(Path(path), parse_dates=[TIME_COL])
+    return prepare_model_data(df, drop_naive_na=drop_naive_na)
 
 
 def feature_columns(df: pd.DataFrame) -> list:

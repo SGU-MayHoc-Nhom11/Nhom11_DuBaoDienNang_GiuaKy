@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import date
 from pathlib import Path
+import os
 
 import pandas as pd
 from openpyxl import load_workbook
@@ -12,10 +13,14 @@ VALID_EVAL = {"CV-Train", "Train", "Test"}
 
 
 def _next_row(ws) -> int:
-    r = 2  # dong 1 = header; dong EXP-000 (vi du) da xoa nen du lieu bat dau tu dong 2
-    while ws.cell(row=r, column=1).value not in (None, ""):
-        r += 1
-    return r
+    # Append after the last recorded ID. The workbook may contain formatted
+    # blank rows, so stopping at the first gap can put newer IDs before older ones.
+    populated = [
+        row
+        for row in range(2, ws.max_row + 1)
+        if ws.cell(row=row, column=1).value not in (None, "")
+    ]
+    return max(populated, default=1) + 1
 
 
 def next_id(path) -> str:
@@ -41,7 +46,14 @@ def log_run(path, *, nguoi, mo_hinh, bo_dac_trung, cach_chia, tham_so,
             str(tham_so), tap_danh_gia, rmse, mae, r2, thoi_gian_s, nhan_xet]
     for c, v in enumerate(vals, 1):
         ws.cell(row=r, column=c, value=v)
-    wb.save(path)
+    # Save beside the workbook, then replace it in one operation. This avoids
+    # leaving the shared log truncated if OneDrive briefly locks the target.
+    temp_path = path.with_name(f"{path.stem}.{exp_id}.tmp{path.suffix}")
+    try:
+        wb.save(temp_path)
+        os.replace(temp_path, path)
+    finally:
+        temp_path.unlink(missing_ok=True)
     return exp_id
 
 

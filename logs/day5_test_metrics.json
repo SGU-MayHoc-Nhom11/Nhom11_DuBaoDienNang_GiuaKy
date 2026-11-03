@@ -1,28 +1,23 @@
 {
-  "project": "Nhung Day 5",
+  "project": "Nhung Day 5 shared-row comparison",
   "test_start": "2009-12-01 00:00:00",
   "test_end_exclusive": "2010-12-01 00:00:00",
+  "common_rows": 33817,
+  "train_rows": 25545,
+  "test_rows": 8272,
+  "warmup_rows_removed": 168,
+  "split_basis": "target timestamp t+1",
   "results": {
-    "XGBoost tối ưu": {
-      "model": "XGBoost tối ưu",
-      "evaluation_set": "Test",
-      "rmse": 0.4737,
-      "mae": 0.3287,
-      "r2": 0.6511,
-      "n_test": 8368,
-      "elapsed_seconds": 0.0362,
-      "record_id": "EXP-004",
-      "note": "Số liệu lấy nguyên từ lần Test đã chạy và ghi trước đó; không chạy predict XGBoost lại."
-    },
     "Naive t-1": {
       "model": "Naive t-1",
       "evaluation_set": "Test",
-      "rmse": 0.6272,
-      "mae": 0.4148,
-      "r2": 0.3881,
-      "n_test": 8364,
+      "rmse": 0.6282,
+      "mae": 0.4156,
+      "r2": 0.3884,
+      "n_test": 8272,
       "elapsed_seconds": 0.0,
-      "note": "Baseline dịch nhãn theo thời gian 1 giờ; chỉ chấm các dòng có dự báo khả dụng."
+      "record_id": "EXP-018",
+      "note": "Shared rows after removing warm-up, missing labels, and unavailable Naive lags."
     },
     "Naive t-24": {
       "model": "Naive t-24",
@@ -32,32 +27,41 @@
       "r2": -0.0964,
       "n_test": 8272,
       "elapsed_seconds": 0.0,
-      "note": "Baseline dịch nhãn theo thời gian 24 giờ; chỉ chấm các dòng có dự báo khả dụng."
+      "record_id": "EXP-019",
+      "note": "Shared rows after removing warm-up, missing labels, and unavailable Naive lags."
     },
     "Linear Regression": {
       "model": "Linear Regression",
       "evaluation_set": "Test",
-      "rmse": 0.5463,
-      "mae": 0.3936,
+      "rmse": 0.5471,
+      "mae": 0.3941,
       "r2": 0.5361,
-      "n_test": 8368,
-      "elapsed_seconds": 0.316,
-      "note": "Pipeline median imputer + StandardScaler + LinearRegression fit trên Train; không tuning."
+      "n_test": 8272,
+      "elapsed_seconds": 0.010664200002793223,
+      "record_id": "EXP-020",
+      "note": "Shared rows after removing warm-up, missing labels, and unavailable Naive lags."
     },
     "Random Forest mặc định": {
       "model": "Random Forest mặc định",
       "evaluation_set": "Test",
-      "rmse": 0.4837,
-      "mae": 0.3361,
-      "r2": 0.6362,
-      "n_test": 8368,
-      "elapsed_seconds": 0.4868,
-      "note": "Dùng pipeline Random Forest đã fit trên Train ở Day 4; không fit lại, không tuning."
+      "rmse": 0.4841,
+      "mae": 0.3365,
+      "r2": 0.6367,
+      "n_test": 8272,
+      "elapsed_seconds": 0.39130640000803396,
+      "record_id": "EXP-021",
+      "note": "Shared rows after removing warm-up, missing labels, and unavailable Naive lags."
+    },
+    "XGBoost tối ưu": {
+      "model": "XGBoost tối ưu",
+      "evaluation_set": "Test",
+      "rmse": 0.475,
+      "mae": 0.3292,
+      "r2": 0.6504,
+      "n_test": 8272,
+      "elapsed_seconds": 0.023059300030581653,
+      "record_id": "EXP-022",
+      "note": "Shared rows after removing warm-up, missing labels, and unavailable Naive lags."
     }
-  },
-  "n_test_candidate_rows": 8662,
-  "n_test_observed_labels": 8368,
-  "test_observed_target_time_start": "2009-12-01 00:00:00",
-  "test_observed_target_time_end": "2010-11-26 20:00:00",
-  "train_observed_rows": 25788
+  }
 }
