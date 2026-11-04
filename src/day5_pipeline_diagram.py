@@ -9,7 +9,7 @@ boxes=[
 ("2. Tạo đặc trưng", "src/features.py\nnotebooks/03_features.ipynb\n\nĐo lường đến giờ t; lịch cho t+1\nX(t), y = Global_active_power(t+1)\nĐầu ra: data/processed/features.csv", "#F2F2F2"),
 ("3. Lọc dòng + chia", "src/split.py: load_model_data()\ntime_split()\n\nBỏ 168 dòng warm-up, nhãn thiếu\nvà dòng thiếu Naive t−1/t−24\nChia theo thời điểm nhãn t+1", "#FFFFFF"),
 ("4. Huấn luyện/chốt trên Train", "notebooks/04_baseline.ipynb\nnotebooks/05_models.ipynb\nsrc/modeling.py\n\nNaive t−1/t−24; LR median + scaler\nRF mặc định; XGB chọn theo RMSE CV-Train\nĐầu ra: RF/XGB đã fit (.joblib)", "#F2F2F2"),
-("5. Đánh giá Test một lần", "src/run_model_comparison.py\nsrc/evaluate.py\n\nNaive, LR, RF, XGB tối ưu\nRMSE, MAE, R² trên 8.272 dòng chung\nĐầu ra: logs/experiment_log.xlsx", "#FFFFFF"),
+("5. Đánh giá Test một lần", "src/run_model_comparison.py\nsrc/evaluate.py\n\nNaive, LR, RF, XGB tối ưu\nRMSE, MAE, R² trên 8.272 dòng chung\nĐầu ra: logs/experiment_log_nhung_day5_test.xlsx", "#FFFFFF"),
 ("6. Diễn giải", "src/day5_interpretation.py\n\nImportance RF/XGB; hệ số LR chuẩn hóa\nĐối chiếu EDA: data/eda_rq2_tuong_quan_tre.csv\nĐầu ra: figures/05_*.png và .svg", "#F2F2F2"),
 ]
 fig,ax=plt.subplots(figsize=(20,8)); ax.set_xlim(0,1); ax.set_ylim(0,1); ax.axis('off')
