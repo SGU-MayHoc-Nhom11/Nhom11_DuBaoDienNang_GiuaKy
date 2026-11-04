@@ -55,11 +55,11 @@ Một số hệ số Sub_metering âm dù tương quan EDA đơn biến không �
 
 ## 4. Pipeline và mã nguồn
 
-Sơ đồ đi từ `hourly_clean.csv` qua tạo đặc trưng, lọc dòng chung, chia thời gian theo nhãn `t+1`, huấn luyện/chọn mô hình chỉ trên Train, đánh giá Test và diễn giải. `src/run_model_comparison.py` ghi từng lần chạy bằng `log_run()` vào log chính và cập nhật checkpoint; `src/evaluate.py` tính RMSE, MAE, R²; `src/day5_interpretation.py` trích importance và hệ số.
+Sơ đồ đi từ `hourly_clean.csv` qua tạo đặc trưng, lọc dòng chung, chia thời gian theo nhãn `t+1`, huấn luyện/chọn mô hình chỉ trên Train, đánh giá Test và diễn giải. `src/run_model_comparison.py` được cấu hình ghi kết quả bằng `log_run()` vào log riêng của Nhung và cập nhật checkpoint; `src/evaluate.py` tính RMSE, MAE, R²; `src/day5_interpretation.py` trích importance và hệ số.
 
 ## 5. Tệp bàn giao
 
-- Log CV-Train, Train và Test: `logs/experiment_log.xlsx`.
+- Đường dẫn ghi log của Nhung: `logs/experiment_log_nhung_day5_test.xlsx`.
 - Checkpoint metrics: `logs/day5_test_metrics.json`.
 - Bảng importance RF/XGBoost: `data/processed/feature_importance_train_models.csv`.
 - Bảng hệ số LR: `data/processed/linear_regression_train_coefficients.csv`.
