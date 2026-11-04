@@ -237,6 +237,23 @@ def run_experiment() -> dict:
         "Naive t-1": test["naive_t1"],
         "Naive t-24": test["naive_t24"],
     }
+    naive_test_specs = (
+        ("Naive t-1", test_predictions["Naive t-1"]),
+        ("Naive t-24", test_predictions["Naive t-24"]),
+    )
+    for name, prediction in naive_test_specs:
+        scores = evaluate_all(y_test, prediction)
+        exp_id = _log_result(
+            model=name,
+            params="khong co tham so",
+            evaluation_set="Test",
+            scores=scores,
+            seconds=0.0,
+            n_rows=len(y_test),
+            note="Danh gia cuoi cung; Test chi chay mot lan cho cau hinh da chot.",
+        )
+        results["test"][name] = {"id": exp_id, **scores, "seconds": 0.0}
+
     test_models = {
         "Linear Regression": fitted["Linear Regression"],
         "Random Forest mặc định": fitted["Random Forest mặc định"],
@@ -263,16 +280,6 @@ def run_experiment() -> dict:
         )
         results["test"][name] = {"id": exp_id, **scores, "seconds": elapsed}
 
-    results["test"]["Naive t-1"] = {
-        "id": read_log(LOG_PATH).query("`Mô hình` == 'Naive t-1' and `Tập đánh giá` == 'Test'").iloc[-1]["ID"],
-        **evaluate_all(y_test, test_predictions["Naive t-1"]),
-        "seconds": 0.0,
-    }
-    results["test"]["Naive t-24"] = {
-        "id": read_log(LOG_PATH).query("`Mô hình` == 'Naive t-24' and `Tập đánh giá` == 'Test'").iloc[-1]["ID"],
-        **evaluate_all(y_test, test_predictions["Naive t-24"]),
-        "seconds": 0.0,
-    }
     checkpoint = {
         "project": "Nhung Day 5 shared-row comparison",
         "test_start": "2009-12-01 00:00:00",

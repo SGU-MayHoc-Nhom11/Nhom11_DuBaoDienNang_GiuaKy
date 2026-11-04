@@ -12,7 +12,7 @@ import joblib
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Patch
+from matplotlib.patches import Patch
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
@@ -68,40 +68,6 @@ def _plot_coefficients(frame: pd.DataFrame) -> None:
     plt.close(fig)
 
 
-def _draw_pipeline() -> None:
-    fig, ax = plt.subplots(figsize=(16, 7))
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1)
-    ax.axis("off")
-    boxes = [
-        ("Hourly source", "data/processed/\nhourly_clean.csv\n\nContinuous hourly grid;\nobservations and missing flags", "#f1f1f1"),
-        ("Feature construction", "src/features.py\n\nMeasurements through t;\ncalendar for t+1;\nlabel = Global_active_power(t+1)", "#f1f1f1"),
-        ("Common rows + split", "src/split.py\n\nDrop 168 warm-up rows, missing labels\nand rows without Naive t-1/t-24\nSplit by label timestamp t+1", "#f1f1f1"),
-        ("Train-only modeling", "Median imputer inside each fold\nStandardScaler for Linear Regression\nTimeSeriesSplit 5-fold;\nXGBoost selected by CV-Train RMSE", "#e5e5e5"),
-        ("Frozen model", "models/\nxgboost_best_train_cv.joblib\n\nSelected configuration is fixed;\nno further tuning", "#e5e5e5"),
-        ("One-time Test evaluation", "Predict the shared Test rows once\nsrc/evaluate.py: RMSE, MAE, R²\n\nResult recorded in\nlogs/experiment_log_nhung_day5_test.xlsx", "#dcdcdc"),
-    ]
-    x0, gap, width, y, height = 0.02, 0.014, 0.145, 0.33, 0.48
-    for i, (title, body, color) in enumerate(boxes):
-        x = x0 + i * (width + gap)
-        patch = FancyBboxPatch((x, y), width, height, boxstyle="round,pad=0.012", linewidth=1.2, edgecolor="#333333", facecolor=color)
-        ax.add_patch(patch)
-        ax.text(x + width / 2, y + height - 0.06, title, ha="center", va="top", fontsize=10, fontweight="bold", wrap=True)
-        ax.text(x + width / 2, y + height - 0.14, body, ha="center", va="top", fontsize=8.5, linespacing=1.3, wrap=True)
-    # Draw arrows after boxes so they remain visible in the narrow gaps.
-    for i in range(len(boxes) - 1):
-        x = x0 + i * (width + gap)
-        x_start = x + width
-        x_end = x + width + gap
-        ax.add_patch(FancyArrowPatch((x_start, y + height / 2), (x_end, y + height / 2), arrowstyle="-|>", mutation_scale=13, linewidth=1.3, color="#111111", zorder=5))
-    ax.text(0.5, 0.18, "Leakage control: split by target timestamp; all preprocessing/model selection uses Train only; Test is reserved for the final evaluation.", ha="center", va="center", fontsize=10, fontweight="bold", wrap=True)
-    ax.text(0.5, 0.09, "Interpretation artifacts: Random Forest and XGBoost feature importance; Linear Regression coefficients are measured on standardized features.", ha="center", va="center", fontsize=9, wrap=True)
-    fig.tight_layout()
-    fig.savefig(FIGURE_DIR / "05_pipeline_overview.png", dpi=200, bbox_inches="tight")
-    fig.savefig(FIGURE_DIR / "05_pipeline_overview.svg", bbox_inches="tight")
-    plt.close(fig)
-
-
 def main() -> None:
     FIGURE_DIR.mkdir(parents=True, exist_ok=True)
     if not FEATURES_PATH.exists():
@@ -140,14 +106,13 @@ def main() -> None:
     coef_frame["rank_by_abs_coefficient"] = coef_frame["abs_coefficient"].rank(method="first", ascending=False).astype(int)
     coef_frame.to_csv(DATA_DIR / "linear_regression_train_coefficients.csv", index=False, encoding="utf-8-sig")
     _plot_coefficients(coef_frame)
-    _draw_pipeline()
 
     print("Train rows used for interpretation:", len(y_train))
     print("Train interval:", X_train.index.min(), "to", X_train.index.max())
     print("Feature count:", len(names))
     print("Saved feature importance table: data/processed/feature_importance_train_models.csv")
     print("Saved LR coefficient table: data/processed/linear_regression_train_coefficients.csv")
-    print("Saved PNG/SVG charts and pipeline diagram in figures/05_*")
+    print("Saved PNG/SVG interpretation charts in figures/05_*")
     print("No Test data was loaded or evaluated by this script.")
 
 
