@@ -7,10 +7,10 @@ from matplotlib.axes import Axes
 from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Polygon, Rectangle
 
 ROOT = Path(__file__).resolve().parents[1]
-FIGURE_SIZE = (12.8, 8.7)
+FIGURE_SIZE = (12.8, 9.62)
 MARGIN, GAP = 0.42, 0.49
 CARD_WIDTH = (FIGURE_SIZE[0] - 2 * MARGIN - 2 * GAP) / 3
-CARD_HEIGHT = 2.10
+CARD_HEIGHT = 2.57
 NAVY = "#10274B"
 
 # Mỗi bước có màu cho nét vẽ, dải tiêu đề và khung tên tệp.
@@ -25,52 +25,65 @@ PALETTE = (
 
 STEPS = (
     (
-        "Dữ liệu theo giờ",
-        "7 phép đo trên lưới giờ liên tục\n"
-        "Giữ cờ thiếu và các cột *_ffill",
-        "data/processed/hourly_clean.csv",
+        "Làm sạch dữ liệu gốc",
+        "Tổng hợp dữ liệu phút theo giờ.\n"
+        "Tạo cờ thiếu và các cột *_ffill.",
+        "ZIP trong data/raw/ → giải nén TXT\n"
+        "household_power_consumption.txt",
+        "notebooks/01_cleaning.ipynb",
+        "data/processed/hourly_clean.csv\n"
+        "34.588 giờ",
     ),
     (
         "Tạo đặc trưng và nhãn",
-        "Dùng quan sát đến hết giờ t\n"
-        "Tạo biến lịch và nhãn cho giờ t+1",
+        "Dùng quan sát đến hết giờ t.\n"
+        "Tạo biến lịch và nhãn cho giờ t+1.",
+        "data/processed/hourly_clean.csv",
         "src/features.py\n"
-        "notebooks/03_features.ipynb\n"
+        "notebooks/03_features.ipynb",
         "data/processed/features.csv",
     ),
     (
         "Lọc và chia tập",
-        "Bỏ 168 dòng đầu và nhãn thiếu\n"
-        "Bỏ dòng thiếu Naive t−1/t−24\n"
-        "Chia theo thời điểm của nhãn t+1",
+        "Bỏ 168 dòng đầu, dòng thiếu nhãn\n"
+        "và dòng thiếu Naive t−1/t−24.\n"
+        "Chia theo giờ nhãn t+1.",
+        "data/processed/features.csv",
         "src/split.py\n"
         "load_model_data() · time_split()",
+        "25.545 dòng Train · 8.272 dòng Test",
     ),
     (
         "Huấn luyện trên Train",
-        "Huấn luyện LR, RF và XGBoost\n"
-        "Chốt XGBoost theo RMSE CV-Train\n"
-        "Lưu RF và XGBoost (.joblib)",
+        "TimeSeriesSplit 5 fold trên Train.\n"
+        "Fit trên Train fold: SimpleImputer(median)\n"
+        "và StandardScaler (chỉ cho LR).\n"
+        "GridSearchCV chọn XGBoost theo RMSE.",
+        "25.545 dòng Train",
         "src/modeling.py\n"
         "src/run_model_comparison.py",
+        "LR, RF, XGBoost đã fit\n"
+        "Lưu RF và XGBoost (.joblib)",
     ),
     (
         "Đánh giá Test một lần",
-        "Naive, LR, RF và XGBoost tối ưu\n"
-        "Đánh giá trên cùng 8.272 dòng Test\n"
-        "Báo cáo RMSE, MAE và R²",
+        "Naive, LR, RF và XGBoost tối ưu.\n"
+        "Tính RMSE, MAE và R² trên cùng Test.",
+        "8.272 dòng Test + mô hình đã chốt",
         "src/run_model_comparison.py\n"
-        "src/evaluate.py\n"
-        "logs/experiment_log_nhung_day5_test.xlsx",
+        "src/evaluate.py",
+        "logs/day5_test_metrics.json\n"
+        "logs/experiment_log.xlsx (sau khi gộp)",
     ),
     (
         "Diễn giải kết quả",
-        "Tầm quan trọng đặc trưng RF/XGB\n"
-        "Hệ số LR trên đặc trưng chuẩn hóa\n"
-        "Đối chiếu với kết quả EDA",
-        "src/day5_interpretation.py\n"
-        "data/eda_rq2_tuong_quan_tre.csv\n"
-        "figures/05_*.png và .svg",
+        "Trích tầm quan trọng đặc trưng RF/XGB\n"
+        "và hệ số LR sau chuẩn hóa.",
+        "RF/XGB (.joblib) + dữ liệu Train\n"
+        "Kết quả EDA để đối chiếu",
+        "src/day5_interpretation.py",
+        "Bảng CSV trong data/processed/\n"
+        "Biểu đồ figures/05_*.png và .svg",
     ),
 )
 
@@ -126,7 +139,7 @@ def draw_icon(ax: Axes, number: int, cx: float, cy: float, color: str) -> None:
 
 
 def draw_step(ax: Axes, number: int, position: tuple[float, float],
-              title: str, summary: str, paths: str) -> None:
+              title: str, summary: str, inputs: str, code: str, outputs: str) -> None:
     x, y = position
     accent, header, tint = PALETTE[number - 1]
     top = y + CARD_HEIGHT
@@ -141,7 +154,7 @@ def draw_step(ax: Axes, number: int, position: tuple[float, float],
     ax.add_patch(band)
     rounded_box(ax, x, y, CARD_WIDTH, CARD_HEIGHT,
                 "none", border=accent, radius=.16, linewidth=1.2, zorder=5)
-    rounded_box(ax, x + .12, y + .11, CARD_WIDTH - .24, .60,
+    rounded_box(ax, x + .12, y + .11, CARD_WIDTH - .24, 1.04,
                 tint, radius=.08, zorder=4)
 
     badge = (x + .31, top - .28)
@@ -153,12 +166,20 @@ def draw_step(ax: Axes, number: int, position: tuple[float, float],
             weight="bold", color="black", zorder=7)
     draw_icon(ax, number, x + CARD_WIDTH - .30, badge[1], accent)
 
-    ax.plot([x + .135] * 2, [top - .74, y + .86], color=accent,
+    ax.plot([x + .135] * 2, [top - .74, y + 1.29], color=accent,
             linewidth=2.3, solid_capstyle="round", zorder=5)
     ax.text(text_x, top - .69, summary, va="top", fontsize=10.7,
-            linespacing=1.25, color="black", zorder=5)
-    ax.text(text_x, y + .64, paths, va="top", fontsize=9.2,
-            linespacing=1.22, color="black", zorder=5)
+            linespacing=1.16, color="black", zorder=5)
+
+    row_y = y + 1.05
+    line_height = .167
+    for label, value in (("Vào:", inputs), ("Mã:", code), ("Ra:", outputs)):
+        ax.text(text_x, row_y, label, va="top", fontsize=9.2, weight="bold", zorder=5)
+        lines = value.splitlines()
+        for line in lines:
+            ax.text(x + .65, row_y, line, va="top", fontsize=9.1, zorder=5)
+            row_y -= line_height
+        row_y -= .032
 
 
 def connect(ax: Axes, start: tuple[float, float],
@@ -169,47 +190,48 @@ def connect(ax: Axes, start: tuple[float, float],
     ))
 
 
-def draw_header(ax: Axes, width: float) -> None:
-    banner = rounded_box(ax, .24, 7.38, width - .48, 1.06, "#ADF2FC",
+def draw_header(ax: Axes, width: float, y: float) -> None:
+    top = y + 1.06
+    banner = rounded_box(ax, .24, y, width - .48, 1.06, "#ADF2FC",
                          radius=.20)
     for points, color in (
-        ([(8.95, 7.38), (9.94, 8.44), (12.56, 8.44), (12.56, 7.38)], "#48D7F1"),
-        ([(9.30, 7.38), (10.29, 8.44), (12.56, 8.44), (12.56, 7.38)], NAVY),
+        ([(8.95, y), (9.94, top), (12.56, top), (12.56, y)], "#48D7F1"),
+        ([(9.30, y), (10.29, top), (12.56, top), (12.56, y)], NAVY),
     ):
         stripe = Polygon(points, facecolor=color, edgecolor="none", zorder=2)
         stripe.set_clip_path(banner)
         ax.add_patch(stripe)
 
     # Ngôi nhà, tia điện và đường mạch gợi bài toán dự báo điện hộ gia đình.
-    ax.plot([10.44, 10.66, 10.84, 11.05], [7.64, 7.64, 7.82, 7.82],
+    ax.plot([10.44, 10.66, 10.84, 11.05], [y + .26, y + .26, y + .44, y + .44],
             color="#46DFFC", linewidth=1.7, zorder=3)
-    ax.plot([11.70, 11.91, 12.05, 12.26], [7.86, 7.86, 8.00, 8.00],
+    ax.plot([11.70, 11.91, 12.05, 12.26], [y + .48, y + .48, y + .62, y + .62],
             color="#46DFFC", linewidth=1.7, zorder=3)
-    for center in ((10.44, 7.64), (12.26, 8.00)):
+    for center in ((10.44, y + .26), (12.26, y + .62)):
         ax.add_patch(Circle(center, .043, facecolor=NAVY, edgecolor="#46DFFC",
                             linewidth=1.7, zorder=4))
     ax.add_patch(Polygon(
-        [(11.05, 7.60), (11.05, 7.95), (10.93, 7.95), (11.38, 8.28),
-         (11.82, 7.95), (11.70, 7.95), (11.70, 7.60)],
+        [(11.05, y + .22), (11.05, y + .57), (10.93, y + .57), (11.38, y + .90),
+         (11.82, y + .57), (11.70, y + .57), (11.70, y + .22)],
         facecolor="#173D68", edgecolor="#46DFFC", linewidth=2.2,
         joinstyle="round", zorder=4,
     ))
     ax.add_patch(Polygon(
-        [(11.35, 8.05), (11.46, 8.05), (11.39, 7.93), (11.50, 7.93),
-         (11.31, 7.70), (11.35, 7.86), (11.26, 7.86)],
+        [(11.35, y + .67), (11.46, y + .67), (11.39, y + .55), (11.50, y + .55),
+         (11.31, y + .32), (11.35, y + .48), (11.26, y + .48)],
         facecolor="#FFDC47", edgecolor="none", zorder=5,
     ))
 
-    ax.text(.57, 8.08, "Quy trình dự báo công suất điện giờ kế tiếp",
+    ax.text(.57, y + .70, "Quy trình dự báo công suất điện giờ kế tiếp",
             va="center", fontsize=21.8, weight="bold", zorder=5)
-    ax.text(.58, 7.64, "Nhóm 11  /  Global_active_power tại giờ t+1",
+    ax.text(.58, y + .26, "Nhóm 11  /  Global_active_power tại giờ t+1",
             va="center", fontsize=10.5, zorder=5)
     for x, fill, label in (
         (5.46, "#BBF592", "25.545 Train"),
         (7.06, "#FFDD61", "8.272 Test"),
     ):
-        rounded_box(ax, x, 7.49, 1.49, .30, fill, radius=.15, zorder=3)
-        ax.text(x + .745, 7.64, label, ha="center", va="center",
+        rounded_box(ax, x, y + .11, 1.49, .30, fill, radius=.15, zorder=3)
+        ax.text(x + .745, y + .26, label, ha="center", va="center",
                 fontsize=10.0, weight="bold", zorder=5)
 
 
@@ -228,8 +250,9 @@ def draw_footer(ax: Axes, width: float) -> None:
             va="center", fontsize=10.3, weight="bold", zorder=4)
     ax.text(
         .45, 1.02,
-        "Chia theo giờ của nhãn t+1. Chỉ dùng Train để học tham số tiền xử lý và chọn cấu hình.\n"
-        "Tập Test chỉ dùng để đánh giá cấu hình đã chốt.",
+        "Test bắt đầu từ nhãn 01/12/2009 00:00. Dòng có giờ gốc 30/11/2009 23:00 thuộc Test.\n"
+        "Baseline và mô hình dùng chung tập dòng và cách chia.\n"
+        "Chỉ dùng Train để fit tiền xử lý và chọn cấu hình. Test dùng để đánh giá một lần.",
         va="top", fontsize=10.8, linespacing=1.35,
     )
     ax.plot([10.63, 10.94, 11.10, 11.25, 11.48, 11.68, 11.84, 12.16],
@@ -251,17 +274,18 @@ def main() -> None:
                           aspect="equal")
         ax.set_axis_off()
 
-        draw_header(ax, width)
+        draw_header(ax, width, height - 1.32)
 
-        top_y, bottom_y = 4.85, 2.15
+        top_y, bottom_y = 5.31, 2.15
         columns = [MARGIN + index * (CARD_WIDTH + GAP) for index in range(3)]
         positions = [(x, top_y) for x in columns] + [(x, bottom_y) for x in reversed(columns)]
         for y, panel, color, label in (
             (top_y, "#EDF7FF", "#00718D", "CHUẨN BỊ DỮ LIỆU"),
             (bottom_y, "#EEF2FB", "#6433B5", "HUẤN LUYỆN, ĐÁNH GIÁ VÀ DIỄN GIẢI"),
         ):
-            rounded_box(ax, .24, y - .14, width - .48, 2.56, panel, radius=.19)
-            label_y = y + 2.27
+            rounded_box(ax, .24, y - .14, width - .48, CARD_HEIGHT + .46,
+                        panel, radius=.19)
+            label_y = y + CARD_HEIGHT + .17
             ax.add_patch(Circle((MARGIN + .07, label_y), .048, facecolor=color))
             ax.text(MARGIN + .20, label_y, label, va="center",
                     fontsize=10.0, weight="bold")
