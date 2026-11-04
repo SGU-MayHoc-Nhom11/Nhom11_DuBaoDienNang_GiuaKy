@@ -26,18 +26,20 @@ PALETTE = (
 STEPS = (
     (
         "Làm sạch dữ liệu gốc",
-        "Tổng hợp dữ liệu phút theo giờ.\n"
-        "Tạo cờ thiếu và các cột *_ffill.",
+        "Kiểm tra chất lượng, xử lý thiếu,\n"
+        "đánh dấu ngoại lệ.\n"
+        "Tổng hợp theo giờ, tạo cờ thiếu và *_ffill.",
         "ZIP trong data/raw/ → giải nén TXT\n"
         "household_power_consumption.txt",
         "notebooks/01_cleaning.ipynb",
         "data/processed/hourly_clean.csv\n"
-        "34.588 giờ",
+        "34.588 giờ → EDA: notebooks/02_eda.ipynb",
     ),
     (
         "Tạo đặc trưng và nhãn",
         "Dùng quan sát đến hết giờ t.\n"
-        "Tạo biến lịch và nhãn cho giờ t+1.",
+        "Tạo biến lịch và nhãn cho giờ t+1.\n"
+        "EDA hỗ trợ chọn lag 1, 24 và 168 giờ.",
         "data/processed/hourly_clean.csv",
         "src/features.py\n"
         "notebooks/03_features.ipynb",
