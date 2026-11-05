@@ -3,3 +3,5 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 .DS_Store
+# Tệp .txt giải nén từ zip (126,8 MB, vượt giới hạn GitHub)
+data/raw/*.txt
