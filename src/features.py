@@ -266,13 +266,13 @@ def assert_no_future_leakage(
             equal_nan=True,
             err_msg=f"Unexpected temporal alignment in {column}.",
         )
-
+    # Lag 1h là giá trị tại t; lag 24h, 168h là giá trị tại t-24, t-168
     lag_shifts = {1: 0, 24: 24, 168: 168}
     for lag in LAG_HOURS:
         assert_same_values(
             f"power_lag_{lag}h", power_ffill.shift(lag_shifts[lag])
         )
-
+    # Sáu phép đo còn lại tại t (P(t) đã có trong power_lag_1h)
     for column in MEASUREMENT_COLUMNS:
         if column == TARGET_COLUMN:
             continue
@@ -280,7 +280,7 @@ def assert_no_future_leakage(
             f"{column}_at_t",
             pd.to_numeric(frame[FFILL_COLUMNS[column]], errors="coerce"),
         )
-
+    # Cờ trạng thái tại t, tạo TRƯỚC bước điền trung vị
     assert_same_values("is_filled", is_filled.astype("int8"))
     assert_same_values("ffill_is_missing", power_ffill.isna().astype("int8"))
     if "n_valid_min" in frame.columns:
@@ -288,12 +288,12 @@ def assert_no_future_leakage(
             "n_valid_min_at_t",
             pd.to_numeric(frame["n_valid_min"], errors="coerce"),
         )
-
+    # Dòng có chỉ số t nên mỗi cửa sổ kết thúc tại t
     for window in ROLLING_HOURS:
         rolling = power_ffill.rolling(window=window, min_periods=window)
         assert_same_values(f"power_rolling_mean_{window}h", rolling.mean())
         assert_same_values(f"power_rolling_std_{window}h", rolling.std())
-
+    # Lịch mô tả giờ t+1 (đã biết trước), gắn vào dòng t
     forecast_time = expected_index + pd.Timedelta(hours=1)
     calendar_values = {
         "hour": forecast_time.hour,

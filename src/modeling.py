@@ -56,8 +56,8 @@ def build_pipelines() -> dict[str, Pipeline]:
     pipelines: dict[str, Pipeline] = {
         "Linear Regression": Pipeline(
             [
-                ("imputer", median_imputer()),
-                ("scaler", StandardScaler()),
+                ("imputer", median_imputer()), 
+                ("scaler", StandardScaler()),   # chỉ LR được chuẩn hóa
                 ("model", LinearRegression()),
             ]
         ),
@@ -154,14 +154,14 @@ def tune_xgboost_train_cv(
         estimator=pipelines["XGBoost (default)"],
         param_grid=param_grid,
         scoring=scoring,
-        refit="rmse",
-        cv=get_cv(n_splits=n_splits),
+        refit="rmse",                       # chọn theo RMSE CV-Train
+        cv=get_cv(n_splits=n_splits),       # Dùng cách chia CV do get_cv quy định.  
         n_jobs=1,
         return_train_score=False,
         error_score="raise",
         verbose=0,
     )
     started = perf_counter()
-    search.fit(X_train, y_train)
+    search.fit(X_train, y_train)           # chỉ X_train, y_train
     elapsed = perf_counter() - started
     return search, elapsed

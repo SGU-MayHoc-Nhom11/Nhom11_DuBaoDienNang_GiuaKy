@@ -95,6 +95,7 @@ def prepare_model_data(features: pd.DataFrame, drop_naive_na: bool = True) -> pd
     assert df.index.is_unique, "Co moc thoi gian trung"
     if TARGET not in df.columns:
         raise ValueError(f"Thieu cot nhan {TARGET!r}")
+    # Naive tạo TRƯỚC khi bỏ dòng, chỉ dùng quá khứ:
     # nhan cua dong t la P(t+1) => P(t) = nhan cua dong t-1 ; P(t-23) = nhan cua dong t-24
     df["naive_t1"] = df[TARGET].shift(1, freq="h").reindex(df.index)
     df["naive_t24"] = df[TARGET].shift(24, freq="h").reindex(df.index)
