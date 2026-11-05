@@ -5,22 +5,34 @@ Bài toán là hồi quy chuỗi thời gian có giám sát: dự báo `Global_a
 ## 1. Nguồn dữ liệu (Hân)
 
 - Bộ dữ liệu: *Individual Household Electric Power Consumption* – Hebrail & Bérard (2012), UCI Machine Learning Repository.
-- DOI: `10.24432/C58K54`.
-- Giấy phép: CC BY 4.0.
-- Link tải, ngày tải và SHA-256: **Hân bổ sung**.
-- Đặt tệp gốc trong `data/raw/` rồi giải nén thành `household_power_consumption.txt`.
+- DOI: `10.24432/C58K54`; giấy phép: CC BY 4.0.
+- Ngày tải: 30/10/2026.
+- Tệp ZIP trong `data/raw/`: `individual+household+electric+power+consumption.zip` (19,68 MB). Giải nén thành `household_power_consumption.txt` (126,80 MB; không đưa lên GitHub vì vượt giới hạn dung lượng).
+- SHA-256:
+  - ZIP: `9f84b46ade8a2d8e1286ec4b2b6c2987a45a755c59f263be3b3b3d10dfbda3ff`
+  - TXT: `4259c9d7ece5dbee9ab8d53682baac68d791c864f0f64a52b4043cb3b90894b7`
+- Dữ liệu có 2.075.259 dòng, 9 cột, ghi nhận mỗi phút từ 16/12/2006 17:24 đến 26/11/2010 21:02. Xem thêm `data/raw_data_info.md`.
+
+Giải nén trong PowerShell từ thư mục gốc repo:
+
+```powershell
+Expand-Archive -LiteralPath 'data/raw/individual+household+electric+power+consumption.zip' -DestinationPath 'data/raw'
+Get-FileHash 'data/raw/household_power_consumption.txt' -Algorithm SHA256
+```
+
+Trên macOS/Linux, dùng `unzip` và `sha256sum` hoặc `shasum -a 256` để giải nén và kiểm tra mã băm.
 
 ## 2. Mô hình và cách đánh giá (Nhung)
 
-Đầu vào mô hình là 26 đặc trưng được tạo trong `notebooks/03_features.ipynb`. Các mô hình được so sánh trên cùng tập dòng: bỏ 168 dòng warm-up đầu chuỗi, nhãn thiếu và dòng không có dự báo Naive `t−1` hoặc `t−24`. Tập chung có 33.817 dòng; chia theo thời điểm của nhãn `t+1` thành 25.545 dòng Train và 8.272 dòng Test.
+Đầu vào là 26 đặc trưng được tạo trong `notebooks/03_features.ipynb`. Mọi mô hình dùng cùng tập dòng: loại 168 dòng warm-up đầu chuỗi, nhãn thiếu và dòng không tính được dự báo Naive `t−1` hoặc `t−24`. Còn 33.817 dòng; chia theo thời điểm nhãn `t+1` thành 25.545 dòng Train và 8.272 dòng Test.
 
-So sánh gồm hai baseline Naive (`t−1`, `t−24`), Linear Regression, Random Forest mặc định, XGBoost mặc định và XGBoost được tinh chỉnh. Mỗi pipeline điền giá trị đầu vào còn thiếu bằng trung vị được học trên phần Train của fold. Linear Regression còn dùng `StandardScaler`; mô hình cây không cần chuẩn hóa.
+Các mô hình gồm Naive `t−1`, Naive `t−24`, Linear Regression, Random Forest mặc định, XGBoost mặc định và XGBoost tinh chỉnh. Pipeline dùng `SimpleImputer(strategy="median")` để điền đầu vào thiếu; bộ điền được fit riêng trong từng fold. Linear Regression còn dùng `StandardScaler`; mô hình cây không cần chuẩn hóa. Seed cho mô hình có yếu tố ngẫu nhiên là `random_state=42`.
 
-Chọn cấu hình bằng `TimeSeriesSplit` 5-fold bên trong Train. `GridSearchCV` thử 8 cấu hình XGBoost và xếp hạng theo RMSE CV-Train. Cấu hình đã chốt là `learning_rate=0.05`, `max_depth=6`, `n_estimators=100`. MAE và R² được báo cáo để diễn giải; Test chỉ đánh giá cấu hình đã chốt, không dùng để chọn mô hình.
+Chọn cấu hình bằng `TimeSeriesSplit` 5-fold bên trong Train. `GridSearchCV` thử 8 cấu hình XGBoost và xếp hạng theo RMSE CV-Train. Cấu hình đã chốt: `learning_rate=0.05`, `max_depth=6`, `n_estimators=100`. MAE và R² dùng để diễn giải; Test chỉ đánh giá cấu hình đã chốt, không dùng để chọn mô hình hay tham số.
 
 ## 3. Cài đặt và chạy lại
 
-Chạy các lệnh từ thư mục gốc repo:
+Từ thư mục gốc repo, tạo môi trường và cài thư viện:
 
 ```powershell
 python -m venv .venv
@@ -28,38 +40,46 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Mở repo trong VS Code và chọn kernel `.venv` cho Jupyter. Chạy `notebooks/01_cleaning.ipynb` để tạo `data/processed/hourly_clean.csv`, sau đó chạy `notebooks/03_features.ipynb` để tạo `data/processed/features.csv`. `notebooks/02_eda.ipynb` chứa phân tích khám phá; `notebooks/04_baseline.ipynb` chứa phần baseline riêng. `notebooks/05_models.ipynb` chỉ đọc log nhóm `logs/experiment_log.xlsx` để trình bày kết quả; notebook không huấn luyện mô hình và không ghi vào workbook.
+Trên macOS/Linux, lệnh kích hoạt môi trường là `source .venv/bin/activate`. Trong VS Code, chọn môi trường `.venv` làm kernel cho notebook.
 
-Để chạy một lượt so sánh mô hình mới, khi dữ liệu đặc trưng đã sẵn sàng và có workbook log riêng với các sheet `Experiment_Log` và `xgb_grid_candidates`, chạy:
+Chạy lần lượt các bước chuẩn bị dữ liệu:
+
+| Bước | Notebook | Kết quả |
+|---|---|---|
+| 1 | `notebooks/01_cleaning.ipynb` | `data/processed/hourly_clean.csv` (34.588 giờ), bảng kiểm soát chất lượng và hình `01_*` |
+| 2 | `notebooks/02_eda.ipynb` | Bảng EDA, nhận xét `data/eda_nhan_xet.md` và hình `02_*` |
+| 3 | `notebooks/03_features.ipynb` | `data/processed/features.csv` |
+
+`notebooks/04_baseline.ipynb` là notebook baseline; mặc định `WRITE_LOG=False`. `notebooks/05_models.ipynb` chỉ đọc `logs/experiment_log.xlsx` để trình bày kết quả nhóm, không huấn luyện mô hình và không ghi vào workbook. Không bật `WRITE_LOG` nếu không chủ động ghi log chung.
+
+Để chạy một lượt so sánh mới cho phần của Nhung, khi `features.csv` đã sẵn sàng và workbook log riêng có các sheet `Experiment_Log` và `xgb_grid_candidates`, chạy:
 
 ```powershell
 python -m src.run_model_comparison
 ```
 
-Lệnh này chạy CV-Train, fit trên toàn Train rồi đánh giá Test một lần. Kết quả được ghi vào `logs/experiment_log_nhung_day5_test.xlsx` và `logs/day5_test_metrics.json`; các mô hình RF/XGBoost được lưu trong `models/`. Chỉ notebook 05 đọc log nhóm; không đổi đường dẫn ghi log trong script sang `logs/experiment_log.xlsx`. Script từ chối chạy nếu log riêng đã có kết quả Test của các mô hình trong lượt này.
+Lệnh này chạy CV-Train, fit trên toàn Train rồi đánh giá Test một lần. Kết quả được ghi vào `logs/experiment_log_nhung_day5_test.xlsx` và `logs/day5_test_metrics.json`; pipeline RF/XGBoost được lưu trong `models/`. Script từ chối chạy nếu log riêng đã có kết quả Test của các mô hình trong lượt này. Workbook log riêng là tệp cục bộ, không nằm trong repo; cần chuẩn bị workbook trước khi chạy. Không đổi đường dẫn ghi log của script sang `logs/experiment_log.xlsx`.
 
-Workbook log riêng là tệp cục bộ, không nằm trong repo; khi chạy trên bản clone mới, cần chuẩn bị workbook với đúng hai sheet nói trên trước. Lệnh này dành cho một lượt thực nghiệm mới, không phải để tái tạo lại Test đã báo cáo.
-
-Để tạo bảng importance và hệ số Linear Regression từ các mô hình đã lưu, chạy:
+Để tạo bảng importance và hệ số Linear Regression từ các mô hình đã lưu:
 
 ```powershell
 python -m src.day5_interpretation
 ```
 
-Lệnh này tạo `data/processed/feature_importance_train_models.csv`, `data/processed/linear_regression_train_coefficients.csv` và các hình `figures/05_*.png`/`.svg`. Nó không đánh giá Test.
+Lệnh này tạo `data/processed/feature_importance_train_models.csv`, `data/processed/linear_regression_train_coefficients.csv` và các hình `figures/05_*.png`/ `.svg`; không đánh giá Test.
 
-**Trạng thái kết quả hiện tại:** Test đã được chạy một lần; không chạy lại chỉ để xem bảng kết quả. Mở notebook 05 để đọc log nhóm; chạy các cell này chỉ đọc dữ liệu và không lưu thay đổi vào workbook.
+**Lưu ý:** Test cho kết quả hiện tại đã được đánh giá một lần. Không chạy lại `src.run_model_comparison` chỉ để xem hoặc cập nhật README.
 
 ## 4. Cấu trúc thư mục
 
 ```text
 data/raw/        dữ liệu gốc
 data/processed/  hourly_clean.csv, features.csv và bảng kết quả đặc trưng
-notebooks/       quy trình làm sạch, EDA, tạo đặc trưng, baseline và kết quả mô hình
+notebooks/       làm sạch, EDA, tạo đặc trưng, baseline và tổng hợp kết quả
 src/             tạo đặc trưng, chia dữ liệu, huấn luyện, đánh giá và diễn giải
 figures/         hình kết quả .png/.svg
-logs/            log riêng của Nhung và checkpoint Test
-models/          các pipeline đã fit (.joblib)
+logs/            log nhóm, log riêng của Nhung và checkpoint Test
+models/          pipeline đã fit (.joblib)
 report/          báo cáo
 slides/          bản trình bày nhóm
 ```
