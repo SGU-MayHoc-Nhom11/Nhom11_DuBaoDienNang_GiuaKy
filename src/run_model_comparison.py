@@ -19,7 +19,7 @@ from src.split import feature_columns, get_cv, load_model_data, time_split
 
 ROOT = Path(__file__).resolve().parents[1]
 FEATURES_PATH = ROOT / "data" / "processed" / "features.csv"
-LOG_PATH = ROOT / "logs" / "experiment_log_nhung_day5_test.xlsx"
+LOG_PATH = ROOT / "logs" / "experiment_log.xlsx"
 MODELS_DIR = ROOT / "models"
 RUN_TAG = "rows=25545/8272; warmup=168; split=label_t_plus_1"
 FEATURE_SET = "26 dac trung: lag, rolling, phep do tai t, co thieu/dien, coverage va lich"
