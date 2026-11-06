@@ -86,7 +86,9 @@ slides/          bản trình bày nhóm
 
 ## 5. Nguồn hỗ trợ
 
-_(Linh bổ sung công cụ AI và tài liệu tham khảo đã dùng.)_
+-	Claude, ChatGPT, Gemini và NotebookLM được dùng hỗ trợ trình bày, rà soát câu chữ, tra cứu cú pháp và khái niệm, tóm tắt tài liệu, và kiểm tra chéo tính nhất quán giữa báo cáo, mã nguồn và Experiment Log.
+-	Toàn bộ số liệu do mã nguồn nhóm tính, AI không tạo dữ liệu hay kết quả thực nghiệm.
+-	Nội dung được kiểm tra lại và người thực hiện chịu trách nhiệm về phần mình nộp.
 
 ## 6. Thành viên
 
