@@ -49,16 +49,19 @@ Chạy lần lượt các bước chuẩn bị dữ liệu:
 | 1 | `notebooks/01_cleaning.ipynb` | `data/processed/hourly_clean.csv` (34.588 giờ), bảng kiểm soát chất lượng và hình `01_*` |
 | 2 | `notebooks/02_eda.ipynb` | Bảng EDA, nhận xét `data/eda_nhan_xet.md` và hình `02_*` |
 | 3 | `notebooks/03_features.ipynb` | `data/processed/features.csv` |
+| 4 | `notebooks/04_baseline.ipynb` | Kết quả Naive và Linear Regression (CV-Train, Train), hình `04_*` |
+| 5 | `notebooks/05_models.ipynb` | Bảng tổng hợp kết quả mô hình đọc từ `logs/experiment_log.xlsx` |
+| 6 | `notebooks/06_phan_tich_sai_so.ipynb` | Tính lại 5 kết quả Test từ mô hình đã lưu, phân tích sai số, hình `06_*` |
 
 `notebooks/04_baseline.ipynb` là notebook baseline; mặc định `WRITE_LOG=False`. `notebooks/05_models.ipynb` chỉ đọc `logs/experiment_log.xlsx` để trình bày kết quả nhóm, không huấn luyện mô hình và không ghi vào workbook. Không bật `WRITE_LOG` nếu không chủ động ghi log chung.
 
-Để chạy một lượt so sánh mới cho phần của Nhung, khi `features.csv` đã sẵn sàng và workbook log riêng có các sheet `Experiment_Log` và `xgb_grid_candidates`, chạy:
+Script huấn luyện và chấm Test cho Random Forest, XGBoost (phần của Nhung):
 
 ```powershell
 python -m src.run_model_comparison
 ```
 
-Lệnh này chạy CV-Train, fit trên toàn Train rồi đánh giá Test một lần. Kết quả được ghi vào `logs/experiment_log_nhung_day5_test.xlsx` và `logs/day5_test_metrics.json`; pipeline RF/XGBoost được lưu trong `models/`. Script từ chối chạy nếu log riêng đã có kết quả Test của các mô hình trong lượt này. Workbook log riêng là tệp cục bộ, không nằm trong repo; cần chuẩn bị workbook trước khi chạy. Không đổi đường dẫn ghi log của script sang `logs/experiment_log.xlsx`.
+Lệnh này chạy CV-Train, fit trên toàn Train rồi đánh giá Test một lần, ghi kết quả vào `logs/experiment_log.xlsx` và `logs/day5_test_metrics.json`, lưu pipeline RF/XGBoost vào `models/`. Kết quả của lượt chạy đã có trong log (EXP-011 đến EXP-022, lưới XGBoost mã D6-NH-C01 đến C08 ở sheet `xgb_grid_candidates`). Script tự từ chối chạy khi log đã có kết quả Test, nên không chấm Test lần hai. Để kiểm chứng kết quả mà không huấn luyện lại, mở `notebooks/06_phan_tich_sai_so.ipynb`: notebook tính lại 5 kết quả Test từ mô hình đã lưu, lệch 0,0000 so với log.
 
 Để tạo bảng importance và hệ số Linear Regression từ các mô hình đã lưu:
 
@@ -75,10 +78,10 @@ Lệnh này tạo `data/processed/feature_importance_train_models.csv`, `data/pr
 ```text
 data/raw/        dữ liệu gốc
 data/processed/  hourly_clean.csv, features.csv và bảng kết quả đặc trưng
-notebooks/       làm sạch, EDA, tạo đặc trưng, baseline và tổng hợp kết quả
+notebooks/       làm sạch, EDA, tạo đặc trưng, baseline, tổng hợp kết quả và phân tích sai số
 src/             tạo đặc trưng, chia dữ liệu, huấn luyện, đánh giá và diễn giải
 figures/         hình kết quả .png/.svg
-logs/            log nhóm, log riêng của Nhung và checkpoint Test
+logs/            experiment_log.xlsx (nhật ký thực nghiệm) và checkpoint Test day5_test_metrics.json
 models/          pipeline đã fit (.joblib)
 report/          báo cáo
 slides/          bản trình bày nhóm
