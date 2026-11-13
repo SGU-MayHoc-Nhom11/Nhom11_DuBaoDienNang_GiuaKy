@@ -88,6 +88,7 @@ figures/         hình kết quả .png/.svg
 logs/            experiment_log.xlsx (nhật ký thực nghiệm), checkpoint Test day5_test_metrics.json, log chạy notebook (*.log)
   eda_log/       log từng lần chạy các notebook EDA
 models/          pipeline đã fit (.joblib)
+evidence/        ảnh chụp minh chứng: trang W&B project cuoi-ky-du-bao-dien-nang, sổ thí nghiệm Google Sheet
 report/          báo cáo
 slides/          bản trình bày nhóm
 ```
