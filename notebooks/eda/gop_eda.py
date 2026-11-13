@@ -31,7 +31,7 @@ TEN_RA = "00_EDA_tong_hop_Han"
 
 # Ô cài đặt / đọc dữ liệu lặp lại ở nhiều notebook con: chỉ giữ lần xuất hiện đầu tiên
 CHI_GIU_MOT_LAN = ("import zipfile", "from pathlib import Path", "raw = pd.read_csv(FILE")
-LUON_BO = ("# [CHUẨN BỊ RIÊNG]", "## Nhật ký")
+LUON_BO = ("# [CHUẨN BỊ RIÊNG]", "## Nhật ký", "## Log lên W&B", "# W&B")
 
 
 def src(c):
