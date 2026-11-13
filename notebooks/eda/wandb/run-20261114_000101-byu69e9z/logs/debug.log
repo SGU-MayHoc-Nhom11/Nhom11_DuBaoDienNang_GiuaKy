@@ -1,0 +1,24 @@
+2026-11-14 00:01:01,031 INFO    MainThread:31438 [wandb_setup.py:_flush():81] Current SDK version is 0.31.0
+2026-11-14 00:01:01,031 INFO    MainThread:31438 [wandb_setup.py:_flush():81] Configure stats pid to 31438
+2026-11-14 00:01:01,031 INFO    MainThread:31438 [wandb_setup.py:_flush():81] Loading settings from environment variables
+2026-11-14 00:01:01,031 INFO    MainThread:31438 [wandb_init.py:setup_run_log_directory():740] Logging user logs to /Users/caongochan/Documents/Nhom11_DuBaoDienNang_GiuaKy/notebooks/eda/wandb/run-20261114_000101-byu69e9z/logs/debug.log
+2026-11-14 00:01:01,031 INFO    MainThread:31438 [wandb_init.py:setup_run_log_directory():741] Logging internal logs to /Users/caongochan/Documents/Nhom11_DuBaoDienNang_GiuaKy/notebooks/eda/wandb/run-20261114_000101-byu69e9z/logs/debug-internal.log
+2026-11-14 00:01:01,031 INFO    MainThread:31438 [wandb_init.py:init():784] calling init triggers
+2026-11-14 00:01:01,031 INFO    MainThread:31438 [wandb_init.py:init():789] wandb.init called with sweep_config: {}
+config: {'notebook': '00_E0.3_phan_bo_va_quan_he_muc_phut_Han', 'file_log': '/Users/caongochan/Documents/Nhom11_DuBaoDienNang_GiuaKy/logs/eda_log/2026-11-14_0000_00_E0.3_phan_bo_va_quan_he_muc_phut_Han.log', '_wandb': {}}
+2026-11-14 00:01:01,031 INFO    MainThread:31438 [wandb_init.py:init():832] starting backend
+2026-11-14 00:01:01,031 INFO    MainThread:31438 [wandb_init.py:init():847] sending inform_init request
+2026-11-14 00:01:01,034 INFO    MainThread:31438 [wandb_init.py:init():852] backend started and connected
+2026-11-14 00:01:01,049 INFO    MainThread:31438 [wandb_init.py:init():922] updated telemetry
+2026-11-14 00:01:01,094 INFO    MainThread:31438 [wandb_init.py:init():940] communicating run to backend with 90.0 second timeout
+2026-11-14 00:01:02,249 INFO    MainThread:31438 [wandb_init.py:init():977] starting run threads in backend
+2026-11-14 00:01:02,371 INFO    MainThread:31438 [wandb_run.py:_console_start():2528] atexit reg
+2026-11-14 00:01:02,372 INFO    MainThread:31438 [wandb_run.py:_redirect():2378] redirect: wrap_raw
+2026-11-14 00:01:02,372 INFO    MainThread:31438 [wandb_run.py:_redirect():2447] Wrapping output streams.
+2026-11-14 00:01:02,372 INFO    MainThread:31438 [wandb_run.py:_redirect():2470] Redirects installed.
+2026-11-14 00:01:02,374 INFO    MainThread:31438 [wandb_init.py:init():1015] run started, returning control to user process
+2026-11-14 00:01:03,553 INFO    MainThread:31438 [wandb_run.py:_finish():2300] finishing run sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/byu69e9z
+2026-11-14 00:01:03,553 INFO    MainThread:31438 [wandb_run.py:_atexit_cleanup():2495] got exitcode: 0
+2026-11-14 00:01:03,553 INFO    MainThread:31438 [wandb_run.py:_restore():2477] restore
+2026-11-14 00:01:03,553 INFO    MainThread:31438 [wandb_run.py:_restore():2483] restore done
+2026-11-14 00:01:10,135 INFO    MainThread:31438 [wandb_run.py:_footer_sync_info():3908] logging synced files

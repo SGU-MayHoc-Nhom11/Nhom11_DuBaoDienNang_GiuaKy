@@ -1,0 +1,44 @@
+{
+  "os":  "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+  "python":  "CPython 3.13.11",
+  "startedAt":  "2026-11-13T17:00:37.436309Z",
+  "args":  [
+    "-f",
+    "/private/var/folders/_b/v_z3kvnn4yn75zsmzjhd9x7m0000gn/T/tmp19jvsub0.json",
+    "--HistoryManager.hist_file=:memory:"
+  ],
+  "program":  "<python with no main file>",
+  "git":  {
+    "remote":  "https://github.com/SGU-MayHoc-Nhom11/Nhom11_DuBaoDienNang_GiuaKy.git",
+    "commit":  "eaa3cd95922ac6a646e994561e6d2aa45236ea08"
+  },
+  "email":  "caongochan142@gmail.com",
+  "root":  "/Users/caongochan/Documents/Nhom11_DuBaoDienNang_GiuaKy/notebooks/eda",
+  "host":  "Miucas-Macbook.local",
+  "executable":  "/opt/miniconda3/bin/python",
+  "cpu_count":  8,
+  "cpu_count_logical":  8,
+  "disk":  {
+    "/":  {
+      "total":  "245107195904",
+      "used":  "222610223104"
+    }
+  },
+  "memory":  {
+    "total":  "17179869184"
+  },
+  "cpu":  {
+    "model":  "Apple M2"
+  },
+  "apple":  {
+    "name":  "Apple M2",
+    "ecpuCores":  4,
+    "pcpuCores":  4,
+    "gpuCores":  8,
+    "memoryGb":  16,
+    "swapTotalBytes":  "9663676416",
+    "ramTotalBytes":  "17179869184",
+    "macModel":  "Mac14,2"
+  },
+  "writerId":  "01a1d5da-a0c1-7595-99a0-2efea8e3b93e"
+}
