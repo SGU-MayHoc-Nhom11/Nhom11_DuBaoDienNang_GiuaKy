@@ -1,1 +1,0 @@
-{"columns":["bien","Pearson","Spearman","Muc_do_Pearson","Muc_do_Spearman"],"data":[["Voltage",-0.3794,-0.3417,"yếu","yếu"],["Global_intensity",0.9994,0.9981,"mạnh","mạnh"],["Sub_metering_1",0.4964,0.4418,"trung bình","trung bình"],["Sub_metering_2",0.4402,0.1876,"trung bình","rất yếu"],["Sub_metering_3",0.6955,0.6936,"trung bình","trung bình"]]}
