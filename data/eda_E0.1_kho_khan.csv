@@ -1,0 +1,4 @@
+﻿Khó khăn,Bằng chứng (số thật),Cách xử lý,Xử lý ở đâu
+Giá trị thiếu ghi theo 2 kiểu khác nhau,6 cột ghi thiếu bằng '?' (25.979 dòng mỗi cột); Sub_metering_3 để trống (25.979 dòng). Đọc mặc định thì 6/7 cột đo thành chuỗi,"Khai báo na_values='?' khi đọc để mọi cột đo thành số, ô trống tự thành NaN","01_cleaning, mục 1"
+"Thời gian lưu ở 2 cột chuỗi, định dạng ngày kiểu Pháp","Date dạng dd/mm/yyyy, Time dạng hh:mm:ss; 2.075.259 dòng, bước 1 phút, 0 mốc trùng","Gộp Date và Time thành datetime với format '%d/%m/%Y %H:%M:%S' (không để pandas tự đoán, tránh lẫn ngày/tháng)","01_cleaning, mục 1"
+Tháng đầu và tháng cuối không đủ,"2006-12 chỉ có 49% số phút, 2010-11 có 86%",Không so sánh trực tiếp 2 tháng này với tháng khác; khi tính trung bình theo năm dùng năm vận hành tháng 12 đến tháng 11,02_E0.6 (xu hướng dài hạn)
