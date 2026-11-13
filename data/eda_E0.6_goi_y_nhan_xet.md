@@ -1,0 +1,5 @@
+- **[RQ1-mùa]** Tháng có công suất trung bình cao nhất là tháng 12 (1,490 kW), thấp nhất là tháng 8 (0,573 kW).
+- **[RQ1-mùa]** Trung bình theo mùa: Xuân 1,103 kW; Hè 0,727 kW; Thu 1,135 kW; Đông 1,418 kW. Mùa cao nhất là Đông, thấp nhất là Hè, chênh nhau 95,1%.
+- **[RQ1-mùa]** Giữa mùa Đông và mùa Hè, chênh lệch theo giờ lớn nhất lúc 20h (Đông 2,493 kW, Hè 1,000 kW).
+- **[RQ1-xu hướng]** Trung bình theo năm vận hành (tháng 12 đến tháng 11): năm 1 1,106 kW; năm 2 1,102 kW; năm 3 1,071 kW; năm 4 1,088 kW. Năm 4 so với năm 1: thấp hơn 1,6%.
+- **[RQ1-xu hướng]** Có 2 tháng đo được dưới 90% số giờ (cần thận trọng khi đọc giá trị các tháng này): 08/2010, 09/2010.
