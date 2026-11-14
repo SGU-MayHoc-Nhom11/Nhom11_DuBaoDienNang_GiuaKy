@@ -83,6 +83,7 @@ data/processed/  hourly_clean.csv, features.csv và bảng kết quả đặc tr
 notebooks/       làm sạch, tạo đặc trưng, baseline, tổng hợp kết quả và phân tích sai số
   eda/           8 notebook EDA con (E0.1–E0.8), bản gộp 00_EDA_tong_hop_Han, gop_eda.py
     phien_ban_cu/  các phiên bản cũ (02_eda các ngày 01/11, 07/11; bản nháp 13/11)
+  phien_ban_cu/   các phiên bản cũ của 01_cleaning lấy từ lịch sử Git (01/11, 13/11)
 src/             tạo đặc trưng, chia dữ liệu, huấn luyện, đánh giá và diễn giải
 figures/         hình kết quả .png/.svg
 logs/            experiment_log.xlsx (nhật ký thực nghiệm), checkpoint Test day5_test_metrics.json, log chạy notebook (*.log)
