@@ -1,0 +1,2 @@
+﻿ma,mo_hinh,tap_danh_gia,so_fold,so_dong_train,rmse_tb,rmse_std,mae_tb,r2_tb,thoi_gian_cv_giay,file_log
+05a,Random Forest mặc định,CV-Train,5,25545,0.5572978827734002,0.05555420743138164,0.3945972694855532,0.59983144939448,137.14846039999975,2026-11-15_1120_05a_random_forest_mac_dinh_Nhung.log
