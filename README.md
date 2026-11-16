@@ -133,7 +133,6 @@ models/xgboost_best_train_cv.joblib       Nhung (916431e → 0ace656); bản Ran
 nhat_ky/                                  Han.md (Hân), Nhung.md (Nhung)
 evidence/                                 Hân – ảnh W&B và sổ thí nghiệm (fa43e98)
 report/, slides/                          Linh (28f298c → fbbb1c9); slide do Hân tải lên 07/11 (00ce0b3), Linh đổi tên 15/11
-nguon_so_lieu_Nhung.xlsx                  Nhung (44b1259) – đã chép vào tab Nguồn số liệu của sổ thí nghiệm
 QUY_UOC_NHOM11.md                         Linh, Nhung (ea2f390 → 0ace656)
 requirements.txt                          Linh (d2d7a08 → 71808d3)
 ```
