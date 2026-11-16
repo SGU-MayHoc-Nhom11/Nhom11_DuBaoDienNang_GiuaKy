@@ -1,3 +1,16 @@
+# Tác giả: An Nhung (Nhung)
+# Ngày tạo: 03/11/2026 (commit 0ace656)
+# Mục đích: Chạy một lần toàn bộ so sánh trên tập dòng chung (25.545 Train / 8.272 Test):
+#           CV-Train, fit toàn Train, chấm Test một lần cho cấu hình đã chốt; ghi kết quả vào
+#           logs/experiment_log.xlsx (EXP-011 → EXP-022), lưu mô hình vào models/.
+#           _assert_not_previously_run() chặn chạy lại Test.
+# Lịch sử sửa:
+# - 03/11/2026 (0ace656): bản đầu
+# - 04/11/2026 (942f4da): tạm ghi log ra logs/experiment_log_nhung_day5_test.xlsx
+# - 04/11/2026 (921af3d): ghi thêm kết quả Test của Naive t-1, Naive t-24 vào log
+# - 06/11/2026 (9c66b57): trả đường dẫn log về logs/experiment_log.xlsx dùng chung
+# - 16/11/2026: thêm phần đầu file (tác giả, ngày tạo, mục đích, lịch sử sửa); không sửa code
+
 """Run the shared Train/CV/Test comparison once and log each result centrally."""
 from __future__ import annotations
 

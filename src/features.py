@@ -1,3 +1,16 @@
+# Tác giả: An Nhung (Nhung)
+# Ngày tạo: 30/10/2026 (commit 41f81b0)
+# Mục đích: Tạo 26 đặc trưng và nhãn t+1 cho bài toán dự báo công suất giờ kế tiếp
+#           (lag 1/24/168 giờ, rolling 3/24/168 giờ, 6 phép đo tại t, lịch của t+1, cờ thiếu/điền),
+#           và kiểm tra không rò rỉ tương lai bằng assert_no_future_leakage().
+#           Được gọi từ notebooks/03_features.ipynb; đầu ra data/processed/features.csv.
+# Lịch sử sửa:
+# - 30/10/2026 (41f81b0): bản nháp đầu – make_supervised_features(), lag, rolling, lịch
+# - 31/10/2026 (ded5aad): tách lại phần dựng đặc trưng, thêm assert_no_future_leakage()
+# - 01/11/2026 (90738fc): dùng các cột *_ffill cho phép đo, thêm cờ is_filled, ffill_is_missing
+# - 05/11/2026 (615eee2): thêm chú thích tiếng Việt cho từng nhóm đặc trưng
+# - 16/11/2026: thêm phần đầu file (tác giả, ngày tạo, mục đích, lịch sử sửa); không sửa code
+
 """Tạo đặc trưng để dự báo trước một giờ công suất điện hộ gia đình.
 
 Quy ước dữ liệu đầu vào
