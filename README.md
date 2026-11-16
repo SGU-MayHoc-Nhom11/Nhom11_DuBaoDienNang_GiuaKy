@@ -89,7 +89,7 @@ figures/         hình kết quả .png/.svg
 logs/            experiment_log.xlsx (nhật ký thực nghiệm), checkpoint Test day5_test_metrics.json, log chạy notebook (*.log)
   eda_log/       log từng lần chạy các notebook EDA
 models/          pipeline đã fit (.joblib), bản Random Forest lớn được giữ cục bộ
-thi_nghiem/      bảng từng fold, bảng đối chiếu và nguồn số liệu của Linh
+thi_nghiem/      bảng từng fold và bảng đối chiếu
 tong_ket_mo_hinh/ bảng đọc từ kết quả đã lưu
 nhat_ky/         nhật ký cá nhân từng ngày của mỗi thành viên (<Tên>.md)
 evidence/        ảnh chụp minh chứng: trang W&B project cuoi-ky-du-bao-dien-nang, sổ thí nghiệm Google Sheet
@@ -113,7 +113,6 @@ Cao Ngọc Hân – Nguyễn An Nhung – Trần Đỗ Khánh Linh
 |---|---|---|
 | Ba baseline chạy lại | `thi_nghiem/baseline/*_folds.csv`, `*_summary.csv`, `*_doi_chieu.csv` | Ba notebook `04_*_Linh`, log cùng tên trong `logs/` |
 | Phân tích sai số CV-Train | `figures/cv_train/06_*.png` | Notebook `06_phan_tich_sai_so.ipynb` và log console |
-| Nguồn số liệu chương 5.5–6 | `nguon_so_lieu_Linh.xlsx`, `thi_nghiem/nguon_so_lieu_Linh.csv` | EXP, CSV và output notebook gốc, từng ô có đường dẫn nguồn |
 | Phiên bản cũ | `notebooks/phien_ban_cu/`, `phien_ban_Linh.json` | Nội dung nguyên bản từ commit Git có ngày và SHA-256 |
 | Vấn đề EXP-010/014 | `nhat_ky/ghi_chu_EXPERIMENT_LOG_Linh.md` | Đối chiếu các commit của Experiment Log |
 | Caption chương 5–6 | `report/Nhom11_DuBaoDienNang_GiuaKy.docx` | Notebook, CSV và file hình ghi tại từng caption |
