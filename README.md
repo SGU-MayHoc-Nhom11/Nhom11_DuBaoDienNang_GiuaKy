@@ -1,122 +1,200 @@
 # Nhóm 11 – Dự báo công suất tiêu thụ điện năng hộ gia đình
 
-Bài toán là hồi quy chuỗi thời gian có giám sát: dự báo `Global_active_power` trung bình của giờ kế tiếp, `t+1`, từ thông tin đã có đến hết giờ `t`.
+Thành viên: Cao Ngọc Hân (nhóm trưởng) – Nguyễn An Nhung – Trần Đỗ Khánh Linh.
 
-## 1. Nguồn dữ liệu (Hân)
+README này là bản đồ để rà repo: mỗi file và thư mục ghi **ai làm** và **commit nào**. Có thể kiểm lại bằng `git log --follow -- <đường dẫn>`. Ngày 17/11/2026 Hân gom notebook và log theo từng bước, lấy `notebooks/eda/` và `logs/eda_log/` làm mẫu. Lịch sử từng file vẫn còn, xem bằng `git log --follow`. Nhật ký trước 17/11 ghi đường dẫn cũ (`notebooks/<tên>.ipynb`, `logs/<tên>.log`).
 
-- Bộ dữ liệu: *Individual Household Electric Power Consumption* – Hebrail & Bérard (2012), UCI Machine Learning Repository.
-- DOI: `10.24432/C58K54`; giấy phép: CC BY 4.0.
-- Ngày tải: 30/10/2026.
-- Tệp ZIP trong `data/raw/`: `individual+household+electric+power+consumption.zip` (19,68 MB). Giải nén thành `household_power_consumption.txt` (126,80 MB; không đưa lên GitHub vì vượt giới hạn dung lượng).
-- SHA-256:
-  - ZIP: `9f84b46ade8a2d8e1286ec4b2b6c2987a45a755c59f263be3b3b3d10dfbda3ff`
-  - TXT: `4259c9d7ece5dbee9ab8d53682baac68d791c864f0f64a52b4043cb3b90894b7`
-- Dữ liệu có 2.075.259 dòng, 9 cột, ghi nhận mỗi phút từ 16/12/2006 17:24 đến 26/11/2010 21:02. Xem thêm `data/raw_data_info.md`.
+## 1. Bài toán
 
-Giải nén trong PowerShell từ thư mục gốc repo:
+- **Bài toán:** hồi quy chuỗi thời gian có giám sát. Dự báo `Global_active_power` (kW) trung bình của giờ kế tiếp `t+1`, từ thông tin có đến hết giờ `t`.
+- **Đầu vào:** 26 đặc trưng tạo trong `notebooks/dac_trung/03_features.ipynb`: trễ 1, 24, 168 giờ; trung bình và độ lệch chuẩn trượt 3, 24, 168 giờ; 6 phép đo tại `t`; lịch của `t+1`; cờ thiếu/điền; số phút đo.
+- **Đầu ra:** một số thực, công suất trung bình giờ `t+1`.
+- **Thước đo:** RMSE (chọn cấu hình), MAE, R², tính bằng `src/evaluate.py`.
+- **Câu hỏi nghiên cứu:** RQ1 công suất thay đổi theo thời gian thế nào; RQ2 các biến đo liên hệ thế nào với công suất; RQ3 các mô hình khác nhau thế nào về sai số dự báo `t+1`.
 
-```powershell
-Expand-Archive -LiteralPath 'data/raw/individual+household+electric+power+consumption.zip' -DestinationPath 'data/raw'
-Get-FileHash 'data/raw/household_power_consumption.txt' -Algorithm SHA256
+## 2. Cách nhóm giải quyết và vì sao ghi log
+
+1. EDA dữ liệu thô mức phút trước (E0.1–E0.3) để biết dữ liệu khó ở đâu, rồi mới tiền xử lý (`01_cleaning`).
+2. Tổng hợp theo giờ, EDA theo giờ trả lời RQ1, RQ2 (E0.4–E0.8).
+3. Tạo đặc trưng, kiểm tra không rò rỉ tương lai.
+4. Baseline (Naive t−1, Naive t−24, Linear Regression), rồi Random Forest, XGBoost, XGBoost tinh chỉnh bằng `GridSearchCV`.
+5. Chọn cấu hình bằng `TimeSeriesSplit` 5 fold trong Train (12/2006–11/2009). Test (12/2009–11/2010) chỉ chấm một lần cho cấu hình đã chốt (EXP-018 → EXP-022), không chạy lại.
+6. Phân tích sai số theo giờ, mùa, ngày thường và cuối tuần.
+
+**Vì sao ghi log:** mỗi lần chạy notebook tạo một file log riêng có ngày giờ, tên người chạy và toàn bộ output console. Nhờ vậy mỗi con số trong báo cáo truy được về một lần chạy thật, và các lần chạy lại hay chạy lỗi vẫn để lại dấu vết. Log nằm trong `logs/<bước>_log/`, cùng tên bước với thư mục notebook.
+
+## 3. Tài liệu ở đâu
+
+| Tài liệu | Vị trí |
+|---|---|
+| Báo cáo | `report/Nhom11_DuBaoDienNang_GiuaKy.docx` |
+| Slide | `slides/Nhom11_DuBaoDienNang_GiuaKy.pptx` |
+| Sổ thí nghiệm (RQ, kế hoạch, kết quả có link W&B, so sánh, phân công, nguồn số liệu, nhật ký, kiểm tra chéo) | Google Sheet `So_thi_nghiem_DuBaoDienNang_Nhom11`: https://docs.google.com/spreadsheets/d/1RtQVZ9b1St0k87rLDhcY1LoY_NWXwgwrkXPh-efEFhY |
+| Nhật ký thực nghiệm gốc (EXP-001 → EXP-022) | `logs/experiment_log.xlsx` |
+| W&B | project `cuoi-ky-du-bao-dien-nang`: https://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang; danh sách link `logs/wandb_links_experiment_log.csv` |
+| Log từng lần chạy | `logs/<bước>_log/` |
+| Kết quả từng thí nghiệm (bảng từng fold, đối chiếu) | `thi_nghiem/` |
+| Bảng tổng kết mô hình | `tong_ket_mo_hinh/` |
+| Nhật ký cá nhân | `nhat_ky/<Tên>.md` |
+| Minh chứng | `evidence/` |
+| Quy ước nhóm | `QUY_UOC_NHOM11.md` |
+
+## 4. Cây thư mục, người làm và commit
+
+Mã commit ghi theo dạng `commit tạo → commit sửa gần nhất`. `Hân` = tài khoản Cao Ngọc Hân / CaoNgocHan13; `Nhung` = An Nhung; `Linh` = L83y12.
+
+```text
+data/
+  raw/                                    Hân – file ZIP gốc UCI (1a4db74, 30/10); bản .txt giải nén không đưa lên GitHub
+  raw_data_info.md, raw_describe.csv,
+  raw_sample_10rows.csv                   Hân – thông tin dữ liệu thô (4ed6cb8, 31/10)
+  quality_control_table.csv/.md,
+  missing_gaps_top10.csv,
+  outlier_iqr_table.csv                   Hân – output 01_cleaning (bf2cddc, 01/11)
+  eda_rq1_*.csv, eda_rq2_*.csv,
+  eda_nhan_xet.md                         Hân – output EDA theo giờ (74a9949 → 9854fab, 01/11)
+  eda_00_*.csv/.txt, eda_E0.x_*           Hân – output EDA E0.1–E0.8 (15b72c2 → 01dee4e, 13/11)
+  eda_goi_y_nhan_xet.md                   Hân (74a9949 → 01dee4e)
+  processed/
+    hourly_clean.csv                      Hân – 34.588 giờ (bf2cddc, 01/11)
+    features.csv                          Nhung – 26 đặc trưng + nhãn (6b71f24, 01/11)
+    feature_importance_train_models.csv,
+    linear_regression_train_coefficients.csv   Nhung (d08787e → 0ace656, 03/11)
+    day6_*.csv, bang_train_cv_test_rmse.csv    Linh (a3dd4d7, 06/11)
+
+notebooks/
+  tien_xu_ly/                             Hân
+    01_cleaning.ipynb                     (7bdea77 → b8cad9c)
+    phien_ban_cu/                         4 bản cũ 01_cleaning, Hân lấy từ lịch sử Git (c61916c, 14/11)
+  eda/                                    Hân
+    00_E0.1 … 00_E0.3                     EDA dữ liệu thô mức phút (15b72c2, f98c1a0 → 006d32b)
+    02_E0.4 … 02_E0.8                     EDA theo giờ, RQ1, RQ2 (cdf1bfd → d6696d2)
+    00_EDA_tong_hop_Han.ipynb, gop_eda.py bản gộp sinh bằng script (cdf1bfd → 006d32b)
+    phien_ban_cu/                         02_eda các ngày 01/11, 07/11; bản gộp nháp 13/11 (f98c1a0)
+  dac_trung/                              Nhung
+    03_features.ipynb                     (f45f593 → 24ede34; bật log 16/11)
+    phien_ban_cu/                         5 bản cũ, Nhung lấy từ lịch sử Git (0b87c22, 15/11)
+  baseline/                               Linh
+    04_naive_t1_Linh, 04_naive_t24_Linh,
+    04_linear_regression_Linh             mỗi baseline một notebook, chỉ CV-Train (2c05bcf, 15/11)
+    04_baseline.ipynb                     chỉ đọc bảng tổng hợp 3 baseline (8e5fc32 → 2c05bcf)
+    phien_ban_cu/                         5 bản cũ 04_baseline + 04_baseline_v2_Linh + phien_ban_Linh.json (2c05bcf)
+  mo_hinh/                                Nhung
+    05a_random_forest_mac_dinh_Nhung      (69bbff1, 15/11)
+    05b_xgboost_mac_dinh_Nhung            (2978ed2, 15/11)
+    05c_xgboost_gridsearch_Nhung          (a58fc3b, 15/11)
+    05_models.ipynb                       bảng tổng hợp, chỉ đọc experiment_log.xlsx (916431e → 615eee2)
+    phien_ban_cu/                         6 bản cũ 05_models, Nhung lấy từ lịch sử Git (65afdf6, 16/11)
+  phan_tich_sai_so/                       Linh (Nhung sửa 03/11)
+    06_phan_tich_sai_so.ipynb             (cdd5fb9 → 2c05bcf; từ 15/11 mặc định chỉ chạy CV-Train)
+    phien_ban_cu/                         5 bản cũ, Linh lấy từ lịch sử Git (2c05bcf)
+  nhap_wandb/                             Hân
+    07_nhap_wandb_experiment_log_Han      nhập EXP-001 → 022 lên W&B, không train lại (eaa3cd9 → 706d191)
+
+logs/
+  experiment_log.xlsx                     Linh, Nhung – nhật ký thực nghiệm gốc (d2d7a08 → 6d66e84)
+  day5_test_metrics.json                  Nhung – checkpoint Test một lần (d08787e → 0ace656)
+  wandb_links_experiment_log.csv          Hân (706d191)
+  tien_xu_ly_log/                         Hân – 01_cleaning (9a7cfb7)
+  eda_log/                                Hân – E0.1 → E0.8 và bản gộp (13–14/11)
+  dac_trung_log/                          Nhung – 03_features (24ede34, 16/11; lần 21:50 lỗi W&B, lần 22:47 chạy xong)
+  baseline_log/                           Linh – 04_* (6d66e84, chạy 15/11)
+  mo_hinh_log/                            Nhung – 05a, 05b, 05c (69bbff1, 2978ed2, a58fc3b)
+  phan_tich_sai_so_log/                   Linh – 06 chế độ CV-Train (6d66e84, chạy 15/11)
+  nhap_wandb_log/                         Hân – 07 (d6696d2, 706d191)
+
+src/
+  00_raw_info.py                          Hân (30483f9)
+  features.py                             Nhung (41f81b0 → 74d5c5b)
+  modeling.py, run_model_comparison.py,
+  day5_interpretation.py,
+  day5_pipeline_diagram.py,
+  day5_test_evaluation.py                 Nhung (916431e/0ace656/d08787e → 74d5c5b)
+  split.py, evaluate.py, log_utils.py,
+  __init__.py                             Linh (915d244), Nhung sửa split.py, log_utils.py ngày 03, 05/11
+  day6_fold_diagnostics.py                Linh (a3dd4d7 → 2c05bcf)
+  baseline_cv.py, notebook_logging.py,
+  execute_notebook_linh.py                Linh (2c05bcf, 15/11)
+  tong_ket_mo_hinh_linh.py                Linh (fbbb1c9)
+
+figures/
+  00_*, 01_*, 02_*                        Hân – hình EDA và tiền xử lý
+  04_*                                    Linh – baseline
+  05_*                                    Nhung – importance, hệ số, pipeline (05_pipeline_ve_tay_Nhung vẽ tay, 18ef409)
+  05a_*, 05b_*, 05c_*                     Nhung – RMSE từng fold, lưới cấu hình
+  06_*                                    Linh – phân tích sai số trên Test (a3dd4d7, 06/11)
+  cv_train/06_*                           Linh – lượt CV-Train 15/11 (2c05bcf)
+
+thi_nghiem/
+  05a_…_Nhung/, 05b_…_Nhung/, 05c_…_Nhung/   Nhung – bảng từng fold, so sánh với bản cũ
+  baseline/                               Linh – bảng từng fold, tóm tắt, đối chiếu với EXP-001/003/005
+tong_ket_mo_hinh/                         Linh – bảng đọc từ experiment_log.xlsx (fbbb1c9)
+models/xgboost_best_train_cv.joblib       Nhung (916431e → 0ace656); bản Random Forest 55 MB không đưa lên GitHub
+nhat_ky/                                  Han.md (Hân), Nhung.md (Nhung)
+evidence/                                 Hân – ảnh W&B và sổ thí nghiệm (fa43e98)
+report/, slides/                          Linh (28f298c → fbbb1c9); slide do Hân tải lên 07/11 (00ce0b3), Linh đổi tên 15/11
+QUY_UOC_NHOM11.md                         Linh, Nhung (ea2f390 → 0ace656)
+requirements.txt                          Linh (d2d7a08 → 71808d3)
 ```
 
-Trên macOS/Linux, dùng `unzip` và `sha256sum` hoặc `shasum -a 256` để giải nén và kiểm tra mã băm.
+## 5. Bảng tổng hợp thí nghiệm
 
-## 2. Mô hình và cách đánh giá (Nhung)
+Số trong bảng chép từ log và sổ thí nghiệm, không tính lại.
 
-Đầu vào là 26 đặc trưng được tạo trong `notebooks/03_features.ipynb`. Mọi mô hình dùng cùng tập dòng: loại 168 dòng warm-up đầu chuỗi, nhãn thiếu và dòng không tính được dự báo Naive `t−1` hoặc `t−24`. Còn 33.817 dòng; chia theo thời điểm nhãn `t+1` thành 25.545 dòng Train và 8.272 dòng Test.
+| Mã | RQ | Chứng minh gì | Ai | Làm thế nào | Ngày | Notebook | Log | Kết quả chính |
+|---|---|---|---|---|---|---|---|---|
+| E0.1 | nền | Dữ liệu thô ghi thế nào | Hân | Đọc dạng chuỗi, đếm `?` và ô trống, kiểm trục thời gian | 13/11 | `eda/00_E0.1_…` | `eda_log/2026-11-14_0000_00_E0.1_…` | 2.075.259 dòng × 9 cột; 25.979 dòng thiếu mỗi cột |
+| E0.2 | nền | Thiếu ở đâu, bao lâu | Hân | Gom phút thiếu thành khoảng | 13/11 | `eda/00_E0.2_…` | `eda_log/2026-11-14_0000_00_E0.2_…` | 71 khoảng thiếu, dài nhất 7.226 phút |
+| E0.3 | nền | Phân bố, quan hệ các cột mức phút | Hân | Thống kê 7 biến, quan hệ P–V·I | 13/11 | `eda/00_E0.3_…` | `eda_log/2026-11-14_0000_00_E0.3_…` | r(công suất, dòng điện) = 0,999 |
+| PRE-01 | nền | Làm sạch, tổng hợp theo giờ | Hân | Giờ hợp lệ khi ≥ 30/60 phút, điền tiến tối đa 2 giờ | 01/11 | `tien_xu_ly/01_cleaning` | `tien_xu_ly_log/2026-11-13_1940_01_cleaning.log` | 34.588 giờ, 431 giờ thiếu |
+| E0.4 | RQ1 | Phân bố công suất theo giờ | Hân | Histogram | 01/11, tách 13/11 | `eda/02_E0.4_…` | `eda_log/2026-11-14_0001_02_E0.4_…` | Skew 1,30 |
+| E0.5 | RQ1 | Theo giờ, thứ | Hân | Trung bình, heatmap thứ × giờ | 01/11, tách 13/11 | `eda/02_E0.5_…` | `eda_log/2026-11-14_0001_02_E0.5_…` | Cao nhất 20h (1,899 kW), cuối tuần cao hơn 19,2% |
+| E0.6 | RQ1 | Theo tháng, mùa, năm | Hân | Trung bình theo nhóm | 01/11, tách 13/11 | `eda/02_E0.6_…` | `eda_log/2026-11-14_0001_02_E0.6_…` | Đông 1,418 kW, Hè 0,727 kW |
+| E0.7 | RQ1 | Chu kỳ, công tơ phụ | Hân | ACF trễ 1–200 giờ | 01/11, tách 13/11 | `eda/02_E0.7_…` | `eda_log/2026-11-14_0001_02_E0.7_…` | ACF 1h 0,713; 24h 0,436; 168h 0,461 |
+| E0.8 | RQ2 | Tương quan các biến | Hân | Pearson, Spearman, tương quan trễ | 01/11, tách 13/11 | `eda/02_E0.8_…` | `eda_log/2026-11-14_0002_02_E0.8_…` | Global_intensity 0,999 cùng giờ, 0,714 trễ 1 giờ |
+| FE | RQ3 | 26 đặc trưng, không rò rỉ | Nhung | `make_supervised_features`, `assert_no_future_leakage` | 30/10–07/11, chạy lại 16/11 | `dac_trung/03_features` | `dac_trung_log/2026-11-16_2247_03_features.log` | 34.588 × 27; Leakage assertion PASSED; Train 25.545 / Test 8.272 |
+| SPLIT, EVAL | RQ3 | Chia theo nhãn `t+1`, hàm đánh giá chung | Linh | `src/split.py`, `src/evaluate.py` | 02/11 | – | – | Train 12/2006–11/2009, Test 12/2009–11/2010 |
+| EXP-001 → 006 | RQ3 | Baseline | Linh | Naive t−1, Naive t−24, LR; CV-Train và Train | 01/11; tách notebook 15/11 | `baseline/04_*_Linh` | `baseline_log/` | RMSE CV-Train: Naive t−1 0,6841; Naive t−24 0,9414; LR 0,5933 (chạy lại 15/11 lệch 0,0000) |
+| EXP-011 → 013 | RQ3 | RF, XGBoost mặc định, XGBoost tinh chỉnh | Nhung | TimeSeriesSplit 5 fold; GridSearchCV 8 cấu hình | 03/11; tách notebook 15/11 | `mo_hinh/05a`, `05b`, `05c` | `mo_hinh_log/` | RMSE CV-Train: RF 0,5573; XGB mặc định 0,5814; XGB tối ưu 0,5294 |
+| EXP-015 → 017 | RQ3 | Sai số trên Train (xét overfitting) | Nhung | Fit toàn Train | 03/11 | `src/run_model_comparison.py` | `logs/experiment_log.xlsx` | RMSE Train: RF 0,1999; XGB mặc định 0,3453; XGB tối ưu 0,4697 |
+| EXP-018 → 022 | RQ3 | Test một lần | Nhung | Cấu hình đã chốt bằng CV-Train | 03/11 | `src/run_model_comparison.py` | `logs/experiment_log.xlsx`, `logs/day5_test_metrics.json` | RMSE Test: Naive t−1 0,6282; LR 0,5471; RF 0,4841; XGB tối ưu 0,4750 |
+| EXP-007 → 010 | – | Số cũ trên tập 25.788 dòng | Nhung | – | 02/11 | – | `logs/experiment_log.xlsx` | Không dùng cho kết quả chính |
+| IMP | RQ3 | Đặc trưng quan trọng | Nhung | Impurity RF, gain XGB, hệ số LR, trên Train | 03–04/11 | `src/day5_interpretation.py` | – | Global_intensity_at_t: RF 0,472, XGB 0,599 |
+| ERR | RQ3 | Mô hình sai ở đâu trên Test | Linh | Tính lại từ mô hình đã lưu, không train lại | 02–07/11 | `phan_tich_sai_so/phien_ban_cu/06_…` | – | RMSE tính lại khớp EXP-018 → 022 |
+| FOLD | RQ3 | Chênh lệch ổn định qua fold không | Linh | So sánh cặp theo 5 fold | 06/11 | `src/day6_fold_diagnostics.py` | – | XGB tối ưu thấp hơn Naive t−1 ở 5/5 fold |
 
-Các mô hình gồm Naive `t−1`, Naive `t−24`, Linear Regression, Random Forest mặc định, XGBoost mặc định và XGBoost tinh chỉnh. Pipeline dùng `SimpleImputer(strategy="median")` để điền đầu vào thiếu; bộ điền được fit riêng trong từng fold. Linear Regression còn dùng `StandardScaler`; mô hình cây không cần chuẩn hóa. Seed cho mô hình có yếu tố ngẫu nhiên là `random_state=42`.
+## 6. Cách chạy lại
 
-Chọn cấu hình bằng `TimeSeriesSplit` 5-fold bên trong Train. `GridSearchCV` thử 8 cấu hình XGBoost và xếp hạng theo RMSE CV-Train. Cấu hình đã chốt: `learning_rate=0.05`, `max_depth=6`, `n_estimators=100`. MAE và R² dùng để diễn giải; Test chỉ đánh giá cấu hình đã chốt, không dùng để chọn mô hình hay tham số.
-
-## 3. Cài đặt và chạy lại
-
-Từ thư mục gốc repo, tạo môi trường và cài thư viện:
-
-```powershell
+```bash
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+source .venv/bin/activate          # Windows: .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 ```
 
-Trên macOS/Linux, lệnh kích hoạt môi trường là `source .venv/bin/activate`. Trong VS Code, chọn môi trường `.venv` làm kernel cho notebook.
+Giải nén `data/raw/individual+household+electric+power+consumption.zip` vào `data/raw/` trước. Chạy theo thứ tự, mỗi notebook bấm Restart + Run All (hoặc `jupyter nbconvert --to notebook --execute --inplace <notebook>`):
 
-Chạy lần lượt các bước chuẩn bị dữ liệu:
+| Bước | Notebook |
+|---|---|
+| 0 | `notebooks/eda/00_E0.1` → `00_E0.3` |
+| 1 | `notebooks/tien_xu_ly/01_cleaning.ipynb` |
+| 2 | `notebooks/eda/02_E0.4` → `02_E0.8` (bản gộp: `00_EDA_tong_hop_Han.ipynb`) |
+| 3 | `notebooks/dac_trung/03_features.ipynb` |
+| 4 | `notebooks/baseline/04_naive_t1_Linh`, `04_naive_t24_Linh`, `04_linear_regression_Linh`, rồi `04_baseline` |
+| 5 | `notebooks/mo_hinh/05a`, `05b`, `05c`, rồi `05_models` |
+| 6 | `notebooks/phan_tich_sai_so/06_phan_tich_sai_so.ipynb` |
 
-| Bước | Notebook | Kết quả |
-|---|---|---|
-| 0 | `notebooks/eda/00_E0.1` → `00_E0.3` | EDA dữ liệu thô mức phút (trước tiền xử lý): cách ghi, giá trị thiếu, phân bố, quan hệ giữa các cột; bảng khó khăn dữ liệu, hình `00_*` |
-| 1 | `notebooks/01_cleaning.ipynb` | `data/processed/hourly_clean.csv` (34.588 giờ), bảng kiểm soát chất lượng và hình `01_*` |
-| 2 | `notebooks/eda/02_E0.4` → `02_E0.8` | EDA dữ liệu theo giờ trả lời RQ1, RQ2: bảng `data/eda_rq*.csv` và hình `02_*` |
-| – | `notebooks/eda/00_EDA_tong_hop_Han.ipynb` | Bản gộp E0.1 → E0.8 đọc từ trên xuống (sinh bằng `notebooks/eda/gop_eda.py`); `data/eda_00_kho_khan_xu_ly.csv`, `data/eda_goi_y_nhan_xet.md` |
-| 3 | `notebooks/03_features.ipynb` | `data/processed/features.csv` |
-| 4 | `notebooks/04_naive_t1_Linh.ipynb`, `04_naive_t24_Linh.ipynb`, `04_linear_regression_Linh.ipynb` | Mỗi baseline chạy 5 fold CV-Train riêng, có log, CSV và hình. `04_baseline.ipynb` chỉ đọc bảng tổng hợp |
-| 5 | `notebooks/05_models.ipynb` | Bảng tổng hợp kết quả mô hình đọc từ `logs/experiment_log.xlsx` |
-| 6 | `notebooks/06_phan_tich_sai_so.ipynb` | Phân tích dự báo validation của Train, ghi hình riêng ở `figures/cv_train/` |
+**Không chạy lại Test.** Test đã chấm một lần ngày 03/11 (EXP-018 → 022). Không chạy `python -m src.run_model_comparison` chỉ để xem lại kết quả.
 
-Lượt cuối kỳ ngày 15/11 dùng ba notebook baseline riêng, chỉ chạy CV-Train. `notebooks/05_models.ipynb` đọc kết quả nhóm từ `logs/experiment_log.xlsx`. Output Test dùng cho báo cáo được giữ trong các phiên bản notebook cũ và log gốc.
+Mỗi lần chạy notebook tạo một file `logs/<bước>_log/<năm-tháng-ngày>_<giờphút>_<tên notebook>.log` (ô log PL1 bản 2 ở đầu notebook).
 
-Script huấn luyện và chấm Test cho Random Forest, XGBoost (phần của Nhung):
+## 7. Nguồn dữ liệu
 
-```powershell
-python -m src.run_model_comparison
-```
+- *Individual Household Electric Power Consumption* – Hebrail & Bérard (2012), UCI Machine Learning Repository. DOI `10.24432/C58K54`, giấy phép CC BY 4.0. Hân tải ngày 30/10/2026.
+- ZIP trong `data/raw/` (19,68 MB), SHA-256 `9f84b46ade8a2d8e1286ec4b2b6c2987a45a755c59f263be3b3b3d10dfbda3ff`. Giải nén ra `household_power_consumption.txt` (126,80 MB, không đưa lên GitHub), SHA-256 `4259c9d7ece5dbee9ab8d53682baac68d791c864f0f64a52b4043cb3b90894b7`.
+- 2.075.259 dòng, 9 cột, mỗi phút từ 16/12/2006 17:24 đến 26/11/2010 21:02. Xem `data/raw_data_info.md`.
 
-Đây là điểm vào huấn luyện của đợt thí nghiệm gốc. Kết quả đã có trong log (EXP-011 đến EXP-022, lưới XGBoost D6-NH-C01 đến C08). Lượt cuối kỳ dùng các notebook CV riêng và đọc kết quả Test đã lưu. Notebook 06 hiện phân tích validation của Train để phục vụ kiểm tra đường dẫn và sai số.
+## 8. Nguồn hỗ trợ
 
-Để tạo bảng importance và hệ số Linear Regression từ các mô hình đã lưu:
-
-```powershell
-python -m src.day5_interpretation
-```
-
-Lệnh này tạo `data/processed/feature_importance_train_models.csv`, `data/processed/linear_regression_train_coefficients.csv` và các hình `figures/05_*.png`/ `.svg`; không đánh giá Test.
-
-**Lưu ý:** Test cho kết quả hiện tại đã được đánh giá một lần. Không chạy lại `src.run_model_comparison` chỉ để xem hoặc cập nhật README.
-
-## 4. Cấu trúc thư mục
-
-```text
-data/raw/        dữ liệu gốc
-data/processed/  hourly_clean.csv, features.csv và bảng kết quả đặc trưng
-notebooks/       làm sạch, tạo đặc trưng, baseline, tổng hợp kết quả và phân tích sai số
-  eda/           8 notebook EDA con (E0.1–E0.8), bản gộp 00_EDA_tong_hop_Han, gop_eda.py
-    phien_ban_cu/  các phiên bản cũ (02_eda các ngày 01/11, 07/11; bản nháp 13/11)
-  phien_ban_cu/   các phiên bản cũ của 01_cleaning lấy từ lịch sử Git (01/11, 13/11)
-src/             tạo đặc trưng, chia dữ liệu, huấn luyện, đánh giá và diễn giải
-figures/         hình kết quả .png/.svg
-logs/            experiment_log.xlsx (nhật ký thực nghiệm), checkpoint Test day5_test_metrics.json, log chạy notebook (*.log)
-  eda_log/       log từng lần chạy các notebook EDA
-models/          pipeline đã fit (.joblib), bản Random Forest lớn được giữ cục bộ
-thi_nghiem/      bảng từng fold và bảng đối chiếu
-tong_ket_mo_hinh/ bảng đọc từ kết quả đã lưu
-nhat_ky/         nhật ký cá nhân từng ngày của mỗi thành viên (<Tên>.md)
-evidence/        ảnh chụp minh chứng: trang W&B project cuoi-ky-du-bao-dien-nang, sổ thí nghiệm Google Sheet
-report/          báo cáo
-slides/          bản trình bày nhóm
-```
-
-## 5. Nguồn hỗ trợ
-
--	Claude, ChatGPT, Gemini và NotebookLM được dùng hỗ trợ trình bày, rà soát câu chữ, tra cứu cú pháp và khái niệm, tóm tắt tài liệu, và kiểm tra chéo tính nhất quán giữa báo cáo, mã nguồn và Experiment Log.
--	Toàn bộ số liệu do mã nguồn nhóm tính, AI không tạo dữ liệu hay kết quả thực nghiệm.
--	Nội dung được kiểm tra lại và người thực hiện chịu trách nhiệm về phần mình nộp.
-
-## 6. Thành viên
-
-Cao Ngọc Hân – Nguyễn An Nhung – Trần Đỗ Khánh Linh
-
-## 7. Bổ sung giữa kỳ của Linh theo phân công 13–15/11
-
-| Mục | Tệp đầu ra | Nguồn |
-|---|---|---|
-| Ba baseline chạy lại | `thi_nghiem/baseline/*_folds.csv`, `*_summary.csv`, `*_doi_chieu.csv` | Ba notebook `04_*_Linh`, log cùng tên trong `logs/` |
-| Phân tích sai số CV-Train | `figures/cv_train/06_*.png` | Notebook `06_phan_tich_sai_so.ipynb` và log console |
-| Phiên bản cũ | `notebooks/phien_ban_cu/`, `phien_ban_Linh.json` | Nội dung nguyên bản từ commit Git có ngày và SHA-256 |
-| Vấn đề EXP-010/014 | `nhat_ky/ghi_chu_EXPERIMENT_LOG_Linh.md` | Đối chiếu các commit của Experiment Log |
-| Caption chương 5–6 | `report/Nhom11_DuBaoDienNang_GiuaKy.docx` | Notebook, CSV và file hình ghi tại từng caption |
-
-Chạy ba notebook baseline trước bản tổng hợp 04. Mỗi notebook mới có ô log tương thích PL1 bản 2 và bảng nhật ký cuối tệp. Tên log chứa ngày giờ chạy thực tế và tên notebook. Đây là đợt bổ sung giữa kỳ theo xác nhận của Hân ngày 16/11, dù tài liệu phân công 13–15/11 có nhãn cũ “Cuối kỳ”.
-
-Các hình pipeline tiếp tục thuộc phần Nhung. Trên main đã gộp PR #1 của Hân và dùng đường dẫn EDA `notebooks/eda/`; nhánh Linh cục bộ cần cập nhật main khi gộp các thay đổi. File slide của Linh đã đổi tên thành `slides/Nhom11_DuBaoDienNang_GiuaKy.pptx`.
+- Claude, ChatGPT, Gemini và NotebookLM được dùng hỗ trợ trình bày, rà soát câu chữ, tra cứu cú pháp và khái niệm, tóm tắt tài liệu, và kiểm tra chéo tính nhất quán giữa báo cáo, mã nguồn và Experiment Log.
+- Toàn bộ số liệu do mã nguồn nhóm tính, AI không tạo dữ liệu hay kết quả thực nghiệm.
+- Nội dung được kiểm tra lại và người thực hiện chịu trách nhiệm về phần mình nộp.
