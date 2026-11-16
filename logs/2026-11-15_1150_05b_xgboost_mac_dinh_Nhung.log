@@ -1,0 +1,77 @@
+2026-11-15 11:50:24 | INFO | Bắt đầu chạy 05b_xgboost_mac_dinh_Nhung – người chạy: Nhung – file log: c:\Users\ACER\Documents\GitHub\Nhom11_DuBaoDienNang_GiuaKy\logs\2026-11-15_1150_05b_xgboost_mac_dinh_Nhung.log
+2026-11-15 11:50:25 | INFO | Train: 25,545 dòng, 26 đặc trưng; nhãn t+1 từ 2006-12-23 18:00:00 đến 2009-11-30 23:00:00
+2026-11-15 11:50:25 | INFO | Kỳ kiểm định từng fold (thời điểm nhãn t+1):
+ fold  n_fit  n_val            nhan_dau           nhan_cuoi
+    1   4260   4257 2007-06-22 23:00:00 2007-12-17 12:00:00
+    2   8517   4257 2007-12-17 13:00:00 2008-06-11 21:00:00
+    3  12774   4257 2008-06-11 22:00:00 2008-12-06 09:00:00
+    4  17031   4257 2008-12-06 10:00:00 2009-06-02 00:00:00
+    5  21288   4257 2009-06-02 01:00:00 2009-11-30 23:00:00
+2026-11-15 11:50:26 | INFO | 05b | XGBoost mặc định | pipeline: Pipeline(steps=[('imputer',
+                 SimpleImputer(keep_empty_features=True, strategy='median')),
+                ('model',
+                 XGBRegressor(base_score=None, booster=None, callbacks=None,
+                              colsample_bylevel=None, colsample_bynode=None,
+                              colsample_bytree=None, device=None,
+                              early_stopping_rounds=None,
+                              enable_categorical=True, eval_metric=None,
+                              feature_types=None, feature_weights=None,
+                              gamma=None, grow_policy=None,
+                              importance_type=None,
+                              interaction_constraints=None, learning_rate=None,
+                              max_bin=None, max_cat_threshold=None,
+                              max_cat_to_onehot=None, max_delta_step=None,
+                              max_depth=None, max_leaves=None,
+                              min_child_weight=None, missing=nan,
+                              monotone_constraints=None, multi_strategy=None,
+                              n_estimators=None, n_jobs=None,
+                              num_parallel_tree=None, ...))])
+2026-11-15 11:50:26 | INFO | Tham số mô hình: {'objective': 'reg:squarederror', 'base_score': None, 'booster': None, 'callbacks': None, 'colsample_bylevel': None, 'colsample_bynode': None, 'colsample_bytree': None, 'device': None, 'early_stopping_rounds': None, 'enable_categorical': True, 'eval_metric': None, 'feature_types': None, 'feature_weights': None, 'gamma': None, 'grow_policy': None, 'importance_type': None, 'interaction_constraints': None, 'learning_rate': None, 'max_bin': None, 'max_cat_threshold': None, 'max_cat_to_onehot': None, 'max_delta_step': None, 'max_depth': None, 'max_leaves': None, 'min_child_weight': None, 'missing': nan, 'monotone_constraints': None, 'multi_strategy': None, 'n_estimators': None, 'n_jobs': None, 'num_parallel_tree': None, 'random_state': 42, 'reg_alpha': None, 'reg_lambda': None, 'sampling_method': None, 'scale_pos_weight': None, 'subsample': None, 'tree_method': None, 'validate_parameters': None, 'verbosity': None}
+2026-11-15 11:50:28 | INFO | 05b | fold 1/5 | RMSE 0.6161 | MAE 0.4330 | R² 0.5645 | fit 0.3 giây
+2026-11-15 11:50:28 | INFO | 05b | fold 2/5 | RMSE 0.6712 | MAE 0.4942 | R² 0.5281 | fit 0.3 giây
+2026-11-15 11:50:28 | INFO | 05b | fold 3/5 | RMSE 0.5861 | MAE 0.4344 | R² 0.5207 | fit 0.4 giây
+2026-11-15 11:50:28 | INFO | 05b | fold 4/5 | RMSE 0.5582 | MAE 0.3862 | R² 0.6008 | fit 0.4 giây
+2026-11-15 11:50:28 | INFO | 05b | fold 5/5 | RMSE 0.4756 | MAE 0.3295 | R² 0.6124 | fit 0.4 giây
+2026-11-15 11:50:28 | INFO | 05b | XGBoost mặc định | CV-Train 5 fold: RMSE 0.5814 ± 0.0725, MAE 0.4154, R² 0.5653, tổng thời gian 1.8 giây
+2026-11-15 11:50:28 | INFO | Kết quả từng fold:
+ fold  n_fit  n_val            nhan_dau           nhan_cuoi     rmse      mae       r2  fit_giay
+    1   4260   4257 2007-06-22 23:00:00 2007-12-17 12:00:00 0.616090 0.432957 0.564490  0.326939
+    2   8517   4257 2007-12-17 13:00:00 2008-06-11 21:00:00 0.671246 0.494185 0.528145  0.307693
+    3  12774   4257 2008-06-11 22:00:00 2008-12-06 09:00:00 0.586140 0.434366 0.520743  0.379964
+    4  17031   4257 2008-12-06 10:00:00 2009-06-02 00:00:00 0.558176 0.386249 0.600826  0.361748
+    5  21288   4257 2009-06-02 01:00:00 2009-11-30 23:00:00 0.475566 0.329476 0.612398  0.361143
+2026-11-15 11:50:28 | INFO | Bảng tổng hợp:
+ma                                                            05b
+mo_hinh                                          XGBoost mặc định
+tap_danh_gia                                             CV-Train
+so_fold                                                         5
+so_dong_train                                               25545
+rmse_tb                                                  0.581444
+rmse_std                                                 0.072523
+mae_tb                                                   0.415447
+r2_tb                                                     0.56532
+thoi_gian_cv_giay                                        1.783648
+file_log           2026-11-15_1150_05b_xgboost_mac_dinh_Nhung.log
+| Fold | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Kỳ kiểm định (nhãn t+1) | 06/2007–12/2007 | 12/2007–06/2008 | 06/2008–12/2008 | 12/2008–06/2009 | 06/2009–11/2009 |
+| RMSE (kW) | 0,6161 | 0,6712 | 0,5861 | 0,5582 | 0,4756 |
+| MAE (kW) | 0,4330 | 0,4942 | 0,4344 | 0,3862 | 0,3295 |
+| R² | 0,5645 | 0,5281 | 0,5207 | 0,6008 | 0,6124 |
+
+| Chỉ số (TB 5 fold) | Giá trị |
+|---|---|
+| RMSE (kW) | 0,5814 ± 0,0725 |
+| MAE (kW) | 0,4154 |
+| R² | 0,5653 |
+| Thời gian CV 5 fold | 1,8 giây |
+2026-11-15 11:50:28 | INFO | Đã lưu hình figures/05b_xgboost_mac_dinh_cv_rmse_tung_fold.png và .svg
+2026-11-15 11:50:29 | INFO | Phiên bản: numpy 2.3.5, pandas 2.3.3, scikit-learn 1.7.2, xgboost 3.4.1
+2026-11-15 11:50:29 | INFO | EXP-012: XGBoost mặc định | CV-Train | ngày 03/11/2026 | XGBRegressor(random_state=42; tham so con lai mac dinh; xgboost 3.4.1)
+2026-11-15 11:50:29 | INFO | So với EXP-012 (trung bình 5 fold):
+chi_so      moi       cu   chenh_lech
+  RMSE 0.581444 0.581444 0.000000e+00
+   MAE 0.415447 0.415447 5.551115e-17
+    R² 0.565320 0.565320 0.000000e+00
+2026-11-15 11:50:29 | INFO | Số mới khớp số cũ (lệch lớn nhất 5.55e-17)
+2026-11-15 11:50:29 | INFO | Chưa ghi W&B (GHI_WANDB = False)
