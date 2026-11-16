@@ -5,4 +5,7 @@ __pycache__/
 .DS_Store
 # Tệp .txt giải nén từ zip (126,8 MB, vượt giới hạn GitHub)
 data/raw/*.txt
+*.zip
+!data/raw/*.zip
 wandb/
+models/random_forest_default_train.joblib

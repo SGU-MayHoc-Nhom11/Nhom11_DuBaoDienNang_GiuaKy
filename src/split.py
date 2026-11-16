@@ -1,5 +1,5 @@
-"""Chia du lieu theo thoi gian (khong xao tron) cho Nhom 11.
-
+"""
+Chia du lieu theo thoi gian (khong xao tron).
 Train: 12/2006 - 11/2009
 Test : 12/2009 - 11/2010
 Chon/tinh chinh mo hinh bang TimeSeriesSplit TRONG Train; Test chi chay 1 lan.
