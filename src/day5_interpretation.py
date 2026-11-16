@@ -1,3 +1,16 @@
+# Tác giả: An Nhung (Nhung)
+# Ngày tạo: 03/11/2026 (commit d08787e)
+# Mục đích: Diễn giải mô hình đã chốt, chỉ dùng Train: feature importance của Random Forest
+#           và XGBoost, hệ số Linear Regression sau chuẩn hóa. Không đọc dữ liệu Test.
+#           Đầu ra: data/processed/feature_importance_train_models.csv,
+#           data/processed/linear_regression_train_coefficients.csv, figures/05_*.
+# Lịch sử sửa:
+# - 03/11/2026 (d08787e): bản đầu (kèm hàm vẽ sơ đồ pipeline)
+# - 03/11/2026 (0ace656): sửa chữ trong sơ đồ theo bộ lọc dòng chung
+# - 04/11/2026 (942f4da): sửa tên file log trong sơ đồ
+# - 04/11/2026 (921af3d): bỏ hàm vẽ sơ đồ pipeline, chuyển sang src/day5_pipeline_diagram.py
+# - 16/11/2026: thêm phần đầu file (tác giả, ngày tạo, mục đích, lịch sử sửa); không sửa code
+
 """Day 5 interpretation artifacts for the fixed Train-selected models.
 
 Uses only Train labels for fitting the Linear Regression interpretation model.

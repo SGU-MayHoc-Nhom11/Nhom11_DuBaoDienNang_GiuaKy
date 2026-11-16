@@ -1,3 +1,14 @@
+# Tác giả: An Nhung (Nhung)
+# Ngày tạo: 02/11/2026 (commit 916431e)
+# Mục đích: Pipeline tiền xử lý theo từng mô hình (median imputer; StandardScaler chỉ cho LR),
+#           đánh giá CV-Train bằng TimeSeriesSplit 5 fold (evaluate_train_cv) và
+#           tinh chỉnh XGBoost bằng GridSearchCV chỉ trên Train (tune_xgboost_train_cv).
+# Lịch sử sửa:
+# - 02/11/2026 (916431e): bản đầu – build_pipelines(), evaluate_train_cv(), GridSearchCV XGBoost
+# - 03/11/2026 (0ace656): dùng bộ lọc dòng chung và time_split() trong src/split.py, SEED chung
+# - 05/11/2026 (615eee2): thêm chú thích tiếng Việt cho pipeline và GridSearchCV
+# - 16/11/2026: thêm phần đầu file (tác giả, ngày tạo, mục đích, lịch sử sửa); không sửa code
+
 """Fold-local preprocessing and Train-only CV for household power models.
 
 All estimators impute remaining numeric missing values with the median learned
