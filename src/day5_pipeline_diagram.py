@@ -1,3 +1,18 @@
+# Tác giả: An Nhung (Nhung)
+# Ngày tạo: 03/11/2026 (commit d08787e)
+# Mục đích: Vẽ sơ đồ pipeline 6 bước bằng matplotlib, xuất figures/05_pipeline_overview.png và .svg.
+#           Từ 15/11/2026 báo cáo dùng hình vẽ tay figures/05_pipeline_ve_tay_Nhung.drawio
+#           (Hình 5.1); file này giữ lại làm bản cũ, không xoá.
+# Lịch sử sửa:
+# - 03/11/2026 (d08787e): bản đầu
+# - 03/11/2026 (0ace656): sửa bước 3, 5 theo bộ lọc dòng chung và run_model_comparison.py
+# - 04/11/2026 (942f4da): sửa chữ ô đánh giá Test
+# - 04/11/2026 (921af3d): viết lại thành các hàm draw_step(), connect(), main()
+# - 04/11/2026 (33bab71): đổi bố cục, thêm bảng màu và biểu tượng cho từng bước
+# - 04/11/2026 (170efa7): chỉnh kích thước hình, ô và tiêu đề
+# - 04/11/2026 (0c5e455): sửa nội dung bước 1, 2 (kiểm tra chất lượng, EDA chọn lag)
+# - 16/11/2026: thêm phần đầu file (tác giả, ngày tạo, mục đích, lịch sử sửa); không sửa code
+
 """Vẽ sơ đồ quy trình dự báo công suất điện của Nhóm 11."""
 
 from pathlib import Path
