@@ -1,0 +1,82 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Trang-1" id="9I4rI1m_EgdPtGOQMDvq">
+    <mxGraphModel dx="1493" dy="814" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="YSnojez_1K4PwLOmafj9-23" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;gradientColor=#b3b3b3;" value="" vertex="1">
+          <mxGeometry height="730" width="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="YSnojez_1K4PwLOmafj9-19" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d0cee2;strokeColor=#56517e;fontStyle=1;align=left;verticalAlign=top;spacing=6;fontSize=15;strokeWidth=3;" value="HUẤN LUYỆN, ĐÁNH GIÁ VÀ DIỄN GIẢI" vertex="1">
+          <mxGeometry height="160" width="1110" x="30" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="YSnojez_1K4PwLOmafj9-18" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d0cee2;strokeColor=#56517e;fontStyle=1;align=left;verticalAlign=top;spacing=6;fontSize=16;strokeWidth=3;" value="CHUẨN BỊ DỮ LIỆU" vertex="1">
+          <mxGeometry height="160" width="1110" x="30" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="YSnojez_1K4PwLOmafj9-9" edge="1" parent="1" source="YSnojez_1K4PwLOmafj9-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="YSnojez_1K4PwLOmafj9-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YSnojez_1K4PwLOmafj9-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#f8cecc;strokeColor=#b85450;align=left;verticalAlign=top;spacing=8;gradientColor=#ea6b66;fontSize=16;textShadow=1;strokeWidth=5;" value="&lt;b&gt;2. Tạo đặc trưng và nhãn&lt;/b&gt;&lt;br&gt;Lag và rolling chỉ dùng dữ liệu đến hết giờ t; biến lịch và nhãn tính cho giờ t+1. Kiểm tra rò rỉ bằng assert_no_future_leakage()." vertex="1">
+          <mxGeometry height="110" width="320" x="425" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="YSnojez_1K4PwLOmafj9-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#f8cecc;strokeColor=#b85450;align=left;verticalAlign=top;spacing=8;gradientColor=#ea6b66;fontSize=16;textShadow=1;strokeWidth=5;" value="&lt;b&gt;1. Làm sạch dữ liệu gốc&lt;/b&gt;&lt;br&gt;Kiểm tra chất lượng, đánh dấu ngoại lệ, tổng hợp theo giờ,&amp;nbsp;điền tiến tối đa 2 giờ cho đầu vào, tạo cờ thiếu." vertex="1">
+          <mxGeometry height="110" width="320" x="55" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="YSnojez_1K4PwLOmafj9-10" edge="1" parent="1" source="YSnojez_1K4PwLOmafj9-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="YSnojez_1K4PwLOmafj9-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YSnojez_1K4PwLOmafj9-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#f8cecc;strokeColor=#b85450;align=left;verticalAlign=top;spacing=8;fontStyle=1;gradientColor=#ea6b66;fontSize=16;textShadow=1;strokeWidth=5;" value="3. Lọc và chia tập&lt;br&gt;&lt;span style=&quot;font-weight: normal;&quot;&gt;Bỏ 168 dòng đầu, dòng thiếu nhãn, dòng thiếu Naive t−1/t−24. Chia theo giờ của nhãn t+1, kiểm tra không chồng lấn.&lt;/span&gt;" vertex="1">
+          <mxGeometry height="110" width="320" x="795" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="YSnojez_1K4PwLOmafj9-11" edge="1" parent="1" source="YSnojez_1K4PwLOmafj9-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="YSnojez_1K4PwLOmafj9-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YSnojez_1K4PwLOmafj9-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacing=8;fontStyle=1;gradientColor=#97d077;fontSize=16;textShadow=1;strokeWidth=5;" value="4. Huấn luyện trên Train&lt;br&gt;&lt;span style=&quot;font-weight: normal;&quot;&gt;TimeSeriesSplit 5 fold trên Train. SimpleImputer(median) fit trong từng fold; StandardScaler chỉ cho LR. GridSearchCV chọn XGBoost theo RMSE.&lt;/span&gt;" vertex="1">
+          <mxGeometry height="110" width="320" x="795" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="YSnojez_1K4PwLOmafj9-12" edge="1" parent="1" source="YSnojez_1K4PwLOmafj9-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="YSnojez_1K4PwLOmafj9-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YSnojez_1K4PwLOmafj9-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacing=8;fontStyle=1;gradientColor=#97d077;fontSize=16;textShadow=1;strokeWidth=5;" value="5. Đánh giá Test một lần&lt;br&gt;&lt;span style=&quot;font-weight: normal;&quot;&gt;Naive t−1, Naive t−24, Linear Regression, Random Forest mặc định, XGBoost tối ưu. Tính RMSE, MAE, R² trên cùng tập Test.&lt;/span&gt;" vertex="1">
+          <mxGeometry height="110" width="320" x="425" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="YSnojez_1K4PwLOmafj9-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacing=8;fontStyle=1;gradientColor=#97d077;fontSize=16;textShadow=1;strokeWidth=5;" value="6. Diễn giải kết quả&lt;br&gt;&lt;span style=&quot;font-weight: normal;&quot;&gt;Tầm quan trọng đặc trưng RF/XGBoost, hệ số LR sau chuẩn hóa, đối chiếu với EDA.&lt;/span&gt;" vertex="1">
+          <mxGeometry height="110" width="320" x="55" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="YSnojez_1K4PwLOmafj9-15" edge="1" parent="1" source="YSnojez_1K4PwLOmafj9-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="YSnojez_1K4PwLOmafj9-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YSnojez_1K4PwLOmafj9-13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;align=left;verticalAlign=top;spacing=8;fillColor=#e6d0de;strokeColor=#996185;gradientColor=#d5739d;fontSize=15;textShadow=1;strokeWidth=5;" value="&lt;b&gt;EDA dữ liệu thô (Hân)&lt;/b&gt;&lt;br&gt;notebooks/eda/00_E0.1 → 00_E0.3&lt;br&gt;→ chọn cách xử lý thiếu" vertex="1">
+          <mxGeometry height="65" width="320" x="55" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="YSnojez_1K4PwLOmafj9-16" edge="1" parent="1" source="YSnojez_1K4PwLOmafj9-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="YSnojez_1K4PwLOmafj9-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YSnojez_1K4PwLOmafj9-14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;align=left;verticalAlign=top;spacing=8;fillColor=#e6d0de;strokeColor=#996185;gradientColor=#d5739d;fontSize=15;textShadow=1;strokeWidth=5;" value="&lt;b&gt;EDA theo giờ – RQ1, RQ2 (Hân)&lt;/b&gt;&lt;br&gt;notebooks/eda/02_E0.4 → 02_E0.8&lt;br&gt;→ gợi ý lag 1, 24, 168 giờ" vertex="1">
+          <mxGeometry height="65" width="320" x="425" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="YSnojez_1K4PwLOmafj9-17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacing=8;fontStyle=1;gradientColor=#ffd966;fontSize=16;labelBorderColor=none;textShadow=1;strokeWidth=5;" value="KIỂM SOÁT RÒ RỈ DỮ LIỆU&lt;br&gt;&lt;span style=&quot;font-weight: normal;&quot;&gt;Test bắt đầu từ nhãn 01/12/2009 00:00. Dòng có giờ gốc 30/11/2009 23:00 thuộc Test.&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-weight: normal;&quot;&gt;Baseline và mô hình dùng chung tập dòng và cách chia.&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-weight: normal;&quot;&gt;Chỉ dùng Train để fit tiền xử lý và chọn cấu hình. Test chỉ dùng để đánh giá một lần.&lt;/span&gt;" vertex="1">
+          <mxGeometry height="90" width="1110" x="30" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="YSnojez_1K4PwLOmafj9-20" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;fontStyle=1;fontSize=20;" value="Pipeline dự báo công suất điện giờ t+1 – Nhóm 11" vertex="1">
+          <mxGeometry height="30" width="1110" x="30" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="YSnojez_1K4PwLOmafj9-21" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;fontStyle=0;fontSize=16;fontColor=light-dark(#03020F,#EDEDED);" value="Global_active_power trung bình của giờ t+1 (kW) · 25.545 dòng Train · 8.272 dòng Test" vertex="1">
+          <mxGeometry height="22" width="1110" x="30" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="YSnojez_1K4PwLOmafj9-27" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.star;labelPerimeter=1;fillColor=#ffcd28;strokeColor=#d79b00;gradientColor=#ffa500;" value="" vertex="1">
+          <mxGeometry height="30" width="50" x="1080" y="538.75" as="geometry" />
+        </mxCell>
+        <mxCell id="YSnojez_1K4PwLOmafj9-30" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.flash;labelPerimeter=1;fillColor=#0050ef;fontColor=#ffffff;strokeColor=#001DBC;" value="" vertex="1">
+          <mxGeometry height="30" width="20" x="520" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="YSnojez_1K4PwLOmafj9-32" edge="1" parent="1" source="YSnojez_1K4PwLOmafj9-3" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="YSnojez_1K4PwLOmafj9-2" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="510" y="410" as="sourcePoint" />
+            <mxPoint x="560" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

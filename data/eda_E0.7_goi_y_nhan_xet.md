@@ -1,0 +1,5 @@
+- **[RQ1-chu kỳ]** Hệ số tự tương quan tại độ trễ 1 giờ là 0,713; tại 12 giờ là 0,239; tại 24 giờ là 0,436; tại 48 giờ là 0,401; tại 168 giờ là 0,461.
+- **[RQ1-chu kỳ]** Các đỉnh tự tương quan cao nhất (không kể độ trễ 1) xuất hiện tại độ trễ: 168 giờ (0,461), 24 giờ (0,436), 72 giờ (0,412), 96 giờ (0,403), 48 giờ (0,401), 144 giờ (0,397).
+- **[RQ1-công tơ phụ]** Sub_metering_1 đạt trung bình cao nhất lúc 21h (169,2 Wh/giờ), thấp nhất lúc 5h (2,1 Wh/giờ).
+- **[RQ1-công tơ phụ]** Sub_metering_2 đạt trung bình cao nhất lúc 14h (148,5 Wh/giờ), thấp nhất lúc 5h (18,9 Wh/giờ).
+- **[RQ1-công tơ phụ]** Sub_metering_3 đạt trung bình cao nhất lúc 8h (759,5 Wh/giờ), thấp nhất lúc 3h (101,5 Wh/giờ).

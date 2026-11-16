@@ -46,8 +46,10 @@ Chạy lần lượt các bước chuẩn bị dữ liệu:
 
 | Bước | Notebook | Kết quả |
 |---|---|---|
+| 0 | `notebooks/eda/00_E0.1` → `00_E0.3` | EDA dữ liệu thô mức phút (trước tiền xử lý): cách ghi, giá trị thiếu, phân bố, quan hệ giữa các cột; bảng khó khăn dữ liệu, hình `00_*` |
 | 1 | `notebooks/01_cleaning.ipynb` | `data/processed/hourly_clean.csv` (34.588 giờ), bảng kiểm soát chất lượng và hình `01_*` |
-| 2 | `notebooks/02_eda.ipynb` | Bảng EDA, nhận xét `data/eda_nhan_xet.md` và hình `02_*` |
+| 2 | `notebooks/eda/02_E0.4` → `02_E0.8` | EDA dữ liệu theo giờ trả lời RQ1, RQ2: bảng `data/eda_rq*.csv` và hình `02_*` |
+| – | `notebooks/eda/00_EDA_tong_hop_Han.ipynb` | Bản gộp E0.1 → E0.8 đọc từ trên xuống (sinh bằng `notebooks/eda/gop_eda.py`); `data/eda_00_kho_khan_xu_ly.csv`, `data/eda_goi_y_nhan_xet.md` |
 | 3 | `notebooks/03_features.ipynb` | `data/processed/features.csv` |
 | 4 | `notebooks/04_naive_t1_Linh.ipynb`, `04_naive_t24_Linh.ipynb`, `04_linear_regression_Linh.ipynb` | Mỗi baseline chạy 5 fold CV-Train riêng, có log, CSV và hình. `04_baseline.ipynb` chỉ đọc bảng tổng hợp |
 | 5 | `notebooks/05_models.ipynb` | Bảng tổng hợp kết quả mô hình đọc từ `logs/experiment_log.xlsx` |
@@ -78,14 +80,19 @@ Lệnh này tạo `data/processed/feature_importance_train_models.csv`, `data/pr
 ```text
 data/raw/        dữ liệu gốc
 data/processed/  hourly_clean.csv, features.csv và bảng kết quả đặc trưng
-notebooks/       làm sạch, EDA, tạo đặc trưng, baseline, tổng hợp kết quả và phân tích sai số
+notebooks/       làm sạch, tạo đặc trưng, baseline, tổng hợp kết quả và phân tích sai số
+  eda/           8 notebook EDA con (E0.1–E0.8), bản gộp 00_EDA_tong_hop_Han, gop_eda.py
+    phien_ban_cu/  các phiên bản cũ (02_eda các ngày 01/11, 07/11; bản nháp 13/11)
+  phien_ban_cu/   các phiên bản cũ của 01_cleaning lấy từ lịch sử Git (01/11, 13/11)
 src/             tạo đặc trưng, chia dữ liệu, huấn luyện, đánh giá và diễn giải
 figures/         hình kết quả .png/.svg
-logs/            experiment_log.xlsx (nhật ký thực nghiệm) và checkpoint Test day5_test_metrics.json
+logs/            experiment_log.xlsx (nhật ký thực nghiệm), checkpoint Test day5_test_metrics.json, log chạy notebook (*.log)
+  eda_log/       log từng lần chạy các notebook EDA
 models/          pipeline đã fit (.joblib), bản Random Forest lớn được giữ cục bộ
 thi_nghiem/      bảng từng fold, bảng đối chiếu và nguồn số liệu của Linh
 tong_ket_mo_hinh/ bảng đọc từ kết quả đã lưu
-nhat_ky/         nhật ký cá nhân
+nhat_ky/         nhật ký cá nhân từng ngày của mỗi thành viên (<Tên>.md)
+evidence/        ảnh chụp minh chứng: trang W&B project cuoi-ky-du-bao-dien-nang, sổ thí nghiệm Google Sheet
 report/          báo cáo
 slides/          bản trình bày nhóm
 ```
