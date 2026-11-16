@@ -49,11 +49,11 @@ Chạy lần lượt các bước chuẩn bị dữ liệu:
 | 1 | `notebooks/01_cleaning.ipynb` | `data/processed/hourly_clean.csv` (34.588 giờ), bảng kiểm soát chất lượng và hình `01_*` |
 | 2 | `notebooks/02_eda.ipynb` | Bảng EDA, nhận xét `data/eda_nhan_xet.md` và hình `02_*` |
 | 3 | `notebooks/03_features.ipynb` | `data/processed/features.csv` |
-| 4 | `notebooks/04_baseline.ipynb` | Kết quả Naive và Linear Regression (CV-Train, Train), hình `04_*` |
+| 4 | `notebooks/04_naive_t1_Linh.ipynb`, `04_naive_t24_Linh.ipynb`, `04_linear_regression_Linh.ipynb` | Mỗi baseline chạy 5 fold CV-Train riêng, có log, CSV và hình. `04_baseline.ipynb` chỉ đọc bảng tổng hợp |
 | 5 | `notebooks/05_models.ipynb` | Bảng tổng hợp kết quả mô hình đọc từ `logs/experiment_log.xlsx` |
-| 6 | `notebooks/06_phan_tich_sai_so.ipynb` | Tính lại 5 kết quả Test từ mô hình đã lưu, phân tích sai số, hình `06_*` |
+| 6 | `notebooks/06_phan_tich_sai_so.ipynb` | Phân tích dự báo validation của Train, ghi hình riêng ở `figures/cv_train/` |
 
-`notebooks/04_baseline.ipynb` là notebook baseline; mặc định `WRITE_LOG=False`. `notebooks/05_models.ipynb` chỉ đọc `logs/experiment_log.xlsx` để trình bày kết quả nhóm, không huấn luyện mô hình và không ghi vào workbook. Không bật `WRITE_LOG` nếu không chủ động ghi log chung.
+Lượt cuối kỳ ngày 15/11 dùng ba notebook baseline riêng, chỉ chạy CV-Train. `notebooks/05_models.ipynb` đọc kết quả nhóm từ `logs/experiment_log.xlsx`. Output Test dùng cho báo cáo được giữ trong các phiên bản notebook cũ và log gốc.
 
 Script huấn luyện và chấm Test cho Random Forest, XGBoost (phần của Nhung):
 
@@ -61,7 +61,7 @@ Script huấn luyện và chấm Test cho Random Forest, XGBoost (phần của N
 python -m src.run_model_comparison
 ```
 
-Lệnh này chạy CV-Train, fit trên toàn Train rồi đánh giá Test một lần, ghi kết quả vào `logs/experiment_log.xlsx` và `logs/day5_test_metrics.json`, lưu pipeline RF/XGBoost vào `models/`. Kết quả của lượt chạy đã có trong log (EXP-011 đến EXP-022, lưới XGBoost mã D6-NH-C01 đến C08 ở sheet `xgb_grid_candidates`). Script tự từ chối chạy khi log đã có kết quả Test, nên không chấm Test lần hai. Để kiểm chứng kết quả mà không huấn luyện lại, mở `notebooks/06_phan_tich_sai_so.ipynb`: notebook tính lại 5 kết quả Test từ mô hình đã lưu, lệch 0,0000 so với log.
+Đây là điểm vào huấn luyện của đợt thí nghiệm gốc. Kết quả đã có trong log (EXP-011 đến EXP-022, lưới XGBoost D6-NH-C01 đến C08). Lượt cuối kỳ dùng các notebook CV riêng và đọc kết quả Test đã lưu. Notebook 06 hiện phân tích validation của Train để phục vụ kiểm tra đường dẫn và sai số.
 
 Để tạo bảng importance và hệ số Linear Regression từ các mô hình đã lưu:
 
@@ -82,7 +82,10 @@ notebooks/       làm sạch, EDA, tạo đặc trưng, baseline, tổng hợp k
 src/             tạo đặc trưng, chia dữ liệu, huấn luyện, đánh giá và diễn giải
 figures/         hình kết quả .png/.svg
 logs/            experiment_log.xlsx (nhật ký thực nghiệm) và checkpoint Test day5_test_metrics.json
-models/          pipeline đã fit (.joblib)
+models/          pipeline đã fit (.joblib), bản Random Forest lớn được giữ cục bộ
+thi_nghiem/      bảng từng fold, bảng đối chiếu và nguồn số liệu của Linh
+tong_ket_mo_hinh/ bảng đọc từ kết quả đã lưu
+nhat_ky/         nhật ký cá nhân
 report/          báo cáo
 slides/          bản trình bày nhóm
 ```
@@ -96,3 +99,18 @@ slides/          bản trình bày nhóm
 ## 6. Thành viên
 
 Cao Ngọc Hân – Nguyễn An Nhung – Trần Đỗ Khánh Linh
+
+## 7. Bổ sung giữa kỳ của Linh theo phân công 13–15/11
+
+| Mục | Tệp đầu ra | Nguồn |
+|---|---|---|
+| Ba baseline chạy lại | `thi_nghiem/baseline/*_folds.csv`, `*_summary.csv`, `*_doi_chieu.csv` | Ba notebook `04_*_Linh`, log cùng tên trong `logs/` |
+| Phân tích sai số CV-Train | `figures/cv_train/06_*.png` | Notebook `06_phan_tich_sai_so.ipynb` và log console |
+| Nguồn số liệu chương 5.5–6 | `nguon_so_lieu_Linh.xlsx`, `thi_nghiem/nguon_so_lieu_Linh.csv` | EXP, CSV và output notebook gốc, từng ô có đường dẫn nguồn |
+| Phiên bản cũ | `notebooks/phien_ban_cu/`, `phien_ban_Linh.json` | Nội dung nguyên bản từ commit Git có ngày và SHA-256 |
+| Vấn đề EXP-010/014 | `nhat_ky/ghi_chu_EXPERIMENT_LOG_Linh.md` | Đối chiếu các commit của Experiment Log |
+| Caption chương 5–6 | `report/Nhom11_DuBaoDienNang_GiuaKy.docx` | Notebook, CSV và file hình ghi tại từng caption |
+
+Chạy ba notebook baseline trước bản tổng hợp 04. Mỗi notebook mới có ô log tương thích PL1 bản 2 và bảng nhật ký cuối tệp. Tên log chứa ngày giờ chạy thực tế và tên notebook. Đây là đợt bổ sung giữa kỳ theo xác nhận của Hân ngày 16/11, dù tài liệu phân công 13–15/11 có nhãn cũ “Cuối kỳ”.
+
+Các hình pipeline tiếp tục thuộc phần Nhung. Trên main đã gộp PR #1 của Hân và dùng đường dẫn EDA `notebooks/eda/`; nhánh Linh cục bộ cần cập nhật main khi gộp các thay đổi. File slide của Linh đã đổi tên thành `slides/Nhom11_DuBaoDienNang_GiuaKy.pptx`.
