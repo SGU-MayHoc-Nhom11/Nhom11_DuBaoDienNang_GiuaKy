@@ -1,0 +1,50 @@
+2026-11-15 03:06:59,570 | INFO | Notebook=06_phan_tich_sai_so_cv_train | người chạy=Linh | log=logs\2026-11-15_030659_570019_06_phan_tich_sai_so_cv_train.log
+25545 dòng Train | 8272 dòng Test
+Tập phân tích: CV-Train (out-of-fold) | số dòng: 21285 | mô hình: ['Naive t-1', 'Linear Regression']
+                     RMSE     MAE      R2
+Naive t-1          0.6867  0.4417  0.4107
+Linear Regression  0.5954  0.4203  0.5569
+Lưu ý: số gộp OOF lệch nhẹ so với log (log = TRUNG BÌNH 5 fold). Báo cáo dùng số trong log.
+[CẢNH BÁO] Chưa có XGBoost tối ưu; đang vẽ tạm Linear Regression. KHÔNG dùng hình này cho báo cáo.
+Bias (TB phần dư) = 0.0130 kW | std = 0.5953 | |res|>2kW: 1.09%
+Mô hình  Linear Regression  Naive t-1
+mua                                  
+Đông                0.6744     0.7826
+Xuân                0.6057     0.6967
+Hè                  0.4867     0.5516
+Thu                 0.6223     0.7222
+Mô hình      Linear Regression  Naive t-1
+loai_ngay                                
+Cuối tuần               0.6518     0.7459
+Ngày thường             0.5713     0.6614
+                     y_true  Linear Regression    res  hour   mua    loai_ngay
+forecast_origin                                                               
+2007-09-17 20:00:00   5.736              1.790  3.946    21   Thu  Ngày thường
+2009-02-11 17:00:00   5.234              1.385  3.849    18  Đông  Ngày thường
+2008-02-02 18:00:00   6.496              2.713  3.783    19  Đông    Cuối tuần
+2009-01-24 10:00:00   5.073              1.431  3.643    11  Đông    Cuối tuần
+2008-03-07 10:00:00   4.510              1.275  3.234    11  Xuân  Ngày thường
+2007-12-14 11:00:00   4.430              1.245  3.185    12  Đông  Ngày thường
+2008-11-30 19:00:00   5.930              2.746  3.185    20   Thu    Cuối tuần
+2009-05-03 19:00:00   4.265              1.083  3.183    20  Xuân    Cuối tuần
+2008-01-15 11:00:00   5.237              2.065  3.173    12  Đông  Ngày thường
+2008-04-20 20:00:00   5.671              2.502  3.169    21  Xuân    Cuối tuần
+              n    RMSE   Bias
+muc_cs                        
+Q1 thấp  5325.0  0.3154 -0.217
+Q2       5318.0  0.4445 -0.288
+Q3       5321.0  0.4795  0.009
+Q4 cao   5321.0  0.9440  0.548
+Tập đánh giá             Train  CV-Train    Test  Train vs CV (%)  Test vs CV (%)
+Mô hình                                                                          
+Naive t-1               0.6955    0.6841  0.6282              1.7            -8.2
+Naive t-24              0.9851    0.9414  0.8411              4.6           -10.7
+Linear Regression       0.6021    0.5933  0.5471              1.5            -7.8
+Random Forest mặc định  0.1999    0.5573  0.4841            -64.1           -13.1
+XGBoost mặc định        0.3453    0.5814     NaN            -40.6             NaN
+XGBoost tối ưu          0.4697    0.5294  0.4750            -11.3           -10.3
+Empty DataFrame
+Columns: [ID cấu hình, Rank, lr, max_depth, n_est, RMSE CV, Độ lệch chuẩn RMSE]
+Index: []
+D:\a_ju1semes\Advanced - Fundamentals of Artificial Intelligence\Nhom11_DuBaoDienNang_GiuaKy\notebooks\06_phan_tich_sai_so.ipynb:16: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  "from src.notebook_logging import start_log\n",
