@@ -1,3 +1,6 @@
+# Tác giả: Trần Đỗ Khánh Linh.
+# Bổ sung thông tin và rà đường dẫn ngày 15/11/2026.
+# Ngày tạo gốc theo commit đầu tiên của tệp: 2026-11-02 915d244
 """Ham danh gia dung chung cho ca nhom (Nhom 11).
 
 Do do: RMSE (tieu chi chon cau hinh), MAE, R2.

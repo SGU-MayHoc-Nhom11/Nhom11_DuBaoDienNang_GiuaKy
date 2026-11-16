@@ -53,7 +53,9 @@ def build_models() -> dict[str, Pipeline]:
     return models
 
 
-def main() -> None:
+def historical_diagnostics(*, allow_test=False) -> None:
+    if not allow_test:
+        raise RuntimeError("Chẩn đoán lịch sử có sử dụng Test. Xem các CSV đã lưu hoặc notebook 06 chế độ CV-Train.")
     data = load_model_data(ROOT / "data" / "processed" / "features.csv")
     train, test = time_split(data)
     feats = feature_columns(data)
@@ -118,6 +120,14 @@ def main() -> None:
         OUT / "day6_test_vs_cv_difficulty.csv", encoding="utf-8-sig")
     print(folds.round(4).to_string())
     print(pd.DataFrame(pairs).round(4).to_string())
+
+
+def main() -> None:
+    """Đọc kết quả lịch sử đã lưu, phù hợp lượt cuối kỳ."""
+    for name in ("day6_fold_rmse_cv_train.csv", "day6_fold_paired_diff.csv", "day6_test_vs_cv_difficulty.csv"):
+        path = OUT / name
+        print(f"\nNguồn {path.relative_to(ROOT)}")
+        print(pd.read_csv(path).to_string(index=False))
 
 
 if __name__ == "__main__":
