@@ -1,6 +1,12 @@
 # Nhóm 11 – Dự báo công suất tiêu thụ điện năng hộ gia đình
 
-Thành viên: Cao Ngọc Hân (nhóm trưởng) – Nguyễn An Nhung – Trần Đỗ Khánh Linh.
+Thành viên:
+
+| Họ tên | MSSV | Vai trò | GitHub cá nhân |
+|---|---|---|---|
+| Cao Ngọc Hân | 3124411083 | Nhóm trưởng; dữ liệu, EDA, gom cụm, đóng gói | https://github.com/miuca13 |
+| Trần Đỗ Khánh Linh | 3124411151 | Thiết kế thực nghiệm, baseline, phân tích sai số, gộp báo cáo, poster | https://github.com/L83y12 |
+| Nguyễn An Nhung | 3124411203 | Bài toán, đặc trưng, mô hình, demo, slide | https://github.com/nguyenannhung9-afk |
 
 README này là bản đồ để rà repo: mỗi file và thư mục ghi **ai làm** và **commit nào**. Có thể kiểm lại bằng `git log --follow -- <đường dẫn>`. Ngày 17/11/2026 Hân gom notebook và log theo từng bước, lấy `notebooks/eda/` và `logs/eda_log/` làm mẫu. Lịch sử từng file vẫn còn, xem bằng `git log --follow`. Nhật ký trước 17/11 ghi đường dẫn cũ (`notebooks/<tên>.ipynb`, `logs/<tên>.log`).
 
@@ -37,11 +43,14 @@ README này là bản đồ để rà repo: mỗi file và thư mục ghi **ai l
 | Bảng tổng kết mô hình | `tong_ket_mo_hinh/` |
 | Nhật ký cá nhân | `nhat_ky/<Tên>.md` |
 | Minh chứng | `evidence/` |
+| Kết quả thí nghiệm, mô hình lớn (Google Drive) | `Nhom11_CuoiKy_KetQua`: https://drive.google.com/drive/folders/1AGQbArTcCdNnMmWiS23X4Wjw61JWDXlT (thư mục con đặt tên giống `notebooks/`) |
+| Hình, bảng tổng hợp (Google Slides) | `Nhom11_CuoiKy_Hinh`: https://docs.google.com/presentation/d/1TfDbwqyN7x_2i9r1XlfEE9hwcJ2DJYENgE6I3fnfJhw |
+| Phân công từng việc | GitHub Issues của repo, mỗi việc một issue, tên issue bắt đầu bằng mã việc (ví dụ `[L25]`); PR ghi `Closes #<số>` |
 | Quy ước nhóm | `QUY_UOC_NHOM11.md` |
 
 ## 4. Cây thư mục, người làm và commit
 
-Mã commit ghi theo dạng `commit tạo → commit sửa gần nhất`. `Hân` = tài khoản Cao Ngọc Hân / CaoNgocHan13; `Nhung` = An Nhung; `Linh` = L83y12.
+Mã commit ghi theo dạng `commit tạo → commit sửa gần nhất`. `Hân` = tên commit Cao Ngọc Hân / CaoNgocHan13 (tài khoản GitHub `miuca13`); `Nhung` = tên commit An Nhung (tài khoản `nguyenannhung9-afk`); `Linh` = tài khoản `L83y12`.
 
 ```text
 data/
