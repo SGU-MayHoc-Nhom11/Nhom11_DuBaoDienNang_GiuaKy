@@ -25,7 +25,7 @@ from src.evaluate import SEED
 from src.split import NAIVE_COLS, TARGET, feature_columns, get_cv, load_model_data, time_split
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "data" / "processed"
+OUT = ROOT / "data" / "phan_tich_sai_so"  # 17/11/2026 Hân: bảng kết quả tách khỏi data/processed
 
 
 def rmse(a, b) -> float:
