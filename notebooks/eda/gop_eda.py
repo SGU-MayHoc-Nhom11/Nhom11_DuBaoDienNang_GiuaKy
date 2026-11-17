@@ -72,7 +72,7 @@ o_moi.append(o_md(f"""
 | **Tác giả** | Cao Ngọc Hân – Nhóm 11 |
 | **Ngày tạo** | {datetime.date.today():%d/%m/%Y} – sinh tự động bằng `notebooks/eda/gop_eda.py` từ 8 notebook con |
 | **Đọc vào** | `data/raw/individual+household+electric+power+consumption.zip`, `data/processed/hourly_clean.csv` |
-| **Ghi ra** | Giống 8 notebook con, cộng thêm `data/eda_00_kho_khan_xu_ly.csv`, `data/eda_goi_y_nhan_xet.md`, `data/eda_00_tom_tat.txt` |
+| **Ghi ra** | Giống 8 notebook con, cộng thêm `data/eda/eda_00_kho_khan_xu_ly.csv`, `data/eda/eda_goi_y_nhan_xet.md`, `data/eda/eda_00_tom_tat.txt` |
 | **Chạy sau** | `01_cleaning.ipynb` (cần `hourly_clean.csv` cho phần E0.4 → E0.8) |
 
 Đây là **bản chính thức đọc từ trên xuống dưới** của toàn bộ phần EDA. Nội dung từng phần chép nguyên

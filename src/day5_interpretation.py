@@ -2,8 +2,8 @@
 # Ngày tạo: 03/11/2026 (commit d08787e)
 # Mục đích: Diễn giải mô hình đã chốt, chỉ dùng Train: feature importance của Random Forest
 #           và XGBoost, hệ số Linear Regression sau chuẩn hóa. Không đọc dữ liệu Test.
-#           Đầu ra: data/processed/feature_importance_train_models.csv,
-#           data/processed/linear_regression_train_coefficients.csv, figures/05_*.
+#           Đầu ra: data/mo_hinh/feature_importance_train_models.csv,
+#           data/mo_hinh/linear_regression_train_coefficients.csv, figures/05_*.
 # Lịch sử sửa:
 # - 03/11/2026 (d08787e): bản đầu (kèm hàm vẽ sơ đồ pipeline)
 # - 03/11/2026 (0ace656): sửa chữ trong sơ đồ theo bộ lọc dòng chung
@@ -35,6 +35,7 @@ DATA_DIR = PROJECT_ROOT / "data" / "processed"
 MODEL_DIR = PROJECT_ROOT / "models"
 FIGURE_DIR = PROJECT_ROOT / "figures"
 FEATURES_PATH = DATA_DIR / "features.csv"
+OUT_DIR = PROJECT_ROOT / "data" / "mo_hinh"  # 17/11/2026 Hân: bảng kết quả tách khỏi data/processed
 RF_PATH = MODEL_DIR / "random_forest_default_train.joblib"
 XGB_PATH = MODEL_DIR / "xgboost_best_train_cv.joblib"
 
@@ -108,7 +109,8 @@ def main() -> None:
 
     importance_frame = pd.DataFrame(rows)
     importance_frame["rank"] = importance_frame.groupby("model")["importance"].rank(method="first", ascending=False).astype(int)
-    importance_frame.to_csv(DATA_DIR / "feature_importance_train_models.csv", index=False, encoding="utf-8-sig")
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    importance_frame.to_csv(OUT_DIR / "feature_importance_train_models.csv", index=False, encoding="utf-8-sig")
 
     # Fit LR on the full Train only to extract interpretable standardized coefficients.
     lr = build_pipelines()["Linear Regression"]
@@ -117,14 +119,14 @@ def main() -> None:
     coef_frame = pd.DataFrame({"feature": names, "coefficient": np.asarray(lr_model.coef_, dtype=float)})
     coef_frame["abs_coefficient"] = coef_frame["coefficient"].abs()
     coef_frame["rank_by_abs_coefficient"] = coef_frame["abs_coefficient"].rank(method="first", ascending=False).astype(int)
-    coef_frame.to_csv(DATA_DIR / "linear_regression_train_coefficients.csv", index=False, encoding="utf-8-sig")
+    coef_frame.to_csv(OUT_DIR / "linear_regression_train_coefficients.csv", index=False, encoding="utf-8-sig")
     _plot_coefficients(coef_frame)
 
     print("Train rows used for interpretation:", len(y_train))
     print("Train interval:", X_train.index.min(), "to", X_train.index.max())
     print("Feature count:", len(names))
-    print("Saved feature importance table: data/processed/feature_importance_train_models.csv")
-    print("Saved LR coefficient table: data/processed/linear_regression_train_coefficients.csv")
+    print("Saved feature importance table: data/mo_hinh/feature_importance_train_models.csv")
+    print("Saved LR coefficient table: data/mo_hinh/linear_regression_train_coefficients.csv")
     print("Saved PNG/SVG interpretation charts in figures/05_*")
     print("No Test data was loaded or evaluated by this script.")
 
