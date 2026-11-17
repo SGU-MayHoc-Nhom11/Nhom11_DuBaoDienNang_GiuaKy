@@ -53,23 +53,22 @@ README này là bản đồ để rà repo: mỗi file và thư mục ghi **ai l
 Mã commit ghi theo dạng `commit tạo → commit sửa gần nhất`. `Hân` = tên commit Cao Ngọc Hân / CaoNgocHan13 (tài khoản GitHub `miuca13`); `Nhung` = tên commit An Nhung (tài khoản `nguyenannhung9-afk`); `Linh` = tài khoản `L83y12`.
 
 ```text
-data/
+data/                                     gom theo bước ngày 17/11 (c3bfb65), giống notebooks/ và logs/
   raw/                                    Hân – file ZIP gốc UCI (1a4db74, 30/10); bản .txt giải nén không đưa lên GitHub
-  raw_data_info.md, raw_describe.csv,
-  raw_sample_10rows.csv                   Hân – thông tin dữ liệu thô (4ed6cb8, 31/10)
-  quality_control_table.csv/.md,
-  missing_gaps_top10.csv,
-  outlier_iqr_table.csv                   Hân – output 01_cleaning (bf2cddc, 01/11)
-  eda_rq1_*.csv, eda_rq2_*.csv,
-  eda_nhan_xet.md                         Hân – output EDA theo giờ (74a9949 → 9854fab, 01/11)
-  eda_00_*.csv/.txt, eda_E0.x_*           Hân – output EDA E0.1–E0.8 (15b72c2 → 01dee4e, 13/11)
-  eda_goi_y_nhan_xet.md                   Hân (74a9949 → 01dee4e)
-  processed/
+  mo_ta_goc/                              Hân – raw_data_info.md, raw_describe.csv, raw_sample_10rows.csv (4ed6cb8, 31/10; src/00_raw_info.py)
+  processed/                              chỉ chứa dữ liệu đã xử lý
     hourly_clean.csv                      Hân – 34.588 giờ (bf2cddc, 01/11)
     features.csv                          Nhung – 26 đặc trưng + nhãn (6b71f24, 01/11)
-    feature_importance_train_models.csv,
-    linear_regression_train_coefficients.csv   Nhung (d08787e → 0ace656, 03/11)
-    day6_*.csv, bang_train_cv_test_rmse.csv    Linh (a3dd4d7, 06/11)
+  tien_xu_ly/                             Hân – output 01_cleaning: quality_control_table.csv/.md,
+                                          missing_gaps_top10.csv, outlier_iqr_table.csv (bf2cddc, 01/11)
+  eda/                                    Hân
+    eda_rq1_*.csv, eda_rq2_*.csv          EDA theo giờ (74a9949, 01/11)
+    eda_00_*.csv/.txt, eda_E0.x_*         EDA E0.1–E0.8 (15b72c2 → 01dee4e, 13/11)
+    eda_goi_y_nhan_xet.md                 (74a9949 → 01dee4e)
+    phien_ban_cu/eda_nhan_xet_2026-11-01.md   ghi chú EDA cũ (9854fab, 01/11)
+  mo_hinh/                                Nhung – feature_importance_train_models.csv,
+                                          linear_regression_train_coefficients.csv (d08787e → 0ace656, 03/11; src/day5_interpretation.py)
+  phan_tich_sai_so/                       Linh – day6_*.csv (src/day6_fold_diagnostics.py), bang_train_cv_test_rmse.csv (notebook 06) (a3dd4d7, 06/11)
 
 notebooks/
   tien_xu_ly/                             Hân
@@ -200,7 +199,7 @@ Mỗi lần chạy notebook tạo một file `logs/<bước>_log/<năm-tháng-ng
 
 - *Individual Household Electric Power Consumption* – Hebrail & Bérard (2012), UCI Machine Learning Repository. DOI `10.24432/C58K54`, giấy phép CC BY 4.0. Hân tải ngày 30/10/2026.
 - ZIP trong `data/raw/` (19,68 MB), SHA-256 `9f84b46ade8a2d8e1286ec4b2b6c2987a45a755c59f263be3b3b3d10dfbda3ff`. Giải nén ra `household_power_consumption.txt` (126,80 MB, không đưa lên GitHub), SHA-256 `4259c9d7ece5dbee9ab8d53682baac68d791c864f0f64a52b4043cb3b90894b7`.
-- 2.075.259 dòng, 9 cột, mỗi phút từ 16/12/2006 17:24 đến 26/11/2010 21:02. Xem `data/raw_data_info.md`.
+- 2.075.259 dòng, 9 cột, mỗi phút từ 16/12/2006 17:24 đến 26/11/2010 21:02. Xem `data/mo_ta_goc/raw_data_info.md`.
 
 ## 8. Nguồn hỗ trợ
 
