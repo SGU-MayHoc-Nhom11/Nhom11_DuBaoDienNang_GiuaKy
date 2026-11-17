@@ -45,7 +45,7 @@ def run_cv(root: Path, key: str, log_path: Path):
         "std_RMSE": float(folds.RMSE.std(ddof=1)),
         "file_log": str(log_path.relative_to(root)), "scope": "CV-Train only",
     }])
-    folder = root / "thi_nghiem/baseline"
+    folder = root / "thi_nghiem/baseline_thi_nghiem"
     folder.mkdir(parents=True, exist_ok=True)
     folds.to_csv(folder / f"{key}_folds.csv", index=False, encoding="utf-8-sig")
     result.to_csv(folder / f"{key}_summary.csv", index=False, encoding="utf-8-sig")
