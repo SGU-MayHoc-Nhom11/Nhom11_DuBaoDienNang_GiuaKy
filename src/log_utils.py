@@ -1,8 +1,12 @@
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
+import json
 import os
+import platform
+import subprocess
+import sys
 
 import pandas as pd
 from openpyxl import load_workbook
@@ -92,3 +96,100 @@ def validate_log(path) -> pd.DataFrame:
     out = pd.DataFrame(issues, columns=["ID", "Van de"])
     print("Log OK" if out.empty else f"Co {len(out)} van de:"); 
     return out
+
+
+# ---------------------------------------------------------------------------
+# L25 (Linh, 17/11/2026) - luu_lan_chay(): luu moi lan chay vao mot thu muc rieng
+# thi_nghiem/<buoc>_thi_nghiem/<ma>_<ten>_<YYMMDD-HHMM>/
+# ---------------------------------------------------------------------------
+_METRICS_LIB = ("numpy", "pandas", "scikit-learn", "xgboost", "matplotlib", "scipy", "joblib", "openpyxl", "wandb")
+
+
+def _phien_ban_thu_vien() -> dict:
+    from importlib import metadata
+    out = {"python": platform.python_version()}
+    for name in _METRICS_LIB:
+        try:
+            out[name] = metadata.version(name)
+        except metadata.PackageNotFoundError:
+            pass  # thu vien khong cai thi khong ghi
+    return out
+
+
+def _git_commit(root: Path):
+    try:
+        res = subprocess.run(["git", "-C", str(root), "rev-parse", "--short", "HEAD"],
+                             capture_output=True, text=True, timeout=10)
+        return res.stdout.strip() or None
+    except Exception:
+        return None
+
+
+def _tom_tat_fold(ket_qua_fold: pd.DataFrame) -> dict:
+    """Trung binh va do lech chuan (ddof=1) cua tung cot so, theo cot 'tap' (Train/Valid) neu co."""
+    df = ket_qua_fold
+    bo = {"fold", "n_fit", "n_val", "n_train", "n_valid", "n"}
+    cot_so = [c for c in df.columns if c not in bo and pd.api.types.is_numeric_dtype(df[c])]
+
+    def mot_nhom(g: pd.DataFrame) -> dict:
+        return {c: {"trung_binh": float(g[c].mean()),
+                    "do_lech_chuan": float(g[c].std(ddof=1)) if len(g) > 1 else None}
+                for c in cot_so} | {"so_fold": int(len(g))}
+
+    if "tap" in df.columns:
+        return {str(k): mot_nhom(g) for k, g in df.groupby("tap", sort=False)}
+    return mot_nhom(df)
+
+
+def luu_lan_chay(buoc: str, ma: str, ten: str, *, nguoi: str, root=None,
+                 tham_so: dict | None = None, seed: int = 42,
+                 cach_chia: str | None = None, bo_dac_trung=None,
+                 file_log=None, ket_qua_fold: pd.DataFrame | None = None,
+                 tom_tat: dict | None = None, thoi_diem: datetime | None = None) -> Path:
+    """Tao thi_nghiem/<buoc>_thi_nghiem/<ma>_<ten>_<YYMMDD-HHMM>/ va ghi:
+
+    - config.json: tham so, seed, cach chia, bo dac trung, phien ban thu vien, duong dan log, ma commit hien tai.
+    - ket_qua_fold.csv -> ket_qua_tung_fold.csv: RMSE, MAE, R2 tren Train va Valid moi fold.
+      Chi ghi khi truyen ket_qua_fold; KHONG truyen (ket_qua_fold=None) van goi duoc, khi do config.json
+      ghi "co_ket_qua_fold": false va khong tao ket_qua_tung_fold.csv.
+    - tom_tat.json: trung binh +- do lech chuan tinh tu ket_qua_fold (neu co); co the them/ghi de bang tom_tat={...}.
+
+    buoc: ten buoc cua thu muc cha, vi du "baseline", "mo_hinh", "gom_cum"  -> thi_nghiem/baseline_thi_nghiem/.
+    ket_qua_fold: DataFrame dang dai gom cot fold, tap ("Train"/"Valid"), RMSE, MAE, R2 (mot dong moi fold va moi tap);
+    hoac dang rong, moi dong mot fold. Moi cot so khac fold, n_* deu duoc tom tat.
+    Tra ve duong dan thu muc lan chay (Path)."""
+    root = Path(root) if root is not None else next(
+        p for p in (Path.cwd(), *Path.cwd().parents) if (p / "src" / "split.py").is_file())
+    thoi_diem = thoi_diem or datetime.now()
+    goc = root / "thi_nghiem" / f"{buoc}_thi_nghiem"
+    ten_thu_muc = f"{ma}_{ten}_{thoi_diem:%y%m%d-%H%M}"
+    thu_muc, k = goc / ten_thu_muc, 1
+    while thu_muc.exists():  # hai lan chay cung phut: them hau to -2, -3, ...
+        k += 1
+        thu_muc = goc / f"{ten_thu_muc}-{k}"
+    thu_muc.mkdir(parents=True)
+
+    duong_dan_log = None
+    if file_log is not None:
+        fl = Path(file_log)
+        try:
+            duong_dan_log = fl.resolve().relative_to(root.resolve()).as_posix()
+        except ValueError:
+            duong_dan_log = str(fl)
+    config = {"ma": ma, "ten": ten, "buoc": buoc, "nguoi_chay": nguoi,
+              "thoi_diem": thoi_diem.isoformat(timespec="seconds"),
+              "tham_so": tham_so or {}, "seed": seed, "cach_chia": cach_chia, "bo_dac_trung": bo_dac_trung,
+              "phien_ban_thu_vien": _phien_ban_thu_vien(), "ma_commit": _git_commit(root),
+              "duong_dan_log": duong_dan_log, "co_ket_qua_fold": ket_qua_fold is not None}
+    with open(thu_muc / "config.json", "w", encoding="utf-8") as f:
+        json.dump(config, f, ensure_ascii=False, indent=2, default=str)
+
+    ket_qua_tom_tat = {}
+    if ket_qua_fold is not None:
+        ket_qua_fold.to_csv(thu_muc / "ket_qua_tung_fold.csv", index=False, encoding="utf-8-sig")
+        ket_qua_tom_tat = _tom_tat_fold(ket_qua_fold)
+    if tom_tat:
+        ket_qua_tom_tat = {**ket_qua_tom_tat, **tom_tat}
+    with open(thu_muc / "tom_tat.json", "w", encoding="utf-8") as f:
+        json.dump(ket_qua_tom_tat, f, ensure_ascii=False, indent=2, default=str)
+    return thu_muc
