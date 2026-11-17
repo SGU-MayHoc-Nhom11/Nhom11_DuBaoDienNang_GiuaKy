@@ -3,7 +3,7 @@
 # Mục đích: Diễn giải mô hình đã chốt, chỉ dùng Train: feature importance của Random Forest
 #           và XGBoost, hệ số Linear Regression sau chuẩn hóa. Không đọc dữ liệu Test.
 #           Đầu ra: data/mo_hinh/feature_importance_train_models.csv,
-#           data/mo_hinh/linear_regression_train_coefficients.csv, figures/05_*.
+#           data/mo_hinh/linear_regression_train_coefficients.csv, figures/mo_hinh/05_*.
 # Lịch sử sửa:
 # - 03/11/2026 (d08787e): bản đầu (kèm hàm vẽ sơ đồ pipeline)
 # - 03/11/2026 (0ace656): sửa chữ trong sơ đồ theo bộ lọc dòng chung
@@ -33,7 +33,7 @@ from src.modeling import prepare_train, build_pipelines
 
 DATA_DIR = PROJECT_ROOT / "data" / "processed"
 MODEL_DIR = PROJECT_ROOT / "models"
-FIGURE_DIR = PROJECT_ROOT / "figures"
+FIGURE_DIR = PROJECT_ROOT / "figures" / "mo_hinh"
 FEATURES_PATH = DATA_DIR / "features.csv"
 OUT_DIR = PROJECT_ROOT / "data" / "mo_hinh"  # 17/11/2026 Hân: bảng kết quả tách khỏi data/processed
 RF_PATH = MODEL_DIR / "random_forest_default_train.joblib"
@@ -127,7 +127,7 @@ def main() -> None:
     print("Feature count:", len(names))
     print("Saved feature importance table: data/mo_hinh/feature_importance_train_models.csv")
     print("Saved LR coefficient table: data/mo_hinh/linear_regression_train_coefficients.csv")
-    print("Saved PNG/SVG interpretation charts in figures/05_*")
+    print("Saved PNG/SVG interpretation charts in figures/mo_hinh/05_*")
     print("No Test data was loaded or evaluated by this script.")
 
 

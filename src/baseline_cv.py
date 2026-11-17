@@ -67,7 +67,7 @@ def run_cv(root: Path, key: str, log_path: Path):
     axis.bar(folds.fold, folds.RMSE)
     axis.set(xlabel="Fold", ylabel="RMSE (kW)", title=f"{MODELS[key]} trên CV-Train")
     figure.tight_layout()
-    path = root / "figures" / f"04_{key}_cv_train.png"
+    path = root / "figures" / "baseline" / f"04_{key}_cv_train.png"
     figure.savefig(path, dpi=150)
     plt.show()
     return folds, result, comparison

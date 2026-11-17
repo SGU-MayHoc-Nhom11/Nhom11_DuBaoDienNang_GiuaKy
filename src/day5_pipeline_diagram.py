@@ -1,7 +1,7 @@
 # Tác giả: An Nhung (Nhung)
 # Ngày tạo: 03/11/2026 (commit d08787e)
-# Mục đích: Vẽ sơ đồ pipeline 6 bước bằng matplotlib, xuất figures/05_pipeline_overview.png và .svg.
-#           Từ 15/11/2026 báo cáo dùng hình vẽ tay figures/05_pipeline_ve_tay_Nhung.drawio
+# Mục đích: Vẽ sơ đồ pipeline 6 bước bằng matplotlib, xuất figures/mo_hinh/05_pipeline_overview.png và .svg.
+#           Từ 15/11/2026 báo cáo dùng hình vẽ tay figures/mo_hinh/05_pipeline_ve_tay_Nhung.drawio
 #           (Hình 5.1); file này giữ lại làm bản cũ, không xoá.
 # Lịch sử sửa:
 # - 03/11/2026 (d08787e): bản đầu
@@ -281,8 +281,8 @@ def draw_footer(ax: Axes, width: float) -> None:
 
 
 def main() -> None:
-    output = ROOT / "figures"
-    output.mkdir(exist_ok=True)
+    output = ROOT / "figures" / "mo_hinh"
+    output.mkdir(parents=True, exist_ok=True)
     width, height = FIGURE_SIZE
     with plt.rc_context({"font.family": "DejaVu Sans", "text.color": "black",
                          "svg.fonttype": "none"}):
