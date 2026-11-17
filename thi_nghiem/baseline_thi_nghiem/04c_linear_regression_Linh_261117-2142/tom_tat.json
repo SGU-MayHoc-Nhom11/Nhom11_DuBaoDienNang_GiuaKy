@@ -1,0 +1,44 @@
+{
+  "Train": {
+    "RMSE": {
+      "trung_binh": 0.63106,
+      "do_lech_chuan": 0.01239528136025966
+    },
+    "MAE": {
+      "trung_binh": 0.44936,
+      "do_lech_chuan": 0.010005648404776166
+    },
+    "R2": {
+      "trung_binh": 0.5928,
+      "do_lech_chuan": 0.017330320250935956
+    },
+    "so_fold": 5
+  },
+  "Valid": {
+    "RMSE": {
+      "trung_binh": 0.59334,
+      "do_lech_chuan": 0.05580611973610065
+    },
+    "MAE": {
+      "trung_binh": 0.42031999999999997,
+      "do_lech_chuan": 0.04071335161835734
+    },
+    "R2": {
+      "trung_binh": 0.5460200000000001,
+      "do_lech_chuan": 0.021916820024811986
+    },
+    "so_fold": 5
+  },
+  "Train_toan_tap": {
+    "RMSE": 0.6021,
+    "MAE": 0.4288,
+    "R2": 0.575,
+    "n": 25545
+  },
+  "doi_chieu": {
+    "CV-Train": "EXP-005",
+    "Train": "EXP-006",
+    "RMSE_Train_log": 0.6021
+  },
+  "pham_vi": "Chi Train va CV-Train, khong cham Test"
+}
