@@ -125,13 +125,15 @@ src/
   execute_notebook_linh.py                Linh (2c05bcf, 15/11)
   tong_ket_mo_hinh_linh.py                Linh (fbbb1c9)
 
-figures/
-  00_*, 01_*, 02_*                        Hân – hình EDA và tiền xử lý
-  04_*                                    Linh – baseline
-  05_*                                    Nhung – importance, hệ số, pipeline (05_pipeline_ve_tay_Nhung vẽ tay, 18ef409)
-  05a_*, 05b_*, 05c_*                     Nhung – RMSE từng fold, lưới cấu hình
-  06_*                                    Linh – phân tích sai số trên Test (a3dd4d7, 06/11)
-  cv_train/06_*                           Linh – lượt CV-Train 15/11 (2c05bcf)
+figures/                                  gom theo bước giống data/ (17/11)
+  tien_xu_ly/      01_*                   Hân – hình tiền xử lý
+  eda/             00_*, 02_*             Hân – hình EDA
+  baseline/        04_*                   Linh – baseline
+  mo_hinh/         05_*                   Nhung – importance, hệ số, pipeline (05_pipeline_ve_tay_Nhung vẽ tay, 18ef409)
+                   05a_*, 05b_*, 05c_*    Nhung – RMSE từng fold, lưới cấu hình
+  phan_tich_sai_so/
+    test/          06_*                   Linh – phân tích sai số trên Test (a3dd4d7, 06/11)
+    cv_train/      06_*                   Linh – lượt CV-Train 15/11 (2c05bcf)
 
 thi_nghiem/
   05a_…_Nhung/, 05b_…_Nhung/, 05c_…_Nhung/   Nhung – bảng từng fold, so sánh với bản cũ
