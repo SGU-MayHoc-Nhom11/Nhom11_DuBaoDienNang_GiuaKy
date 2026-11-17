@@ -1,0 +1,16 @@
+2026-11-17 23:29:06 | INFO | Bắt đầu chạy 04_naive_t24_Linh_KT_Han – người chạy: Han – file log: /private/var/folders/_b/v_z3kvnn4yn75zsmzjhd9x7m0000gn/T/tmp3ms60b8i/kt_linh/logs/baseline_log/kiem_tra_cheo/2026-11-17_2329_04_naive_t24_Linh_KT_Han.log
+ fold      model  n_fit  n_val   RMSE    MAE      R2  fit_predict_seconds
+    1 Naive t-24   4260   4257 0.9692 0.6415 -0.0777             0.001196
+    2 Naive t-24   8517   4257 1.0875 0.7544 -0.2385             0.000935
+    3 Naive t-24  12774   4257 0.8616 0.5348 -0.0357             0.001283
+    4 Naive t-24  17031   4257 0.9815 0.6846 -0.2342             0.001102
+    5 Naive t-24  21288   4257 0.8074 0.5325 -0.1172             0.001374
+     model  n_train  n_features   RMSE    MAE      R2  std_RMSE                                                                     file_log         scope
+Naive t-24    25545          26 0.9414 0.6296 -0.1407  0.109602 logs/baseline_log/kiem_tra_cheo/2026-11-17_2329_04_naive_t24_Linh_KT_Han.log CV-Train only
+     ID metric  historical   rerun  delta
+EXP-003   RMSE      0.9414  0.9414    0.0
+EXP-003    MAE      0.6296  0.6296    0.0
+EXP-003     R2     -0.1407 -0.1407    0.0
+Thu muc lan chay: thi_nghiem/baseline_thi_nghiem/04b_naive_t24_Linh_261117-2329
+RMSE trung bình 5 fold = 0.9414 kW, độ lệch chuẩn = 0.1096 kW.
+2026-11-17 23:29:07 | INFO | RMSE trung bình 5 fold = 0.9414 kW, độ lệch chuẩn = 0.1096 kW.
