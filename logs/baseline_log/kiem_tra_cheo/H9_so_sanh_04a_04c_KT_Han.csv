@@ -1,0 +1,4 @@
+﻿notebook,ban_Linh,commit_kiem_tra,lech_lon_nhat_tung_fold_Train_Valid,RMSE_CV_Train_Han,RMSE_EXP,khop
+04_naive_t1_Linh,04a_naive_t1_Linh_261117-2130,6c43138,0.0,0.6841,0.6841,True
+04_naive_t24_Linh,04b_naive_t24_Linh_261117-2136,6c43138,0.0,0.9414,0.9414,True
+04_linear_regression_Linh,04c_linear_regression_Linh_261117-2142,6c43138,0.0,0.5933,0.5933,True
