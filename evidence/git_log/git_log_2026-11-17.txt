@@ -1,13 +1,16 @@
 # git log ngày 2026-11-17 – repo Nhom11_DuBaoDienNang_GiuaKy (mọi nhánh trên GitHub)
-# Xuất lúc 17/11/2026 23:29 sau git fetch; lệnh: git log --remotes=origin --since='2026-11-17 00:00' --until='2026-11-17 23:59'
+# Xuất lúc 17/11/2026 23:31 sau git fetch; lệnh: git log --all --since='2026-11-17 00:00' --until='2026-11-17 23:59'
 # Cao Ngọc Hân và CaoNgocHan13 là cùng một người (tài khoản miuca13, caongochan142@gmail.com); CaoNgocHan13 là tên khi bấm Merge PR trên web GitHub.
 
 ## Số commit theo email (commit thường | merge | tổng)
-Cao Ngọc Hân/CaoNgocHan13 <caongochan142@gmail.com>: 0 | 0 | 0
-L83y12 <linhtdk83@gmail.com>: 0 | 0 | 0
-An Nhung <nguyenannhung9@gmail.com>: 0 | 0 | 0
+Cao Ngọc Hân/CaoNgocHan13 <caongochan142@gmail.com>: 16 | 11 | 27
+L83y12 <linhtdk83@gmail.com>: 13 | 1 | 14
+An Nhung <nguyenannhung9@gmail.com>: 6 | 1 | 7
 
 ## Chi tiết (mã | giờ | tên commit | email | nội dung)
+aec7b93 | 23:29 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H10] Git log ngay 17/11, dem commit tung nguoi
+9e3d99f | 23:29 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H9][KT] Kiem tra cheo 04a-04c cua Linh: chay tren may Han, log _KT_Han, so sanh tung fold
+42c54d8 | 23:28 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][L5][H5] README link Google Doc bao cao; 05_models them o log PL1 ban 2 (ten nguoi chay lay tu git config)
 511f064 | 23:19 | CaoNgocHan13 | caongochan142@gmail.com | Merge pull request #108 from SGU-MayHoc-Nhom11/Linh
 6c43138 | 23:11 | L83y12 | linhtdk83@gmail.com | [Linh][L5] Khung bao cao 5 chuong
 c1e7af2 | 23:03 | L83y12 | linhtdk83@gmail.com | [Linh][06] Chuyen wandb_links_06_Linh.csv vao logs/phan_tich_sai_so_log
