@@ -1,2 +1,2 @@
 ﻿model,n_train,n_features,RMSE,MAE,R2,std_RMSE,file_log,scope
-Linear Regression,25545,26,0.5933,0.4203,0.546,0.05580611973610065,logs\baseline_log\2026-11-17_2110_04_linear_regression_Linh.log,CV-Train only
+Linear Regression,25545,26,0.5933,0.4203,0.546,0.05580611973610065,logs\baseline_log\2026-11-17_2142_04_linear_regression_Linh.log,CV-Train only
