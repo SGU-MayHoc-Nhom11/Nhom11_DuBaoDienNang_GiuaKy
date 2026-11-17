@@ -1,0 +1,2 @@
+﻿Ngay,Nguoi,Ma_TN,run_id,url,tap_danh_gia,notebook,file_log
+2026-11-17T21:22:53,Linh,ERR-CV,linh-06-c85c8938e61b,https://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/linh-06-c85c8938e61b,CV-Train (out-of-fold),notebooks/phan_tich_sai_so_notebooks/06_phan_tich_sai_so.ipynb,logs/phan_tich_sai_so_log/2026-11-17_2122_06_phan_tich_sai_so.log
