@@ -1,0 +1,55 @@
+# git log ngày 2026-11-17 – repo Nhom11_DuBaoDienNang_GiuaKy (mọi nhánh trên GitHub)
+# Xuất lúc 17/11/2026 23:29 sau git fetch; lệnh: git log --remotes=origin --since='2026-11-17 00:00' --until='2026-11-17 23:59'
+# Cao Ngọc Hân và CaoNgocHan13 là cùng một người (tài khoản miuca13, caongochan142@gmail.com); CaoNgocHan13 là tên khi bấm Merge PR trên web GitHub.
+
+## Số commit theo email (commit thường | merge | tổng)
+Cao Ngọc Hân/CaoNgocHan13 <caongochan142@gmail.com>: 0 | 0 | 0
+L83y12 <linhtdk83@gmail.com>: 0 | 0 | 0
+An Nhung <nguyenannhung9@gmail.com>: 0 | 0 | 0
+
+## Chi tiết (mã | giờ | tên commit | email | nội dung)
+511f064 | 23:19 | CaoNgocHan13 | caongochan142@gmail.com | Merge pull request #108 from SGU-MayHoc-Nhom11/Linh
+6c43138 | 23:11 | L83y12 | linhtdk83@gmail.com | [Linh][L5] Khung bao cao 5 chuong
+c1e7af2 | 23:03 | L83y12 | linhtdk83@gmail.com | [Linh][06] Chuyen wandb_links_06_Linh.csv vao logs/phan_tich_sai_so_log
+ad3e8bc | 23:01 | L83y12 | linhtdk83@gmail.com | [Linh][L3] Linear Regression: chay lai voi luu_lan_chay, Train va CV-Train tung fold, bang he so, khop EXP-005 006
+bd7117c | 23:00 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H8] Bien ban hop 17/11 ban nhap (chot EDA, quy uoc thu muc, kiem tra cheo)
+d328f37 | 22:58 | L83y12 | linhtdk83@gmail.com | [Linh][L2] Naive t-24: chay lai voi luu_lan_chay, Train va CV-Train tung fold, khop EXP-003 004
+c241ab3 | 22:53 | L83y12 | linhtdk83@gmail.com | Merge remote-tracking branch 'origin/main' into Linh
+2cbdfc0 | 22:52 | L83y12 | linhtdk83@gmail.com | [Linh][L1] Naive t-1: luu_lan_chay, Train va CV-Train, khop EXP-001 002
+c0b346a | 22:52 | CaoNgocHan13 | caongochan142@gmail.com | Merge pull request #107 from SGU-MayHoc-Nhom11/Han
+ed39aad | 22:50 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][N7] Tra notebook 00_EDA_tong_hop_Han, 01_cleaning ve ban cua Han; log kiem tra cheo cua Nhung chuyen vao kiem_tra_cheo/ (dong 'nguoi chay: Han' do o log ghi cung ten)
+c34f5ba | 22:44 | CaoNgocHan13 | caongochan142@gmail.com | Merge pull request #105 from SGU-MayHoc-Nhom11/Nhung
+65f1b24 | 22:44 | CaoNgocHan13 | caongochan142@gmail.com | Merge pull request #106 from SGU-MayHoc-Nhom11/Linh
+b4daa94 | 22:42 | L83y12 | linhtdk83@gmail.com | [Linh][L1-L3] baseline_cv ghi thu muc lan chay bang luu_lan_chay, them Train tung fold
+9c47a91 | 22:27 | L83y12 | linhtdk83@gmail.com | [Linh][06] Chay lai bang Jupyter voi o log PL1 ban 2, them o W&B (CV-Train, khong cham lai Test)
+384182b | 22:26 | L83y12 | linhtdk83@gmail.com | [Linh][04] Chay lai 04_baseline sau ba notebook baseline voi o log PL1 ban 2
+a5f0b26 | 22:26 | L83y12 | linhtdk83@gmail.com | [Linh][04c] Chay lai bang Jupyter voi o log PL1 ban 2
+c2f6a8e | 22:21 | L83y12 | linhtdk83@gmail.com | [Linh][L25] Them ham luu_lan_chay() vao src/log_utils.py
+2c3475d | 22:19 | L83y12 | linhtdk83@gmail.com | [Linh][04b] Chay lai bang Jupyter voi o log PL1 ban 2
+6d48836 | 22:14 | L83y12 | linhtdk83@gmail.com | [Linh][04a] Chay lai bang Jupyter voi o log PL1 ban 2
+0b2b07a | 22:04 | An Nhung | nguyenannhung9@gmail.com | [Nhung][NK] Ghi nhật ký ngày 16/11 và 17/11
+f80d823 | 22:03 | L83y12 | linhtdk83@gmail.com | [Linh][nhat_ky] Them ghi chu lich su EXP-010 va EXP-014
+cdeca56 | 21:42 | An Nhung | nguyenannhung9@gmail.com | [Nhung][KT] Kiểm tra chéo 00_EDA_tong_hop_Han ở vị trí mới: chạy được, số khớp log 14/11, hourly_clean.csv không đổi; góp ý ghim phiên bản pandas
+064fb7d | 21:30 | An Nhung | nguyenannhung9@gmail.com | [Nhung][KT] Kiểm tra chéo 01_cleaning ở vị trí mới: chạy được, số khớp log 13/11, hourly_clean.csv không đổi (MD5)
+1cf892b | 21:11 | An Nhung | nguyenannhung9@gmail.com | [Nhung][05g] Dời 05g theo quy ước H6: notebook vào mo_hinh_notebooks, log vào mo_hinh_log, bảng vào thi_nghiem/mo_hinh_thi_nghiem; sửa đường dẫn, không chạy lại
+0ec79a3 | 20:49 | An Nhung | nguyenannhung9@gmail.com | Merge branch 'main' of https://github.com/SGU-MayHoc-Nhom11/Nhom11_DuBaoDienNang_GiuaKy into Nhung
+3a4a266 | 20:49 | CaoNgocHan13 | caongochan142@gmail.com | Merge pull request #104 from SGU-MayHoc-Nhom11/Han
+ff127de | 20:46 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H6] thi_nghiem/ dat duoi theo buoc (mo_hinh_thi_nghiem, baseline_thi_nghiem) cho khop L25 va 05d/05g; sua duong dan, khong chay lai, khong doi output
+3bd5355 | 20:31 | An Nhung | nguyenannhung9@gmail.com | [Nhung][05g] Nén lại RF mặc định bằng compress=9: 49,0 MiB, nạp 2,0 giây, dự đoán 20 dòng Train giống hệt file cũ; không train, không Test
+b3adf80 | 19:40 | CaoNgocHan13 | caongochan142@gmail.com | Merge pull request #103 from SGU-MayHoc-Nhom11/Han
+2f90eca | 19:38 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H6] Dat duoi thu muc con theo thu muc cha (eda_notebooks, eda_data, eda_figures...) giong logs/eda_log; script rieng tung buoc vao src/<buoc>_src, file dung chung giu o goc; sua duong dan va import, khong chay lai, khong doi output
+42fb044 | 19:24 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H6] Gom figures/ theo tung buoc (tien_xu_ly, eda, baseline, mo_hinh, phan_tich_sai_so/test, cv_train); sua duong dan luu hinh, khong chay lai, khong doi output
+bbaf759 | 19:21 | CaoNgocHan13 | caongochan142@gmail.com | Merge pull request #102 from SGU-MayHoc-Nhom11/Han
+cda2a38 | 19:18 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H6] README: cay thu muc data/ theo buoc moi
+c3bfb65 | 19:14 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H6] Gom data/ theo tung buoc (mo_ta_goc, tien_xu_ly, eda, mo_hinh, phan_tich_sai_so); data/processed chi con du lieu; sua duong dan doc/ghi, khong chay lai, khong doi output
+7c1fa5e | 19:13 | An Nhung | nguyenannhung9@gmail.com | [Nhung][N5] Khung demo Streamlit: nạp mô hình XGBoost đã lưu và features.csv, kiểm tra thiếu file, không huấn luyện, không chấm Test
+09313d0 | 18:25 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H7] README: bang thanh vien co GitHub ca nhan, link Drive ket qua, Google Slides hinh chung, GitHub Issues. Closes #26
+569d616 | 00:43 | CaoNgocHan13 | caongochan142@gmail.com | Merge pull request #6 from SGU-MayHoc-Nhom11/Han
+6e68664 | 00:42 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H6] README: bo dong nguon_so_lieu_Nhung.xlsx (da xoa, so lieu nam trong so thi nghiem)
+fa6458e | 00:39 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H6] Viet lai README theo PL3: cay thu muc ghi nguoi lam va commit tung file, bang tong hop thi nghiem, cach chay lai
+36a1782 | 00:39 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H5] Gom notebook va log theo tung buoc (mau notebooks/eda, logs/eda_log); sua o log va dong tim thu muc goc; khong chay lai, khong doi output
+e96e63f | 00:22 | CaoNgocHan13 | caongochan142@gmail.com | Delete nguon_so_lieu_Nhung.xlsx
+3082563 | 00:22 | CaoNgocHan13 | caongochan142@gmail.com | Merge pull request #5 from SGU-MayHoc-Nhom11/Han
+7b4d827 | 00:22 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][NSL] Bo nguon so lieu tu sinh cua Linh (544 dong) de Linh dien lai bang tay vao tab Nguon so lieu cua so thi nghiem; sua README
+ce4bd0f | 00:16 | CaoNgocHan13 | caongochan142@gmail.com | Merge pull request #3 from SGU-MayHoc-Nhom11/Nhung
+b6dd936 | 00:16 | CaoNgocHan13 | caongochan142@gmail.com | Merge pull request #4 from SGU-MayHoc-Nhom11/Linh
