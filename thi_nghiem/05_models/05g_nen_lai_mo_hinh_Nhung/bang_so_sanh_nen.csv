@@ -1,0 +1,4 @@
+﻿cach_nen,file,byte,giay_luu,giay_nap,du_doan_giong_het,sha256,MiB,duoi_50MiB,dat
+compress=3 (file cũ),random_forest_default_train.joblib,55880728,,1.4986719000007724,True,6ec5857405c1314c86664e50562f25679c982197a4b9a699d4eddacfdceb855e,53.292015075683594,False,False
+compress=9,random_forest_default_train_z9.joblib,51334197,102.75707490000059,2.0007894999871496,True,576ad970ca836729b6a70fee26cdd3e986996432b8c7810d759a613f9391c017,48.95610523223877,True,True
+"compress=('lzma', 3)",random_forest_default_train_lzma3.joblib,40834015,48.25111939999624,5.8135882999922615,True,d95bcbb377357cadfb68652dfea71f5d8db9bdc38dbf5cc29c51195fce3931a2,38.94235134124756,True,True
