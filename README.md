@@ -34,6 +34,7 @@ README này là bản đồ để rà repo: mỗi file và thư mục ghi **ai l
 | Tài liệu | Vị trí |
 |---|---|
 | Báo cáo | `report/Nhom11_DuBaoDienNang_GiuaKy.docx` |
+| Báo cáo cuối kỳ (Google Doc, cả nhóm viết chung, mỗi mục ghi tên người viết) | https://docs.google.com/document/d/1_3A932cF3LDqhOQ3Do4BMN9FSCDWFhouBXjunt6Nc6I/edit; khung gốc của Linh: `report/Nhom11_DuBaoDienNang_CuoiKy.docx` |
 | Slide | `slides/Nhom11_DuBaoDienNang_GiuaKy.pptx` |
 | Sổ thí nghiệm (RQ, kế hoạch, kết quả có link W&B, so sánh, phân công, nguồn số liệu, nhật ký, kiểm tra chéo) | Google Sheet `So_thi_nghiem_DuBaoDienNang_Nhom11`: https://docs.google.com/spreadsheets/d/1RtQVZ9b1St0k87rLDhcY1LoY_NWXwgwrkXPh-efEFhY |
 | Nhật ký thực nghiệm gốc (EXP-001 → EXP-022) | `logs/experiment_log.xlsx` |
