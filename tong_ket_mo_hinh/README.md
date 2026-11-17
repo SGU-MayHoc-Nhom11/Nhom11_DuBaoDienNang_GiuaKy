@@ -1,6 +1,6 @@
 # Tổng kết mô hình
 
-Sinh bởi `src/tong_ket_mo_hinh_linh.py` (Linh, 15/11/2026). Số liệu đọc nguyên từ `logs/experiment_log.xlsx`, sheet `Experiment_Log`; không huấn luyện, không chạy lại Test.
+Sinh bởi `src/tong_hop_src/tong_ket_mo_hinh_linh.py` (Linh, 15/11/2026). Số liệu đọc nguyên từ `logs/experiment_log.xlsx`, sheet `Experiment_Log`; không huấn luyện, không chạy lại Test.
 
 | File | Nội dung |
 |---|---|
