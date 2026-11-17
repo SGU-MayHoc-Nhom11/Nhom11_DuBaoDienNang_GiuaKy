@@ -3,7 +3,7 @@
 # Mục đích: Tạo 26 đặc trưng và nhãn t+1 cho bài toán dự báo công suất giờ kế tiếp
 #           (lag 1/24/168 giờ, rolling 3/24/168 giờ, 6 phép đo tại t, lịch của t+1, cờ thiếu/điền),
 #           và kiểm tra không rò rỉ tương lai bằng assert_no_future_leakage().
-#           Được gọi từ notebooks/dac_trung/03_features.ipynb; đầu ra data/processed/features.csv.
+#           Được gọi từ notebooks/dac_trung_notebooks/03_features.ipynb; đầu ra data/processed/features.csv.
 # Lịch sử sửa:
 # - 30/10/2026 (41f81b0): bản nháp đầu – make_supervised_features(), lag, rolling, lịch
 # - 31/10/2026 (ded5aad): tách lại phần dựng đặc trưng, thêm assert_no_future_leakage()
