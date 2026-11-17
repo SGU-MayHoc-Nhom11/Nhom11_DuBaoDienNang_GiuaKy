@@ -1,0 +1,15 @@
+2026-11-17 21:10:14 | INFO | Bắt đầu chạy 04_linear_regression_Linh – người chạy: Linh – file log: D:\a_ju1semes\Advanced - Fundamentals of Artificial Intelligence\Nhom11_TAM_main\logs\baseline_log\2026-11-17_2110_04_linear_regression_Linh.log
+ fold             model  n_fit  n_val   RMSE    MAE     R2  fit_predict_seconds
+    1 Linear Regression   4260   4257 0.6298 0.4424 0.5449             0.018474
+    2 Linear Regression   8517   4257 0.6541 0.4667 0.5520             0.029772
+    3 Linear Regression  12774   4257 0.5494 0.3804 0.5789             0.041235
+    4 Linear Regression  17031   4257 0.6119 0.4376 0.5204             0.056272
+    5 Linear Regression  21288   4257 0.5215 0.3745 0.5339             0.065580
+            model  n_train  n_features   RMSE    MAE    R2  std_RMSE                                                        file_log         scope
+Linear Regression    25545          26 0.5933 0.4203 0.546  0.055806 logs\baseline_log\2026-11-17_2110_04_linear_regression_Linh.log CV-Train only
+     ID metric  historical  rerun  delta
+EXP-005   RMSE      0.5933 0.5933    0.0
+EXP-005    MAE      0.4203 0.4203    0.0
+EXP-005     R2      0.5460 0.5460    0.0
+RMSE trung bình 5 fold = 0.5933 kW, độ lệch chuẩn = 0.0558 kW.
+2026-11-17 21:10:18 | INFO | RMSE trung bình 5 fold = 0.5933 kW, độ lệch chuẩn = 0.0558 kW.
