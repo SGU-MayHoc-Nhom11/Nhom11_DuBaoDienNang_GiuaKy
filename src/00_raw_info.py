@@ -2,7 +2,7 @@
 Ngay 1 - Han: ghi thong tin du lieu goc UCI.
 Chay tu thu muc goc repo:  python src/00_raw_info.py
 Dau vao : data/raw/household_power_consumption.txt  (giai nen tu file .zip cua UCI)
-Dau ra  : data/raw_data_info.md, data/raw_sample_10rows.csv, data/raw_describe.csv
+Dau ra  : data/mo_ta_goc/raw_data_info.md, data/mo_ta_goc/raw_sample_10rows.csv, data/mo_ta_goc/raw_describe.csv
 KHONG sua file trong data/raw/.
 """
 import hashlib
@@ -69,12 +69,12 @@ for c in df.columns:
 lines.append("")
 lines.append("Luu y: Date (dd/mm/yyyy) va Time (hh:mm:ss) dang la chuoi, se doi sang datetime o buoc lam sach (Ngay 2).")
 
-os.makedirs("data", exist_ok=True)
-with open("data/raw_data_info.md", "w", encoding="utf-8") as f:
+os.makedirs("data/mo_ta_goc", exist_ok=True)
+with open("data/mo_ta_goc/raw_data_info.md", "w", encoding="utf-8") as f:
     f.write("\n".join(lines))
 
-df.head(10).to_csv("data/raw_sample_10rows.csv", index=False)
-df.describe().T.round(3).to_csv("data/raw_describe.csv")
+df.head(10).to_csv("data/mo_ta_goc/raw_sample_10rows.csv", index=False)
+df.describe().T.round(3).to_csv("data/mo_ta_goc/raw_describe.csv")
 
 print(f"Xong. Dong: {n_rows:,} | Cot: {n_cols} | Trung lap: {dup_rows}")
-print("Da ghi: data/raw_data_info.md, data/raw_sample_10rows.csv, data/raw_describe.csv")
+print("Da ghi: data/mo_ta_goc/raw_data_info.md, data/mo_ta_goc/raw_sample_10rows.csv, data/mo_ta_goc/raw_describe.csv")
