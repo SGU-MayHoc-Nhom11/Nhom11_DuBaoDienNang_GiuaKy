@@ -1,0 +1,58 @@
+2026-11-17 21:22:34 | INFO | Bắt đầu chạy 06_phan_tich_sai_so – người chạy: Linh – file log: D:\a_ju1semes\Advanced - Fundamentals of Artificial Intelligence\Nhom11_TAM_main\logs\phan_tich_sai_so_log\2026-11-17_2122_06_phan_tich_sai_so.log
+25545 dòng Train | 8272 dòng Test
+Tập phân tích: CV-Train (out-of-fold) | số dòng: 21285 | mô hình: ['Naive t-1', 'Linear Regression']
+Lưu ý: số gộp OOF lệch nhẹ so với log (log = TRUNG BÌNH 5 fold). Báo cáo dùng số trong log.
+[CẢNH BÁO] Chưa có XGBoost tối ưu; đang vẽ tạm Linear Regression. KHÔNG dùng hình này cho báo cáo.
+Bias (TB phần dư) = 0.0130 kW | std = 0.5953 | |res|>2kW: 1.09%
+2026-11-17 21:22:41 | WARNING | C:\Users\Lenovo\AppData\Local\Temp\ipykernel_45696\1916434399.py:16: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(fontsize=8); plt.tight_layout(); savefig(fig, "06_xgb_luoi_cau_hinh"); plt.show()
+
+[34m[1mwandb[0m: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from C:\Users\Lenovo\_netrc.
+[34m[1mwandb[0m: Currently logged in as: [33mlinhtdk83[0m ([33mlinhtdk83-saigon-university[0m) to [32mhttps://api.forge.coreweave.com[0m. Use [1m`wandb login --relogin`[0m to force relogin
+[34m[1mwandb[0m: setting up run linh-06-c85c8938e61b
+[34m[1mwandb[0m: Tracking run with wandb version 0.31.0
+[34m[1mwandb[0m: Run data is saved locally in [35m[1mD:\a_ju1semes\Advanced - Fundamentals of Artificial Intelligence\Nhom11_TAM_main\notebooks\phan_tich_sai_so_notebooks\wandb\run-20261117_212246-linh-06-c85c8938e61b[0m
+[34m[1mwandb[0m: Run [1m`wandb offline`[0m to turn off syncing.
+[34m[1mwandb[0m: Syncing run [33mLinh-06-CV-Train-2026-11-17_2122_[0m
+[34m[1mwandb[0m:  View project at [34m[4mhttps://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang[0m
+[34m[1mwandb[0m:  View run at [34m[4mhttps://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/linh-06-c85c8938e61b[0m
+[34m[1mwandb[0m: updating run metadata; uploading artifact run-linh-06-c85c8938e61b-metric_oof
+[34m[1mwandb[0m: uploading artifact run-linh-06-c85c8938e61b-metric_oof
+[34m[1mwandb[0m: uploading wandb-metadata.json; uploading requirements.txt; uploading media\table\metric_oof_0_8f8968d3672a005c5d3a.table.json; uploading wandb-summary.json; uploading config.yaml
+[34m[1mwandb[0m: 
+[34m[1mwandb[0m: Run summary:
+[34m[1mwandb[0m:                      n_oof 21285
+[34m[1mwandb[0m:  oof/Linear Regression/MAE 0.4203
+[34m[1mwandb[0m:   oof/Linear Regression/R2 0.5569
+[34m[1mwandb[0m: oof/Linear Regression/RMSE 0.5954
+[34m[1mwandb[0m:          oof/Naive t-1/MAE 0.4417
+[34m[1mwandb[0m:           oof/Naive t-1/R2 0.4107
+[34m[1mwandb[0m:         oof/Naive t-1/RMSE 0.6867
+[34m[1mwandb[0m: 
+[34m[1mwandb[0m:  View run [33mLinh-06-CV-Train-2026-11-17_2122_[0m at: [34m[4mhttps://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/linh-06-c85c8938e61b[0m
+[34m[1mwandb[0m:  View project at: [34m[4mhttps://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang[0m
+[34m[1mwandb[0m: Synced 4 W&B file(s), 1 media file(s), 2 artifact file(s) and 0 other file(s)
+[34m[1mwandb[0m: Find logs at: [35m[1m.\wandb\run-20261117_212246-linh-06-c85c8938e61b\logs[0m
+2026-11-17 21:22:53 | INFO | W&B hoàn tất: https://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/linh-06-c85c8938e61b
+Link để điền sổ thí nghiệm: https://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/linh-06-c85c8938e61b
+Exception ignored in atexit callbackException ignored in sys.unraisablehook: <built-in function unraisablehook>
+Traceback (most recent call last):
+  File "C:\Users\Lenovo\AppData\Roaming\Python\Python312\site-packages\ipykernel\iostream.py", line 784, in write
+    self._schedule_flush()
+  File "C:\Users\Lenovo\AppData\Roaming\Python\Python312\site-packages\ipykernel\iostream.py", line 680, in _schedule_flush
+    self.pub_thread.schedule(_schedule_in_thread)
+  File "C:\Users\Lenovo\AppData\Roaming\Python\Python312\site-packages\ipykernel\iostream.py", line 343, in schedule
+    self._event_pipe.send(b"")
+  File "C:\Users\Lenovo\AppData\Roaming\Python\Python312\site-packages\zmq\sugar\socket.py", line 713, in send
+    return super().send(data, flags=flags, copy=copy, track=track)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "zmq/backend/cython/_zmq.py", line 1152, in zmq.backend.cython._zmq.Socket.send
+    def send(self, data, flags=0, copy: bint = True, track: bint = False):
+^^^^^^^^^^^
+  File "zmq/backend/cython/_zmq.py", line 1194, in zmq.backend.cython._zmq.Socket.send
+    _check_closed(self)
+^^^^^^^
+  File "zmq/backend/cython/_zmq.py", line 1339, in zmq.backend.cython._zmq._check_closed
+    raise ZMQError(ENOTSOCK)
+^^^^^^^
+zmq.error.ZMQError: not a socket
