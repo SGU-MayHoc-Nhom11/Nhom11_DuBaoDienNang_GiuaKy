@@ -137,9 +137,10 @@ figures/                                  gom theo bước giống data/ (17/11)
     test/                    06_*                  Linh – phân tích sai số trên Test (a3dd4d7, 06/11)
     cv_train/                06_*                  Linh – lượt CV-Train 15/11 (2c05bcf)
 
-thi_nghiem/
-  05a_…_Nhung/, 05b_…_Nhung/, 05c_…_Nhung/   Nhung – bảng từng fold, so sánh với bản cũ
-  baseline/                               Linh – bảng từng fold, tóm tắt, đối chiếu với EXP-001/003/005
+thi_nghiem/                               kết quả từng lần chạy, đặt đuôi theo thư mục cha (17/11)
+  mo_hinh_thi_nghiem/
+    05a_…_Nhung/, 05b_…_Nhung/, 05c_…_Nhung/   Nhung – bảng từng fold, so sánh với bản cũ
+  baseline_thi_nghiem/                    Linh – bảng từng fold, tóm tắt, đối chiếu với EXP-001/003/005
 tong_ket_mo_hinh/                         Linh – bảng đọc từ experiment_log.xlsx (fbbb1c9)
 models/xgboost_best_train_cv.joblib       Nhung (916431e → 0ace656); bản Random Forest 55 MB không đưa lên GitHub
 nhat_ky/                                  Han.md (Hân), Nhung.md (Nhung)
