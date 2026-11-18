@@ -1,0 +1,52 @@
+{
+  "ma": "05d",
+  "ten": "random_forest_tinh_chinh_Nhung",
+  "buoc": "mo_hinh",
+  "nguoi_chay": "Nhung",
+  "thoi_diem": "2026-11-17T23:41:41",
+  "tham_so": {
+    "luoi": {
+      "model__max_depth": [
+        "8",
+        "12",
+        "16",
+        "None"
+      ],
+      "model__min_samples_leaf": [
+        "1",
+        "5",
+        "20"
+      ],
+      "model__max_features": [
+        "1.0",
+        "0.5"
+      ]
+    },
+    "so_cau_hinh": 24,
+    "cau_hinh_chon": {
+      "model__max_depth": "12",
+      "model__max_features": "0.5",
+      "model__min_samples_leaf": "5"
+    },
+    "refit": "rmse",
+    "base": "SimpleImputer(median) + RandomForestRegressor(random_state=42)"
+  },
+  "seed": 42,
+  "cach_chia": "TimeSeriesSplit 5 fold trong Train (src/split.py get_cv); Test không dùng ở N1",
+  "bo_dac_trung": "26 đặc trưng (data/processed/features.csv, feature_columns())",
+  "phien_ban_thu_vien": {
+    "python": "3.12.10",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "xgboost": "3.4.1",
+    "matplotlib": "3.10.6",
+    "scipy": "1.16.3",
+    "joblib": "1.6.0",
+    "openpyxl": "3.1.5",
+    "wandb": "0.31.0"
+  },
+  "ma_commit": "c0b346a",
+  "duong_dan_log": "logs/mo_hinh_log/2026-11-17_2331_05d_random_forest_tinh_chinh_Nhung.log",
+  "co_ket_qua_fold": true
+}
