@@ -38,7 +38,7 @@ Nguồn: `data/eda_data/eda_00_kho_khan_xu_ly.csv` (sinh từ `notebooks/eda_not
 ## 3. Mô hình cuối (Nhung chốt ở N6, commit a365ecd, 17/11 23:56)
 
 - **Mô hình cuối: XGBoost tối ưu**, chọn **chỉ bằng RMSE CV-Train** (TimeSeriesSplit 5 fold trong Train, 26 đặc trưng), trước khi chấm Test RF tinh chỉnh.
-- RMSE CV-Train: XGBoost tối ưu 0,5294 (EXP-013) < RF tinh chỉnh 0,5370 (EXP-023, 05d, GridSearchCV 24 cấu hình, chọn max_depth 12, min_samples_leaf 5) < RF mặc định 0,5573 (EXP-011). Nguồn: `logs/experiment_log.xlsx`, `thi_nghiem/mo_hinh_thi_nghiem/05d_random_forest_tinh_chinh_Nhung_261117-2341/`.
+- RMSE CV-Train: XGBoost tối ưu 0,5294 (EXP-013) < RF tinh chỉnh 0,5370 (EXP-023, 05d, GridSearchCV 24 cấu hình, chọn max_depth 12, max_features 0.5, min_samples_leaf 5) < RF mặc định 0,5573 (EXP-011). Nguồn: `logs/experiment_log.xlsx`, `thi_nghiem/mo_hinh_thi_nghiem/05d_random_forest_tinh_chinh_Nhung_261117-2341/`.
 - RMSE Test (mỗi mô hình chấm một lần): XGBoost tối ưu 0,4750 (EXP-022, giữa kỳ); RF tinh chỉnh 0,4781 (EXP-025, N2, 18/11, sau khi đã chốt N6); RF mặc định 0,4841 (EXP-021). Test không dùng để chọn mô hình.
 - Mô hình đã lưu: `models/xgboost_best_train_cv.joblib`; RF tinh chỉnh `models/random_forest_tuned_train_z9.joblib` (để so sánh).
 
