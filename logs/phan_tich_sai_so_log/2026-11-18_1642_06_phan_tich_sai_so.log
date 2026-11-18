@@ -1,0 +1,110 @@
+2026-11-18 16:42:44 | INFO | Bắt đầu chạy 06_phan_tich_sai_so – người chạy: Linh – file log: D:\a_ju1semes\Advanced - Fundamentals of Artificial Intelligence\Nhom11_TAM_18\logs\phan_tich_sai_so_log\2026-11-18_1642_06_phan_tich_sai_so.log
+25545 dòng Train | 8272 dòng Test
+fold 1 | Linear Regression          | RMSE valid 0.6298 | 0.1 s
+fold 1 | Random Forest mặc định     | RMSE valid 0.6011 | 14.5 s
+fold 1 | Random Forest tinh chỉnh   | RMSE valid 0.5859 | 4.8 s
+fold 1 | XGBoost tối ưu             | RMSE valid 0.5745 | 0.8 s
+fold 2 | Linear Regression          | RMSE valid 0.6541 | 0.1 s
+fold 2 | Random Forest mặc định     | RMSE valid 0.6082 | 29.7 s
+fold 2 | Random Forest tinh chỉnh   | RMSE valid 0.5998 | 9.0 s
+fold 2 | XGBoost tối ưu             | RMSE valid 0.6037 | 0.9 s
+fold 3 | Linear Regression          | RMSE valid 0.5494 | 0.1 s
+fold 3 | Random Forest mặc định     | RMSE valid 0.5562 | 52.1 s
+fold 3 | Random Forest tinh chỉnh   | RMSE valid 0.4957 | 16.5 s
+fold 3 | XGBoost tối ưu             | RMSE valid 0.4849 | 1.0 s
+fold 4 | Linear Regression          | RMSE valid 0.6119 | 0.1 s
+fold 4 | Random Forest mặc định     | RMSE valid 0.5521 | 33.8 s
+fold 4 | Random Forest tinh chỉnh   | RMSE valid 0.5449 | 7.4 s
+fold 4 | XGBoost tối ưu             | RMSE valid 0.5355 | 0.3 s
+fold 5 | Linear Regression          | RMSE valid 0.5215 | 0.1 s
+fold 5 | Random Forest mặc định     | RMSE valid 0.4689 | 30.5 s
+fold 5 | Random Forest tinh chỉnh   | RMSE valid 0.4587 | 9.3 s
+fold 5 | XGBoost tối ưu             | RMSE valid 0.4483 | 0.3 s
+Tập phân tích: CV-Train (out-of-fold) | số dòng: 21285 | mô hình: ['Naive t-1', 'Naive t-24', 'Linear Regression', 'Random Forest mặc định', 'Random Forest tinh chỉnh', 'XGBoost tối ưu']
+Lưu ý: RMSE gộp OOF lệch nhẹ so với log (log = TRUNG BÌNH RMSE 5 fold). Báo cáo dùng số trong log.
+Trung bình RMSE 5 fold khớp Experiment Log (độ lệch < 0,0005) cho cả 6 mô hình
+Thư mục lần chạy: thi_nghiem\phan_tich_sai_so_thi_nghiem\06_phan_tich_sai_so_Linh_261118-1646
+Bias (TB phần dư) = -0.0376 kW | std = 0.5311 | |res|>2kW: 0.71%
+2026-11-18 16:46:26 | WARNING | C:\Users\Lenovo\AppData\Local\Temp\ipykernel_8540\1916434399.py:16: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(fontsize=8); plt.tight_layout(); savefig(fig, "06_xgb_luoi_cau_hinh"); plt.show()
+
+[34m[1mwandb[0m: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from C:\Users\Lenovo\_netrc.
+[34m[1mwandb[0m: Currently logged in as: [33mlinhtdk83[0m ([33mlinhtdk83-saigon-university[0m) to [32mhttps://api.forge.coreweave.com[0m. Use [1m`wandb login --relogin`[0m to force relogin
+[34m[1mwandb[0m: setting up run linh-06-5dc32771ed94
+[34m[1mwandb[0m: Tracking run with wandb version 0.31.0
+[34m[1mwandb[0m: Run data is saved locally in [35m[1mD:\a_ju1semes\Advanced - Fundamentals of Artificial Intelligence\Nhom11_TAM_18\notebooks\phan_tich_sai_so_notebooks\wandb\run-20261118_164631-linh-06-5dc32771ed94[0m
+[34m[1mwandb[0m: Run [1m`wandb offline`[0m to turn off syncing.
+[34m[1mwandb[0m: Syncing run [33mLinh-06-CV-Train-2026-11-18_1642_[0m
+[34m[1mwandb[0m:  View project at [34m[4mhttps://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang[0m
+[34m[1mwandb[0m:  View run at [34m[4mhttps://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/linh-06-5dc32771ed94[0m
+[34m[1mwandb[0m: updating run metadata; uploading artifact run-linh-06-5dc32771ed94-metric_oof
+[34m[1mwandb[0m: uploading artifact run-linh-06-5dc32771ed94-metric_oof
+[34m[1mwandb[0m: uploading artifact run-linh-06-5dc32771ed94-metric_oof; uploading wandb-summary.json; uploading config.yaml; uploading wandb-metadata.json; uploading requirements.txt (+ 1 more)
+[34m[1mwandb[0m: uploading config.yaml; uploading wandb-metadata.json; uploading requirements.txt; uploading media\table\metric_oof_0_f2e8c8efe3fdb5ffbaa6.table.json
+[34m[1mwandb[0m: uploading history steps 0-0, summary
+[34m[1mwandb[0m: 
+[34m[1mwandb[0m: Run summary:
+[34m[1mwandb[0m:                      n_oof 21285
+[34m[1mwandb[0m:  oof/Linear Regression/MAE 0.4203
+[34m[1mwandb[0m:   oof/Linear Regression/R2 0.5569
+[34m[1mwandb[0m: oof/Linear Regression/RMSE 0.5954
+[34m[1mwandb[0m:          oof/Naive t-1/MAE 0.4417
+[34m[1mwandb[0m:           oof/Naive t-1/R2 0.4107
+[34m[1mwandb[0m:         oof/Naive t-1/RMSE 0.6867
+[34m[1mwandb[0m:         oof/Naive t-24/MAE 0.6296
+[34m[1mwandb[0m:          oof/Naive t-24/R2 -0.1197
+[34m[1mwandb[0m:        oof/Naive t-24/RMSE 0.9465
+[34m[1mwandb[0m:                         +9 ...
+[34m[1mwandb[0m: 
+[34m[1mwandb[0m:  View run [33mLinh-06-CV-Train-2026-11-18_1642_[0m at: [34m[4mhttps://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/linh-06-5dc32771ed94[0m
+[34m[1mwandb[0m:  View project at: [34m[4mhttps://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang[0m
+[34m[1mwandb[0m: Synced 4 W&B file(s), 1 media file(s), 2 artifact file(s) and 0 other file(s)
+[34m[1mwandb[0m: Find logs at: [35m[1m.\wandb\run-20261118_164631-linh-06-5dc32771ed94\logs[0m
+2026-11-18 16:46:40 | INFO | W&B hoàn tất: https://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/linh-06-5dc32771ed94
+Link để điền sổ thí nghiệm: https://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/linh-06-5dc32771ed94
+Exception ignored in atexit callback: <function _start_and_connect_service.<locals>.teardown_atexit at 0x00000179C5A02B60>
+Traceback (most recent call last):
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\wandb\sdk\lib\service\service_connection.py", line 79, in teardown_atexit
+    conn.teardown(hooks.exit_code)
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\wandb\sdk\lib\service\service_connection.py", line 448, in teardown
+    self._asyncer.run(publish_teardown_and_close)
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\wandb\sdk\lib\asyncio_manager.py", line 145, in run
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\wandb\sdk\lib\asyncio_manager.py", line 238, in _wrap
+    return await fn()
+           ^^^^^^^^^^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\wandb\sdk\lib\service\service_connection.py", line 438, in publish_teardown_and_close
+    await self._client.publish(
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\wandb\sdk\lib\service\service_client.py", line 42, in publish
+    await self._send_server_request(request)
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\wandb\sdk\lib\service\service_client.py", line 84, in _send_server_request
+    await self._drain_writer()
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\wandb\sdk\lib\service\service_client.py", line 92, in _drain_writer
+    await self._writer.drain()
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py", line 380, in drain
+    raise exc
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\wandb\sdk\lib\service\service_client.py", line 115, in _forward_responses
+    while response := await self._read_server_response():
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\wandb\sdk\lib\service\service_client.py", line 129, in _read_server_response
+    header = await self._reader.readexactly(_HEADER_BYTE_INT_LEN)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py", line 752, in readexactly
+    await self._wait_for_data('readexactly')
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py", line 545, in _wait_for_data
+    await self._waiter
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\asyncio\proactor_events.py", line 286, in _loop_reading
+    length = fut.result()
+             ^^^^^^^^^^^^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 803, in _poll
+    value = callback(transferred, key, ov)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 466, in finish_socket_func
+    raise ConnectionResetError(*exc.args)
+ConnectionResetError: [WinError 64] The specified network name is no longer available
