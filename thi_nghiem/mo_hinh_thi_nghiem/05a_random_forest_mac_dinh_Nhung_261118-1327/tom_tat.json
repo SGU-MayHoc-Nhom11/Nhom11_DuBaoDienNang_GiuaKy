@@ -1,0 +1,34 @@
+{
+  "Train": {
+    "RMSE": {
+      "trung_binh": 0.21462810776866958,
+      "do_lech_chuan": 0.007684987410881062
+    },
+    "MAE": {
+      "trung_binh": 0.14298050342247953,
+      "do_lech_chuan": 0.006444783213659759
+    },
+    "R2": {
+      "trung_binh": 0.9529617635468608,
+      "do_lech_chuan": 0.0008699442958544388
+    },
+    "so_fold": 5
+  },
+  "Valid": {
+    "RMSE": {
+      "trung_binh": 0.5572978827734002,
+      "do_lech_chuan": 0.05555420743138164
+    },
+    "MAE": {
+      "trung_binh": 0.3945972694855532,
+      "do_lech_chuan": 0.041629407095409264
+    },
+    "R2": {
+      "trung_binh": 0.59983144939448,
+      "do_lech_chuan": 0.022343405159087257
+    },
+    "so_fold": 5
+  },
+  "thoi_gian_cv_train_valid_giay": 282.3,
+  "ghi_chu": "N23: bổ sung RMSE Train từng fold, không đụng Test"
+}
