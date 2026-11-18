@@ -1,0 +1,29 @@
+{
+  "ma": "04c",
+  "ten": "linear_regression_Linh",
+  "buoc": "baseline",
+  "nguoi_chay": "Linh",
+  "thoi_diem": "2026-11-17T21:42:58",
+  "tham_so": {
+    "mo_hinh": "Linear Regression",
+    "tien_xu_ly": "SimpleImputer(median)+StandardScaler (fit theo fold)"
+  },
+  "seed": 42,
+  "cach_chia": "TimeSeriesSplit 5 fold trong Train (src/split.py get_cv); Test khong dung",
+  "bo_dac_trung": "26 dac trung",
+  "phien_ban_thu_vien": {
+    "python": "3.12.5",
+    "numpy": "2.3.4",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.7.2",
+    "xgboost": "3.4.1",
+    "matplotlib": "3.10.7",
+    "scipy": "1.16.2",
+    "joblib": "1.6.0",
+    "openpyxl": "3.1.5",
+    "wandb": "0.31.0"
+  },
+  "ma_commit": "3a4a266",
+  "duong_dan_log": "logs/baseline_log/2026-11-17_2142_04_linear_regression_Linh.log",
+  "co_ket_qua_fold": true
+}

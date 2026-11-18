@@ -1,0 +1,4 @@
+﻿ID,metric,historical,rerun,delta
+EXP-001,RMSE,0.6841,0.6841,0.0
+EXP-001,MAE,0.4416,0.4416,0.0
+EXP-001,R2,0.3962,0.3962,0.0
