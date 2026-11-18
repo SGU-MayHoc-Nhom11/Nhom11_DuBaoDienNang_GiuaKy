@@ -1,2 +1,2 @@
 ﻿model,n_train,n_features,RMSE,MAE,R2,std_RMSE,file_log,scope
-Naive t-1,25545,26,0.6841,0.4416,0.3962,0.06520151838722776,logs\baseline_log\2026-11-17_2057_04_naive_t1_Linh.log,CV-Train only
+Naive t-1,25545,26,0.6841,0.4416,0.3962,0.06520151838722776,logs\baseline_log\2026-11-17_2130_04_naive_t1_Linh.log,CV-Train only

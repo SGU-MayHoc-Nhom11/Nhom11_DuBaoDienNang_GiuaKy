@@ -1,0 +1,34 @@
+{
+  "Train": {
+    "RMSE": {
+      "trung_binh": 0.41190372133818975,
+      "do_lech_chuan": 0.0076674482057137215
+    },
+    "MAE": {
+      "trung_binh": 0.27522524370151835,
+      "do_lech_chuan": 0.0062241408888840735
+    },
+    "R2": {
+      "trung_binh": 0.8258899075990712,
+      "do_lech_chuan": 0.017910483844096933
+    },
+    "so_fold": 5
+  },
+  "Valid": {
+    "RMSE": {
+      "trung_binh": 0.5369841614386558,
+      "do_lech_chuan": 0.059657788758086416
+    },
+    "MAE": {
+      "trung_binh": 0.37288874822469725,
+      "do_lech_chuan": 0.04166848864581678
+    },
+    "R2": {
+      "trung_binh": 0.6291419098028562,
+      "do_lech_chuan": 0.01967531993624568
+    },
+    "so_fold": 5
+  },
+  "thoi_gian_tim_giay": 633.7,
+  "rmse_cv_mac_dinh_trong_luoi": 0.5572978827734002
+}
