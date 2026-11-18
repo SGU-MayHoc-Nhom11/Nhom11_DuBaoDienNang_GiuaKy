@@ -20,3 +20,6 @@ EXP-019,ck-EXP-019-nhung-naive-t-24-test,https://forge.coreweave.com/wandb/sgu-m
 EXP-020,ck-EXP-020-nhung-linear-regression-test,https://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/wk9r338p
 EXP-021,ck-EXP-021-nhung-random-forest-mac-dinh-test,https://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/tl4a1t68
 EXP-022,ck-EXP-022-nhung-xgboost-toi-uu-test,https://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/ao1hhdu0
+EXP-023,ck-EXP-023-nhung-random-forest-tinh-chinh-cv-train,https://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/8kow9mxv
+EXP-024,ck-EXP-024-nhung-random-forest-tinh-chinh-train,https://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/6347a0bq
+EXP-025,ck-EXP-025-nhung-random-forest-tinh-chinh-test,https://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/hinuiyq0

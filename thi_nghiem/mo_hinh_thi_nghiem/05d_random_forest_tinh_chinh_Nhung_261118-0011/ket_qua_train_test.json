@@ -1,0 +1,17 @@
+{
+  "mo_hinh": "Random Forest tinh chỉnh",
+  "file": "models/random_forest_tuned_train_z9.joblib",
+  "byte": 5324440,
+  "sha256": "3f14e1cedcf4690b45ae4448aebe02a13ae81346a06b6b580aa62a06bae40787",
+  "commit_n6": "a365ecd",
+  "Train": {
+    "RMSE": 0.4144,
+    "MAE": 0.2765,
+    "R2": 0.7987
+  },
+  "Test": {
+    "RMSE": 0.4781,
+    "MAE": 0.3293,
+    "R2": 0.6458
+  }
+}
