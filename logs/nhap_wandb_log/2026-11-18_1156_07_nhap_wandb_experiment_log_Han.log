@@ -1,0 +1,118 @@
+2026-11-18 11:56:31 | INFO | Bắt đầu chạy 07_nhap_wandb_experiment_log_Han – người chạy: Han – file log: /Users/caongochan/Documents/Nhom11_DuBaoDienNang_GiuaKy/logs/nhap_wandb_log/2026-11-18_1156_07_nhap_wandb_experiment_log_Han.log
+2026-11-18 11:56:31 | INFO | Đọc 24 dòng EXP từ experiment_log.xlsx: EXP-001, EXP-002, EXP-003, EXP-004, EXP-005, EXP-006, EXP-007, EXP-008, EXP-009, EXP-010, EXP-011, EXP-012, EXP-013, EXP-015, EXP-016, EXP-017, EXP-018, EXP-019, EXP-020, EXP-021, EXP-022, EXP-023, EXP-024, EXP-025
+         ID       Ngày Người chạy                                        Mô hình Tập đánh giá      RMSE                                                   ten_run  so_cu
+0   EXP-001 2026-11-01       Linh                                      Naive t-1     CV-Train  0.684100                        ck-EXP-001-linh-naive-t-1-cv-train  False
+1   EXP-002 2026-11-01       Linh                                      Naive t-1        Train  0.695500                           ck-EXP-002-linh-naive-t-1-train  False
+2   EXP-003 2026-11-01       Linh                                     Naive t-24     CV-Train  0.941400                       ck-EXP-003-linh-naive-t-24-cv-train  False
+3   EXP-004 2026-11-01       Linh                                     Naive t-24        Train  0.985100                          ck-EXP-004-linh-naive-t-24-train  False
+4   EXP-005 2026-11-01       Linh                              Linear Regression     CV-Train  0.593300                ck-EXP-005-linh-linear-regression-cv-train  False
+5   EXP-006 2026-11-01       Linh                              Linear Regression        Train  0.602100                   ck-EXP-006-linh-linear-regression-train  False
+6   EXP-007 2026-11-02      Nhung                         Random Forest mặc định     CV-Train  0.555470          ck-EXP-007-nhung-random-forest-mac-dinh-cv-train   True
+7   EXP-008 2026-11-02      Nhung                               XGBoost mặc định     CV-Train  0.566362                ck-EXP-008-nhung-xgboost-mac-dinh-cv-train   True
+8   EXP-009 2026-11-02      Nhung  XGBoost GridSearchCV (chọn cấu hình tốt nhất)     CV-Train  0.527701  ck-EXP-009-nhung-xgboost-gridsearchcv-chon-cau--cv-train   True
+9   EXP-010 2026-11-02      Nhung                          XGBoost tối ưu (Test)         Test  0.473700                 ck-EXP-010-nhung-xgboost-toi-uu-test-test   True
+10  EXP-011 2026-11-03      Nhung                         Random Forest mặc định     CV-Train  0.557298          ck-EXP-011-nhung-random-forest-mac-dinh-cv-train  False
+11  EXP-012 2026-11-03      Nhung                               XGBoost mặc định     CV-Train  0.581444                ck-EXP-012-nhung-xgboost-mac-dinh-cv-train  False
+12  EXP-013 2026-11-03      Nhung                                 XGBoost tối ưu     CV-Train  0.529373                  ck-EXP-013-nhung-xgboost-toi-uu-cv-train  False
+13  EXP-015 2026-11-03      Nhung                         Random Forest mặc định        Train  0.199900             ck-EXP-015-nhung-random-forest-mac-dinh-train  False
+14  EXP-016 2026-11-03      Nhung                               XGBoost mặc định        Train  0.345300                   ck-EXP-016-nhung-xgboost-mac-dinh-train  False
+15  EXP-017 2026-11-03      Nhung                                 XGBoost tối ưu        Train  0.469700                     ck-EXP-017-nhung-xgboost-toi-uu-train  False
+16  EXP-018 2026-11-03      Nhung                                      Naive t-1         Test  0.628200                           ck-EXP-018-nhung-naive-t-1-test  False
+17  EXP-019 2026-11-03      Nhung                                     Naive t-24         Test  0.841100                          ck-EXP-019-nhung-naive-t-24-test  False
+18  EXP-020 2026-11-03      Nhung                              Linear Regression         Test  0.547100                   ck-EXP-020-nhung-linear-regression-test  False
+19  EXP-021 2026-11-03      Nhung                         Random Forest mặc định         Test  0.484100              ck-EXP-021-nhung-random-forest-mac-dinh-test  False
+20  EXP-022 2026-11-03      Nhung                                 XGBoost tối ưu         Test  0.475000                      ck-EXP-022-nhung-xgboost-toi-uu-test  False
+21  EXP-023 2026-11-17      Nhung                       Random Forest tinh chỉnh     CV-Train  0.536984        ck-EXP-023-nhung-random-forest-tinh-chinh-cv-train  False
+22  EXP-024 2026-11-18      Nhung                       Random Forest tinh chỉnh        Train  0.414400           ck-EXP-024-nhung-random-forest-tinh-chinh-train  False
+23  EXP-025 2026-11-18      Nhung                       Random Forest tinh chỉnh         Test  0.478100            ck-EXP-025-nhung-random-forest-tinh-chinh-test  False
+2026-11-18 11:56:31 | INFO | Đã có trên W&B từ trước: ['EXP-001', 'EXP-002', 'EXP-003', 'EXP-004', 'EXP-005', 'EXP-006', 'EXP-007', 'EXP-008', 'EXP-009', 'EXP-010', 'EXP-011', 'EXP-012', 'EXP-013', 'EXP-015', 'EXP-016', 'EXP-017', 'EXP-018', 'EXP-019', 'EXP-020', 'EXP-021', 'EXP-022']
+2026-11-18 11:56:32 | INFO | Bỏ qua EXP-001 (đã có run)
+2026-11-18 11:56:32 | INFO | Bỏ qua EXP-002 (đã có run)
+2026-11-18 11:56:32 | INFO | Bỏ qua EXP-003 (đã có run)
+2026-11-18 11:56:32 | INFO | Bỏ qua EXP-004 (đã có run)
+2026-11-18 11:56:32 | INFO | Bỏ qua EXP-005 (đã có run)
+2026-11-18 11:56:32 | INFO | Bỏ qua EXP-006 (đã có run)
+2026-11-18 11:56:32 | INFO | Bỏ qua EXP-007 (đã có run)
+2026-11-18 11:56:32 | INFO | Bỏ qua EXP-008 (đã có run)
+2026-11-18 11:56:32 | INFO | Bỏ qua EXP-009 (đã có run)
+2026-11-18 11:56:32 | INFO | Bỏ qua EXP-010 (đã có run)
+2026-11-18 11:56:32 | INFO | Bỏ qua EXP-011 (đã có run)
+2026-11-18 11:56:32 | INFO | Bỏ qua EXP-012 (đã có run)
+2026-11-18 11:56:32 | INFO | Bỏ qua EXP-013 (đã có run)
+2026-11-18 11:56:32 | INFO | Bỏ qua EXP-015 (đã có run)
+2026-11-18 11:56:32 | INFO | Bỏ qua EXP-016 (đã có run)
+2026-11-18 11:56:32 | INFO | Bỏ qua EXP-017 (đã có run)
+2026-11-18 11:56:32 | INFO | Bỏ qua EXP-018 (đã có run)
+2026-11-18 11:56:32 | INFO | Bỏ qua EXP-019 (đã có run)
+2026-11-18 11:56:32 | INFO | Bỏ qua EXP-020 (đã có run)
+2026-11-18 11:56:32 | INFO | Bỏ qua EXP-021 (đã có run)
+2026-11-18 11:56:32 | INFO | Bỏ qua EXP-022 (đã có run)
+[34m[1mwandb[0m: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from /Users/caongochan/.netrc.
+[34m[1mwandb[0m: Currently logged in as: [33mcaongochan142[0m ([33msgu-mayhoc-nhom11[0m) to [32mhttps://api.forge.coreweave.com[0m. Use [1m`wandb login --relogin`[0m to force relogin
+[34m[1mwandb[0m: [33mWARNING[0m Using a boolean value for 'reinit' is deprecated. Use 'return_previous' or 'finish_previous' instead.
+[34m[1mwandb[0m: setting up run 8kow9mxv
+[34m[1mwandb[0m: Tracking run with wandb version 0.31.0
+[34m[1mwandb[0m: Run data is saved locally in [35m[1m/Users/caongochan/Documents/Nhom11_DuBaoDienNang_GiuaKy/notebooks/nhap_wandb_notebooks/wandb/run-20261118_115633-8kow9mxv[0m
+[34m[1mwandb[0m: Run [1m`wandb offline`[0m to turn off syncing.
+[34m[1mwandb[0m: Syncing run [33mck-EXP-023-nhung-random-forest-tinh-chinh-cv-train[0m
+[34m[1mwandb[0m: ⭐️ View project at [34m[4mhttps://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang[0m
+[34m[1mwandb[0m: 🚀 View run at [34m[4mhttps://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/8kow9mxv[0m
+2026-11-18 11:56:34 | INFO | EXP-023 → https://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/8kow9mxv
+[34m[1mwandb[0m: updating run metadata; uploading summary
+[34m[1mwandb[0m: updating run metadata
+[34m[1mwandb[0m: uploading wandb-summary.json; uploading config.yaml; uploading wandb-metadata.json; uploading requirements.txt; uploading output.log
+[34m[1mwandb[0m: uploading config.yaml; uploading requirements.txt
+[34m[1mwandb[0m: 
+[34m[1mwandb[0m: Run summary:
+[34m[1mwandb[0m:              MAE 0.37289
+[34m[1mwandb[0m:               R2 0.62914
+[34m[1mwandb[0m:             RMSE 0.53698
+[34m[1mwandb[0m: thoi_gian_chay_s 633.7
+[34m[1mwandb[0m: 
+[34m[1mwandb[0m: 🚀 View run [33mck-EXP-023-nhung-random-forest-tinh-chinh-cv-train[0m at: [34m[4mhttps://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/8kow9mxv[0m
+[34m[1mwandb[0m: ⭐️ View project at: [34m[4mhttps://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang[0m
+[34m[1mwandb[0m: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+[34m[1mwandb[0m: Find logs at: [35m[1m./wandb/run-20261118_115633-8kow9mxv/logs[0m
+[34m[1mwandb[0m: setting up run 6347a0bq
+[34m[1mwandb[0m: Tracking run with wandb version 0.31.0
+[34m[1mwandb[0m: Run data is saved locally in [35m[1m/Users/caongochan/Documents/Nhom11_DuBaoDienNang_GiuaKy/notebooks/nhap_wandb_notebooks/wandb/run-20261118_115639-6347a0bq[0m
+[34m[1mwandb[0m: Run [1m`wandb offline`[0m to turn off syncing.
+[34m[1mwandb[0m: Syncing run [33mck-EXP-024-nhung-random-forest-tinh-chinh-train[0m
+[34m[1mwandb[0m: ⭐️ View project at [34m[4mhttps://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang[0m
+[34m[1mwandb[0m: 🚀 View run at [34m[4mhttps://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/6347a0bq[0m
+2026-11-18 11:56:39 | INFO | EXP-024 → https://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/6347a0bq
+[34m[1mwandb[0m: updating run metadata; uploading summary
+[34m[1mwandb[0m: uploading config.yaml; uploading wandb-metadata.json; uploading requirements.txt; uploading output.log; uploading wandb-summary.json
+[34m[1mwandb[0m: uploading summary, console lines 0-0
+[34m[1mwandb[0m: 
+[34m[1mwandb[0m: Run summary:
+[34m[1mwandb[0m:  MAE 0.2765
+[34m[1mwandb[0m:   R2 0.7987
+[34m[1mwandb[0m: RMSE 0.4144
+[34m[1mwandb[0m: 
+[34m[1mwandb[0m: 🚀 View run [33mck-EXP-024-nhung-random-forest-tinh-chinh-train[0m at: [34m[4mhttps://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/6347a0bq[0m
+[34m[1mwandb[0m: ⭐️ View project at: [34m[4mhttps://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang[0m
+[34m[1mwandb[0m: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+[34m[1mwandb[0m: Find logs at: [35m[1m./wandb/run-20261118_115639-6347a0bq/logs[0m
+[34m[1mwandb[0m: setting up run hinuiyq0
+[34m[1mwandb[0m: Tracking run with wandb version 0.31.0
+[34m[1mwandb[0m: Run data is saved locally in [35m[1m/Users/caongochan/Documents/Nhom11_DuBaoDienNang_GiuaKy/notebooks/nhap_wandb_notebooks/wandb/run-20261118_115644-hinuiyq0[0m
+[34m[1mwandb[0m: Run [1m`wandb offline`[0m to turn off syncing.
+[34m[1mwandb[0m: Syncing run [33mck-EXP-025-nhung-random-forest-tinh-chinh-test[0m
+[34m[1mwandb[0m: ⭐️ View project at [34m[4mhttps://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang[0m
+[34m[1mwandb[0m: 🚀 View run at [34m[4mhttps://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/hinuiyq0[0m
+2026-11-18 11:56:44 | INFO | EXP-025 → https://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/hinuiyq0
+[34m[1mwandb[0m: updating run metadata; uploading summary
+[34m[1mwandb[0m: uploading wandb-metadata.json; uploading requirements.txt; uploading output.log; uploading wandb-summary.json; uploading config.yaml
+[34m[1mwandb[0m: uploading summary, console lines 0-0
+[34m[1mwandb[0m: 
+[34m[1mwandb[0m: Run summary:
+[34m[1mwandb[0m:  MAE 0.3293
+[34m[1mwandb[0m:   R2 0.6458
+[34m[1mwandb[0m: RMSE 0.4781
+[34m[1mwandb[0m: 
+[34m[1mwandb[0m: 🚀 View run [33mck-EXP-025-nhung-random-forest-tinh-chinh-test[0m at: [34m[4mhttps://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/hinuiyq0[0m
+[34m[1mwandb[0m: ⭐️ View project at: [34m[4mhttps://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang[0m
+[34m[1mwandb[0m: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+[34m[1mwandb[0m: Find logs at: [35m[1m./wandb/run-20261118_115644-hinuiyq0/logs[0m
+2026-11-18 11:56:47 | INFO | Đã ghi 3 run mới; danh sách link ở logs/wandb_links_experiment_log.csv
