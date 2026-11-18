@@ -1,0 +1,14 @@
+{
+  "so_ngay_train_du_24_gio": 1068,
+  "k_chon": 2,
+  "silhouette_k_chon": 0.2347556128505562,
+  "inertia_k_chon": 12996.312197645557,
+  "davies_bouldin_k_chon": 1.7510612160423384,
+  "ari_nho_nhat_5_seed_k_chon": 0.9924837320614054,
+  "silhouette_k_bang_phu": 0.14443659934509948,
+  "pca_ty_le_phuong_sai": [
+    0.36797233978609595,
+    0.12878915602865487
+  ],
+  "thoi_gian_chon_k_giay": 1.4
+}

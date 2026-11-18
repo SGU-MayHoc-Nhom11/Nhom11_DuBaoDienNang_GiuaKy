@@ -1,0 +1,50 @@
+{
+  "ma": "08a",
+  "ten": "kmeans_ho_so_ngay_Han",
+  "buoc": "gom_cum",
+  "nguoi_chay": "Han",
+  "thoi_diem": "2026-11-18T12:18:15",
+  "tham_so": {
+    "thuat_toan": "KMeans",
+    "ds_k": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "n_init": 10,
+    "random_state": 42,
+    "seed_kiem_tra_on_dinh": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "quy_tac_chon_k": "Silhouette cao nhất trên k = 2..8",
+    "k_chon": 2,
+    "k_bang_phu": 3,
+    "chuan_hoa": "không (24 cột cùng đơn vị kW)",
+    "pca_de_ve": 2
+  },
+  "seed": 42,
+  "cach_chia": "Chỉ ngày thuộc Train (đến 30/11/2009, src/split.py); không dùng Test",
+  "bo_dac_trung": "24 cột Global_active_power trung bình từng giờ của một ngày (hourly_clean.csv, chưa điền); bỏ ngày thiếu giờ",
+  "phien_ban_thu_vien": {
+    "python": "3.13.11",
+    "numpy": "2.4.4",
+    "pandas": "3.0.1",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8",
+    "scipy": "1.17.1",
+    "joblib": "1.5.3",
+    "openpyxl": "3.1.5",
+    "wandb": "0.31.0"
+  },
+  "ma_commit": "25be22c",
+  "duong_dan_log": "logs/gom_cum_log/2026-11-18_1218_08a_kmeans_ho_so_ngay_Han.log",
+  "co_ket_qua_fold": false
+}
