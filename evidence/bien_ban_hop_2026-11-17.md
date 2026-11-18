@@ -3,7 +3,7 @@
 - **Thành viên:** Cao Ngọc Hân (nhóm trưởng), Trần Đỗ Khánh Linh, Nguyễn An Nhung
 - **Hình thức:** trao đổi qua tin nhắn nhóm và GitHub (PR #102 → #106)
 - **Người ghi:** Hân
-- **Trạng thái:** nháp, chờ 3 người xác nhận ở mục 6. Mục 3 và 4 còn trống, điền sau khi Nhung xong N6.
+- **Trạng thái:** nháp, chờ 3 người xác nhận ở mục 6. Mục 3 điền 18/11 sau N6; mục 4 điền khi chốt báo cáo.
 
 ## 1. Chốt EDA: phát hiện → quyết định tiền xử lý
 
@@ -33,12 +33,14 @@ Nguồn: `data/eda_data/eda_00_kho_khan_xu_ly.csv` (sinh từ `notebooks/eda_not
 5. **File mô hình lớn:** Random Forest mặc định nén lại bằng `compress=9`, `models/random_forest_default_train_z9.joblib` 51.334.197 byte (49,0 MiB), dưới giới hạn 50 MiB nên để trên GitHub; dự đoán 20 dòng Train giống hệt file cũ, không train lại, không chạy Test (Nhung, 05g, 3bd5355; bảng `thi_nghiem/mo_hinh_thi_nghiem/05g_nen_lai_mo_hinh_Nhung/bang_so_sanh_nen.csv`).
 6. **Kiểm tra chéo:** chạy Restart + Run All trên máy mình từ `main` mới nhất; **không commit notebook của người khác**; log đặt trong `logs/<bước>_log/kiem_tra_cheo/` với đuôi `_KT_<Tên>`; nhận xét ghi vào tab Kiểm tra chéo của sổ thí nghiệm, commit `[Ten][KT]`. Lý do: ô log đang đặt cứng tên người làm notebook nên lượt chạy của người khác bị ghi sai người chạy (sự việc N7 ngày 17/11, Hân xử lý ở ed39aad). Việc cần làm: ô log lấy tên từ `git config user.name`.
 7. **Không chạy lại Test**, trừ N2 chấm Test một lần cho cấu hình chốt bằng CV-Train.
+8. **Tải kết quả lên Drive mỗi ngày (C14):** ai chạy notebook thì trong ngày tải thư mục lần chạy, log và bảng lên Drive `Nhom11_CuoiKy_KetQua` (thư mục con đúng bước) và dán link vào tab Kết quả. Mỗi người mỗi ngày có một GitHub Issue C14; việc có chạy notebook mà chưa tải thì chưa được đóng issue. Commit ghi `(#số issue)`, mô tả PR ghi `Closes #số` để issue tự nối với commit.
 
-## 3. Mô hình cuối (chờ N6)
+## 3. Mô hình cuối (Nhung chốt ở N6, commit a365ecd, 17/11 23:56)
 
-- Cấu hình chốt theo RMSE CV-Train: ……
-- RMSE CV-Train (trung bình ± độ lệch chuẩn): …… (nguồn: ……)
-- RMSE Test (chấm một lần, N2): …… (nguồn: ……)
+- **Mô hình cuối: XGBoost tối ưu**, chọn **chỉ bằng RMSE CV-Train** (TimeSeriesSplit 5 fold trong Train, 26 đặc trưng), trước khi chấm Test RF tinh chỉnh.
+- RMSE CV-Train: XGBoost tối ưu 0,5294 (EXP-013) < RF tinh chỉnh 0,5370 (EXP-023, 05d, GridSearchCV 24 cấu hình, chọn max_depth 12, max_features 0.5, min_samples_leaf 5) < RF mặc định 0,5573 (EXP-011). Nguồn: `logs/experiment_log.xlsx`, `thi_nghiem/mo_hinh_thi_nghiem/05d_random_forest_tinh_chinh_Nhung_261117-2341/`.
+- RMSE Test (mỗi mô hình chấm một lần): XGBoost tối ưu 0,4750 (EXP-022, giữa kỳ); RF tinh chỉnh 0,4781 (EXP-025, N2, 18/11, sau khi đã chốt N6); RF mặc định 0,4841 (EXP-021). Test không dùng để chọn mô hình.
+- Mô hình đã lưu: `models/xgboost_best_train_cv.joblib`; RF tinh chỉnh `models/random_forest_tuned_train_z9.joblib` (để so sánh).
 
 ## 4. Tỷ lệ đóng góp (điền khi chốt báo cáo)
 
