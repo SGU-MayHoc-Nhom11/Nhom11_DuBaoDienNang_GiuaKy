@@ -1,0 +1,29 @@
+{
+  "ma": "05a",
+  "ten": "random_forest_mac_dinh_Nhung",
+  "buoc": "mo_hinh",
+  "nguoi_chay": "Nhung",
+  "thoi_diem": "2026-11-18T13:27:42",
+  "tham_so": {
+    "mo_hinh": "Random Forest mặc định",
+    "pipeline": "Pipeline(steps=[('imputer',\n                 SimpleImputer(keep_empty_features=True, strategy='median')),\n                ('model', RandomForestRegressor(random_state=42))])"
+  },
+  "seed": 42,
+  "cach_chia": "TimeSeriesSplit 5 fold trong Train (src/split.py get_cv); không dùng Test",
+  "bo_dac_trung": "26 đặc trưng (data/processed/features.csv, feature_columns())",
+  "phien_ban_thu_vien": {
+    "python": "3.12.10",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "xgboost": "3.4.1",
+    "matplotlib": "3.10.6",
+    "scipy": "1.16.3",
+    "joblib": "1.6.0",
+    "openpyxl": "3.1.5",
+    "wandb": "0.31.0"
+  },
+  "ma_commit": "25be22c",
+  "duong_dan_log": "logs/mo_hinh_log/2026-11-18_1318_05a_random_forest_mac_dinh_Nhung.log",
+  "co_ket_qua_fold": true
+}

@@ -1,0 +1,48 @@
+{
+  "top5": {
+    "RF mặc định": [
+      "Global_intensity_at_t",
+      "power_lag_1h",
+      "hour",
+      "Sub_metering_3_at_t",
+      "hour_sin"
+    ],
+    "RF tinh chỉnh": [
+      "Global_intensity_at_t",
+      "power_lag_1h",
+      "power_rolling_mean_3h",
+      "hour",
+      "Sub_metering_3_at_t"
+    ],
+    "XGBoost tối ưu (cuối)": [
+      "Global_intensity_at_t",
+      "power_lag_1h",
+      "hour_cos",
+      "hour",
+      "hour_sin"
+    ]
+  },
+  "ty_trong_theo_nhom": {
+    "RF mặc định": {
+      "Đo tại t": 0.5932,
+      "Lịch": 0.1308,
+      "Độ trễ": 0.1379,
+      "Cửa sổ trượt": 0.1379,
+      "Chất lượng dữ liệu": 0.0002
+    },
+    "RF tinh chỉnh": {
+      "Đo tại t": 0.4951,
+      "Lịch": 0.1398,
+      "Độ trễ": 0.2326,
+      "Cửa sổ trượt": 0.1325,
+      "Chất lượng dữ liệu": 0.0
+    },
+    "XGBoost tối ưu (cuối)": {
+      "Đo tại t": 0.6576,
+      "Lịch": 0.1677,
+      "Độ trễ": 0.1034,
+      "Cửa sổ trượt": 0.0627,
+      "Chất lượng dữ liệu": 0.0086
+    }
+  }
+}
