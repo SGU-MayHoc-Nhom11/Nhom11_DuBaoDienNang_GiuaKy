@@ -1,0 +1,31 @@
+﻿fold,tap,mo_hinh,n,RMSE,MAE,R2
+1,Valid,Naive t-1,4257,0.7246,0.4616,0.3975
+1,Valid,Naive t-24,4257,0.9692,0.6415,-0.0777
+1,Valid,Linear Regression,4257,0.6298,0.4424,0.5449
+1,Valid,Random Forest mặc định,4257,0.6011,0.4222,0.5854
+1,Valid,Random Forest tinh chỉnh,4257,0.5859,0.4033,0.6062
+1,Valid,XGBoost tối ưu,4257,0.5745,0.3957,0.6213
+2,Valid,Naive t-1,4257,0.7572,0.5007,0.3995
+2,Valid,Naive t-24,4257,1.0875,0.7544,-0.2385
+2,Valid,Linear Regression,4257,0.6541,0.4667,0.552
+2,Valid,Random Forest mặc định,4257,0.6082,0.4298,0.6126
+2,Valid,Random Forest tinh chỉnh,4257,0.5998,0.4214,0.6233
+2,Valid,XGBoost tối ưu,4257,0.6037,0.4317,0.6183
+3,Valid,Naive t-1,4257,0.6271,0.3836,0.4513
+3,Valid,Naive t-24,4257,0.8616,0.5348,-0.0357
+3,Valid,Linear Regression,4257,0.5494,0.3804,0.5789
+3,Valid,Random Forest mặc định,4257,0.5562,0.4128,0.5684
+3,Valid,Random Forest tinh chỉnh,4257,0.4957,0.3521,0.6572
+3,Valid,XGBoost tối ưu,4257,0.4849,0.3414,0.672
+4,Valid,Naive t-1,4257,0.7068,0.472,0.3599
+4,Valid,Naive t-24,4257,0.9815,0.6846,-0.2342
+4,Valid,Linear Regression,4257,0.6119,0.4376,0.5204
+4,Valid,Random Forest mặc định,4257,0.5521,0.3799,0.6095
+4,Valid,Random Forest tinh chỉnh,4257,0.5449,0.3716,0.6196
+4,Valid,XGBoost tối ưu,4257,0.5355,0.3666,0.6327
+5,Valid,Naive t-1,4257,0.605,0.3903,0.3727
+5,Valid,Naive t-24,4257,0.8074,0.5325,-0.1172
+5,Valid,Linear Regression,4257,0.5215,0.3745,0.5339
+5,Valid,Random Forest mặc định,4257,0.4689,0.3284,0.6232
+5,Valid,Random Forest tinh chỉnh,4257,0.4587,0.316,0.6395
+5,Valid,XGBoost tối ưu,4257,0.4483,0.3082,0.6555
