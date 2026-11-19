@@ -1,0 +1,42 @@
+2026-11-18 21:52:12 | INFO | Bắt đầu chạy 08a_kmeans_ho_so_ngay_Han – người chạy: Nhung – file log: c:\Users\ACER\Documents\GitHub\Nhom11_DuBaoDienNang_GiuaKy\logs\gom_cum_log\2026-11-18_2152_08a_kmeans_ho_so_ngay_Han.log
+2026-11-18 21:52:19 | INFO | Số ngày theo tập:
+              Tập  Số ngày có dữ liệu  Số ngày đủ 24 giờ  Số ngày bỏ
+            Train                1081               1068          13
+Test (không dùng)                 361                345          16
+             Tổng                1442               1413          29
+2026-11-18 21:52:19 | INFO | Ma trận gom cụm (chỉ Train): 1068 ngày × 24 giờ, từ 17/12/2006 đến 30/11/2009
+2026-11-18 21:52:19 | INFO | Điện năng mỗi ngày (kWh): trung bình 26.23, nhỏ nhất 4.17, lớn nhất 79.56
+2026-11-18 21:52:25 | INFO | 08a | thử 7 giá trị k trong 5.4 giây
+ k    inertia  silhouette  davies_bouldin  ari_nho_nhat_5_seed  cum_nho_nhat_so_ngay  cum_lon_nhat_so_ngay
+ 2 12996.3122      0.2348          1.7511               0.9925                   396                   672
+ 3 11511.1282      0.1444          1.9214               0.9970                   282                   450
+ 4 10706.2003      0.1451          2.0449               0.9137                   138                   380
+ 5 10156.4288      0.1133          2.0273               0.9490                   103                   332
+ 6  9667.7914      0.1134          1.9617               0.8786                    34                   295
+ 7  9330.8406      0.1145          2.0986               0.6250                    32                   254
+ 8  8990.0021      0.1172          2.0023               0.6087                    31                   235
+2026-11-18 21:52:25 | INFO | 08a | k chọn theo Silhouette cao nhất: K_CHON = 2 (Silhouette 0.2348); bảng phụ K_PHU = 3
+2026-11-18 21:52:28 | INFO | Đã lưu figures\gom_cum_figures/08a_chon_k.png, .svg
+2026-11-18 21:52:29 | INFO | Mô tả 2 cụm (k chọn):
+     so_ngay  kwh_ngay_tb  kwh_ngay_std  ty_le_ngay_%  gio_cao_diem  kW_cao_diem  kW_dem_0_5h  ty_le_cuoi_tuan_%  Đông_%  Xuân_%   Hè_%  Thu_%  thang_nhieu_nhat
+cum                                                                                                                                                             
+1        672        20.20           6.3         62.92            21         1.53         0.43              18.75   11.90   25.89  37.20  25.00                 7
+2        396        36.45           8.1         37.08            20         2.82         0.62              44.19   43.69   25.00   5.05  26.26                 1
+2026-11-18 21:52:29 | INFO | Mô tả 3 cụm (bảng phụ, tham khảo):
+     so_ngay  kwh_ngay_tb  kwh_ngay_std  ty_le_ngay_%  gio_cao_diem  kW_cao_diem  kW_dem_0_5h  ty_le_cuoi_tuan_%  Đông_%  Xuân_%   Hè_%  Thu_%  thang_nhieu_nhat
+cum                                                                                                                                                             
+1        336        15.96          5.69         31.46             8         0.97         0.44              26.79    8.93   19.94  58.63  12.50                 8
+2        450        26.15          4.54         42.13            21         2.33         0.43              12.44   19.56   31.56  12.89  36.00                 9
+3        282        38.57          8.41         26.40            19         2.82         0.68              54.96   47.87   22.70   5.32  24.11                 1
+2026-11-18 21:52:29 | INFO | Bảng chéo cụm k=2 × cụm k=3 (số ngày):
+k=3    1    2    3
+k=2               
+1    336  335    1
+2      0  115  281
+2026-11-18 21:52:30 | INFO | Đã lưu figures\gom_cum_figures/08a_ho_so_cum_k_chon.png, .svg
+2026-11-18 21:52:31 | INFO | Đã lưu figures\gom_cum_figures/08a_ho_so_cum_k3_tham_khao.png, .svg
+2026-11-18 21:52:31 | INFO | PCA: PC1 giải thích 36.8%, PC2 12.9%, cộng 49.7% phương sai
+2026-11-18 21:52:33 | INFO | Đã lưu figures\gom_cum_figures/08a_pca_2d.png, .svg
+2026-11-18 21:52:36 | INFO | Đã lưu figures\gom_cum_figures/08a_cum_theo_thang_thu.png, .svg
+2026-11-18 21:52:38 | INFO | Đã lưu lần chạy: thi_nghiem\gom_cum_thi_nghiem\08a_kmeans_ho_so_ngay_Han_261118-2152 (bang_chon_k.csv, bang_so_ngay.csv, config.json, mo_ta_cum_k2.csv, mo_ta_cum_k3.csv, nhan_cum_tung_ngay.csv, tam_cum_k2.csv, tam_cum_k3.csv, tom_tat.json)
+2026-11-18 21:52:38 | INFO | CHẠY THỬ: chưa ghi lên W&B. Muốn ghi thì chạy lại với BAT_WANDB=1 (xem ô mô tả đầu notebook).

@@ -1,0 +1,34 @@
+{
+  "Train": {
+    "RMSE": {
+      "trung_binh": 0.4508061924923775,
+      "do_lech_chuan": 0.03555892115685054
+    },
+    "MAE": {
+      "trung_binh": 0.3100003224879465,
+      "do_lech_chuan": 0.022033160406513094
+    },
+    "R2": {
+      "trung_binh": 0.789100230678847,
+      "do_lech_chuan": 0.0443721868783469
+    },
+    "so_fold": 5
+  },
+  "Valid": {
+    "RMSE": {
+      "trung_binh": 0.5293732133646502,
+      "do_lech_chuan": 0.0635222629987914
+    },
+    "MAE": {
+      "trung_binh": 0.3687201918305907,
+      "do_lech_chuan": 0.04772279194845484
+    },
+    "R2": {
+      "trung_binh": 0.6399699552791001,
+      "do_lech_chuan": 0.02310235002321836
+    },
+    "so_fold": 5
+  },
+  "thoi_gian_cv_train_valid_giay": 18.5,
+  "ghi_chu": "N23: bổ sung RMSE Train; ket_qua_tung_fold là cấu hình hạng 1"
+}

@@ -1,0 +1,33 @@
+{
+  "ma": "05e",
+  "ten": "dac_trung_quan_trong_Nhung",
+  "buoc": "mo_hinh",
+  "nguoi_chay": "Nhung",
+  "thoi_diem": "2026-11-18T16:13:37",
+  "tham_so": {
+    "mo_hinh": {
+      "RF mặc định": "models/random_forest_default_train_z9.joblib",
+      "RF tinh chỉnh": "models/random_forest_tuned_train_z9.joblib",
+      "XGBoost tối ưu (cuối)": "models/xgboost_best_train_cv.joblib"
+    },
+    "he_so_lr": "thi_nghiem/baseline_thi_nghiem/04c_linear_regression_Linh_261117-2142/he_so_linear_regression.csv"
+  },
+  "seed": 42,
+  "cach_chia": "Không đánh giá; chỉ đọc mô hình đã fit trên Train (25.545 dòng); không dùng Test",
+  "bo_dac_trung": "26 đặc trưng, 5 nhóm",
+  "phien_ban_thu_vien": {
+    "python": "3.12.10",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "xgboost": "3.4.1",
+    "matplotlib": "3.10.6",
+    "scipy": "1.16.3",
+    "joblib": "1.6.0",
+    "openpyxl": "3.1.5",
+    "wandb": "0.31.0"
+  },
+  "ma_commit": "dc6c96d",
+  "duong_dan_log": "logs/mo_hinh_log/2026-11-18_1613_05e_dac_trung_quan_trong_Nhung.log",
+  "co_ket_qua_fold": false
+}
