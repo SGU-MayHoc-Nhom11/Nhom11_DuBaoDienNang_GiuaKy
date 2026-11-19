@@ -15,11 +15,12 @@ eda_notebooks/02_E0.7_rq1_chu_ky_va_cong_to_phu_Han.ipynb,True,logs/eda_log,2,20
 eda_notebooks/02_E0.8_rq2_tuong_quan_Han.ipynb,True,logs/eda_log,3,2026-11-14_0002_02_E0.8_rq2_tuong_quan_Han.log,11,True,0,True
 gom_cum_notebooks/08a_kmeans_ho_so_ngay_Han.ipynb,True,logs/gom_cum_log,1,2026-11-18_1218_08a_kmeans_ho_so_ngay_Han.log,10,True,0,True
 mo_hinh_notebooks/05_models.ipynb,True,logs/mo_hinh_log,2,2026-11-18_1205_05_models.log,4,True,0,True
-mo_hinh_notebooks/05a_random_forest_mac_dinh_Nhung.ipynb,True,logs/mo_hinh_log,1,2026-11-15_1120_05a_random_forest_mac_dinh_Nhung.log,6,True,0,True
-mo_hinh_notebooks/05b_xgboost_mac_dinh_Nhung.ipynb,True,logs/mo_hinh_log,1,2026-11-15_1150_05b_xgboost_mac_dinh_Nhung.log,6,True,0,True
-mo_hinh_notebooks/05c_xgboost_gridsearch_Nhung.ipynb,True,logs/mo_hinh_log,1,2026-11-15_1204_05c_xgboost_gridsearch_Nhung.log,6,True,0,True
+mo_hinh_notebooks/05a_random_forest_mac_dinh_Nhung.ipynb,True,logs/mo_hinh_log,2,2026-11-18_1318_05a_random_forest_mac_dinh_Nhung.log,7,True,0,True
+mo_hinh_notebooks/05b_xgboost_mac_dinh_Nhung.ipynb,True,logs/mo_hinh_log,2,2026-11-18_1343_05b_xgboost_mac_dinh_Nhung.log,7,True,0,True
+mo_hinh_notebooks/05c_xgboost_gridsearch_Nhung.ipynb,True,logs/mo_hinh_log,2,2026-11-18_1432_05c_xgboost_gridsearch_Nhung.log,7,True,0,True
 mo_hinh_notebooks/05d_random_forest_tinh_chinh_Nhung.ipynb,True,logs/mo_hinh_log,2,2026-11-18_0000_05d_random_forest_tinh_chinh_Nhung.log,10,True,0,True
+mo_hinh_notebooks/05e_dac_trung_quan_trong_Nhung.ipynb,True,logs/mo_hinh_log,1,2026-11-18_1613_05e_dac_trung_quan_trong_Nhung.log,7,True,0,True
 mo_hinh_notebooks/05g_nen_lai_mo_hinh_Nhung.ipynb,True,logs/mo_hinh_log,1,2026-11-17_2016_05g_nen_lai_mo_hinh_Nhung.log,6,False,0,False
 nhap_wandb_notebooks/07_nhap_wandb_experiment_log_Han.ipynb,True,logs/nhap_wandb_log,4,2026-11-18_1156_07_nhap_wandb_experiment_log_Han.log,3,True,0,True
 phan_tich_sai_so_notebooks/06_phan_tich_sai_so.ipynb,True,logs/phan_tich_sai_so_log,2,2026-11-17_2122_06_phan_tich_sai_so.log,11,True,0,True
-tien_xu_ly_notebooks/01_cleaning.ipynb,True,logs/tien_xu_ly_log,2,2026-11-19_1235_01_cleaning.log,17,True,0,True
+tien_xu_ly_notebooks/01_cleaning.ipynb,True,logs/tien_xu_ly_log,2,2026-11-19_1946_01_cleaning.log,17,True,0,True
