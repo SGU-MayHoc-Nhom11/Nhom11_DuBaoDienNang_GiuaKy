@@ -1,16 +1,29 @@
-# git log ngày 2026-11-18 – repo Nhom11_DuBaoDienNang_GiuaKy (mọi nhánh trên GitHub đã fetch về máy Hân)
-# Xuất lúc 19/11/2026 19:41 (xuất bù cho H17, giờ Việt Nam); lệnh: TZ=Asia/Ho_Chi_Minh git log --all --since='2026-11-18 00:00' --until='2026-11-18 23:59'
+# git log ngày 2026-11-18 – repo Nhom11_DuBaoDienNang_GiuaKy (mọi nhánh trên GitHub)
+# Xuất lúc 19/11/2026 20:34 sau git fetch (xuất bù cho H17, giờ Việt Nam); lệnh: TZ=Asia/Ho_Chi_Minh git log --all --since='2026-11-18 00:00' --until='2026-11-18 23:59'
+# Bản xuất lúc 19:41 cùng ngày thiếu commit của Linh và Nhung vì repo trên máy chưa fetch; bản này thay thế.
 # Cao Ngọc Hân và CaoNgocHan13 là cùng một người (tài khoản miuca13, caongochan142@gmail.com); CaoNgocHan13 là tên khi bấm Merge PR trên web GitHub.
-# Các nhánh lúc xuất: origin/HEAD 25be22c; origin/Han 8adc5e3; origin/Linh 6c43138; origin/Nhung 59b9895; origin/main 25be22c
-# Nhánh Han còn 3 commit chưa có PR vào main: 8adc5e3, 3bfa394, 1c69ae2.
+# Các nhánh lúc xuất: origin/HEAD cdf6a2b; origin/Han 0bb67b8; origin/Linh dc34a55; origin/Nhung e82352a; origin/main cdf6a2b
 
 ## Số commit theo email (commit thường | merge | tổng)
 Cao Ngọc Hân/CaoNgocHan13 <caongochan142@gmail.com>: 6 | 3 | 9
-L83y12 <linhtdk83@gmail.com>: 0 | 0 | 0
-An Nhung <nguyenannhung9@gmail.com>: 2 | 0 | 2
+L83y12 <linhtdk83@gmail.com>: 2 | 2 | 4
+An Nhung <nguyenannhung9@gmail.com>: 9 | 2 | 11
 
 ## Chi tiết (mã | giờ | tên commit | email | nội dung)
+d10cac4 | 23:50 | L83y12 | linhtdk83@gmail.com | Merge remote-tracking branch 'origin/main' into Linh
+c9d5aac | 21:58 | An Nhung | nguyenannhung9@gmail.com | [Nhung][N14][KT] Kiểm tra chéo 08a của Hân: chạy trên máy, số khớp log 1218, log _KT_Nhung
+c9ea2d2 | 21:50 | An Nhung | nguyenannhung9@gmail.com | Merge branch 'main' of https://github.com/SGU-MayHoc-Nhom11/Nhom11_DuBaoDienNang_GiuaKy into Nhung
+c1d5694 | 21:49 | An Nhung | nguyenannhung9@gmail.com | Merge pull request #112 from SGU-MayHoc-Nhom11/Han
+e92c31a | 20:47 | An Nhung | nguyenannhung9@gmail.com | [Nhung][BC] Nháp báo cáo 18/11: mục 1.3, 1.4, 2.4-2.6, 3.5, 3.6, 4.5, 4.7, 4.9 (N9-N12, C12) (#55)
+0fd7f2b | 18:34 | An Nhung | nguyenannhung9@gmail.com | [Nhung][N13] Demo: chọn thời điểm, dự báo giờ t+1, biểu đồ 24 giờ đến t (#39)
+c2f4f6e | 18:09 | L83y12 | linhtdk83@gmail.com | [Linh][L11] 06 phan tich sai so cho mo hinh cuoi XGBoost toi uu, OOF 6 mo hinh khop EXP, luu_lan_chay, W&B
+6beeef4 | 17:45 | An Nhung | nguyenannhung9@gmail.com | [Nhung][N8] 05e đặc trưng quan trọng của 3 mô hình đã lưu (RF mặc định, RF tinh chỉnh, XGBoost cuối), tỷ trọng theo nhóm, hệ số LR đọc từ 04c; không huấn luyện, không dùng Test (#38)
+f0fd342 | 17:03 | L83y12 | linhtdk83@gmail.com | Merge remote-tracking branch 'origin/main' into Linh
+53ebf5d | 16:09 | L83y12 | linhtdk83@gmail.com | [Linh][L7][KT] Kiem tra cheo 05d cua Nhung: chay tren may, log _KT_Linh, so khop EXP-023 024 025, khong cham Test lai
+dc6c96d | 14:48 | An Nhung | nguyenannhung9@gmail.com | [Nhung][N23] 05c thêm RMSE Train cạnh Valid từng fold cho 8 cấu hình, lưu lần chạy bằng luu_lan_chay(); Valid khớp EXP-013, không đụng Test (#37)
 8adc5e3 | 14:38 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][BC] Nhap bao cao muc 1.1, 2.7, 3.1-3.4, 4.1-4.3 (H13, H14, H15, C12)
+bd54d69 | 13:52 | An Nhung | nguyenannhung9@gmail.com | [Nhung][N23] 05b thêm RMSE Train cạnh Valid từng fold, lưu lần chạy bằng luu_lan_chay(); Valid khớp EXP-012, không đụng Test (#37)
+a1f6ca2 | 13:38 | An Nhung | nguyenannhung9@gmail.com | [Nhung][N23] 05a thêm RMSE Train cạnh Valid từng fold, lưu lần chạy bằng luu_lan_chay(); Valid khớp EXP-011, không đụng Test (#37)
 3bfa394 | 12:26 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H11] 08a: viet o Ket qua (so lay tu log 1218), nhat ky commit 1c69ae2
 1c69ae2 | 12:18 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H11][H12] 08a K-Means ho so 24 gio ngay Train, chon k theo Silhouette, PCA, mo ta cum; ghi run W&B
 25be22c | 12:08 | CaoNgocHan13 | caongochan142@gmail.com | Merge pull request #111 from SGU-MayHoc-Nhom11/Han
@@ -24,10 +37,100 @@ f8e27eb | 11:56 | Cao Ngọc Hân | caongochan142@gmail.com | Merge branch 'main
 
 ## Thống kê file theo commit (git log --stat)
 
+d10cac4 | 2026-11-18 23:50 | L83y12 | Merge remote-tracking branch 'origin/main' into Linh
+c9d5aac | 2026-11-18 21:58 | An Nhung | [Nhung][N14][KT] Kiểm tra chéo 08a của Hân: chạy trên máy, số khớp log 1218, log _KT_Nhung
+
+ ...-18_2152_08a_kmeans_ho_so_ngay_Han_KT_Nhung.log | 42 ++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+c9ea2d2 | 2026-11-18 21:50 | An Nhung | Merge branch 'main' of https://github.com/SGU-MayHoc-Nhom11/Nhom11_DuBaoDienNang_GiuaKy into Nhung
+c1d5694 | 2026-11-18 21:49 | An Nhung | Merge pull request #112 from SGU-MayHoc-Nhom11/Han
+e92c31a | 2026-11-18 20:47 | An Nhung | [Nhung][BC] Nháp báo cáo 18/11: mục 1.3, 1.4, 2.4-2.6, 3.5, 3.6, 4.5, 4.7, 4.9 (N9-N12, C12) (#55)
+
+ report/nhap/Nhung_2026-11-18.docx | Bin 0 -> 1770079 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+0fd7f2b | 2026-11-18 18:34 | An Nhung | [Nhung][N13] Demo: chọn thời điểm, dự báo giờ t+1, biểu đồ 24 giờ đến t (#39)
+
+ app/app.py | 99 +++++++++++++++++++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 82 insertions(+), 17 deletions(-)
+c2f4f6e | 2026-11-18 18:09 | L83y12 | [Linh][L11] 06 phan tich sai so cho mo hinh cuoi XGBoost toi uu, OOF 6 mo hinh khop EXP, luu_lan_chay, W&B
+
+ .../bang_train_cv_test_rmse.csv                    |     1 +
+ .../cv_train/06_phan_du.png                        |   Bin 303917 -> 329207 bytes
+ .../cv_train/06_phan_du.svg                        | 45546 +++++++++----------
+ .../cv_train/06_sai_so_theo_nhom.png               |   Bin 145601 -> 219179 bytes
+ .../cv_train/06_sai_so_theo_nhom.svg               |  1992 +-
+ .../cv_train/06_thuc_te_vs_du_bao_1_tuan.png       |   Bin 289590 -> 296728 bytes
+ .../cv_train/06_thuc_te_vs_du_bao_1_tuan.svg       |  2079 +-
+ .../cv_train/06_thuc_te_vs_du_bao_toan_tap.png     |   Bin 325562 -> 327197 bytes
+ .../cv_train/06_thuc_te_vs_du_bao_toan_tap.svg     |  1971 +-
+ .../cv_train/06_xgb_luoi_cau_hinh.svg              |    30 +-
+ .../2026-11-18_1642_06_phan_tich_sai_so.log        |   110 +
+ logs/phan_tich_sai_so_log/wandb_links_06_Linh.csv  |     1 +
+ .../06_phan_tich_sai_so.ipynb                      |   808 +-
+ .../config.json                                    |    38 +
+ .../ket_qua_tung_fold.csv                          |    31 +
+ .../tom_tat.json                                   |    54 +
+ 16 files changed, 27178 insertions(+), 25483 deletions(-)
+6beeef4 | 2026-11-18 17:45 | An Nhung | [Nhung][N8] 05e đặc trưng quan trọng của 3 mô hình đã lưu (RF mặc định, RF tinh chỉnh, XGBoost cuối), tỷ trọng theo nhóm, hệ số LR đọc từ 04c; không huấn luyện, không dùng Test (#38)
+
+ .../05e_dac_trung_quan_trong_3_mo_hinh.png         |  Bin 0 -> 140673 bytes
+ .../05e_dac_trung_quan_trong_3_mo_hinh.svg         | 4450 ++++++++++++++++++++
+ .../05e_dac_trung_quan_trong_theo_nhom.png         |  Bin 0 -> 52391 bytes
+ .../05e_dac_trung_quan_trong_theo_nhom.svg         | 2526 +++++++++++
+ .../05e_he_so_linear_regression.png                |  Bin 0 -> 77370 bytes
+ .../05e_he_so_linear_regression.svg                | 2791 ++++++++++++
+ ...6-11-18_1613_05e_dac_trung_quan_trong_Nhung.log |  107 +
+ .../05e_dac_trung_quan_trong_Nhung.ipynb           |  554 +++
+ .../config.json                                    |   33 +
+ .../do_quan_trong_3_mo_hinh.csv                    |   79 +
+ .../he_so_linear_regression.csv                    |   27 +
+ .../tom_tat.json                                   |   48 +
+ .../ty_trong_theo_nhom.csv                         |    6 +
+ 13 files changed, 10621 insertions(+)
+f0fd342 | 2026-11-18 17:03 | L83y12 | Merge remote-tracking branch 'origin/main' into Linh
+53ebf5d | 2026-11-18 16:09 | L83y12 | [Linh][L7][KT] Kiem tra cheo 05d cua Nhung: chay tren may, log _KT_Linh, so khop EXP-023 024 025, khong cham Test lai
+
+ ..._05d_random_forest_tinh_chinh_Nhung_KT_Linh.log | 83 ++++++++++++++++++++++
+ .../kiem_tra_cheo/L7_so_sanh_05d_KT_Linh.csv       | 11 +++
+ 2 files changed, 94 insertions(+)
+dc6c96d | 2026-11-18 14:48 | An Nhung | [Nhung][N23] 05c thêm RMSE Train cạnh Valid từng fold cho 8 cấu hình, lưu lần chạy bằng luu_lan_chay(); Valid khớp EXP-013, không đụng Test (#37)
+
+ .../05c_xgboost_gridsearch_rmse_cau_hinh.svg       | 106 ++++-----
+ ...026-11-18_1432_05c_xgboost_gridsearch_Nhung.log | 109 ++++++++++
+ .../05c_xgboost_gridsearch_Nhung.ipynb             | 237 +++++++++++++++------
+ .../bang_cau_hinh_diem.csv                         |  16 +-
+ .../bang_cau_hinh_train_valid.csv                  |   9 +
+ .../config.json                                    |  47 ++++
+ .../ket_qua_tung_fold.csv                          |  11 +
+ .../tom_tat.json                                   |  34 +++
+ .../train_valid_8_cau_hinh_tung_fold.csv           |  81 +++++++
+ 9 files changed, 529 insertions(+), 121 deletions(-)
 8adc5e3 | 2026-11-18 14:38 | Cao Ngọc Hân | [Han][BC] Nhap bao cao muc 1.1, 2.7, 3.1-3.4, 4.1-4.3 (H13, H14, H15, C12)
 
  report/nhap/Han_2026-11-18.docx | Bin 0 -> 2250905 bytes
  1 file changed, 0 insertions(+), 0 deletions(-)
+bd54d69 | 2026-11-18 13:52 | An Nhung | [Nhung][N23] 05b thêm RMSE Train cạnh Valid từng fold, lưu lần chạy bằng luu_lan_chay(); Valid khớp EXP-012, không đụng Test (#37)
+
+ .../05b_xgboost_mac_dinh_cv_rmse_tung_fold.svg     |  64 ++++-----
+ .../2026-11-18_1343_05b_xgboost_mac_dinh_Nhung.log |  87 +++++++++++++
+ .../05b_xgboost_mac_dinh_Nhung.ipynb               | 143 ++++++++++++++++-----
+ .../05b_xgboost_mac_dinh_Nhung/bang_tong_hop.csv   |   2 +-
+ .../ket_qua_tung_fold.csv                          |  10 +-
+ .../config.json                                    |  29 +++++
+ .../ket_qua_tung_fold.csv                          |  11 ++
+ .../tom_tat.json                                   |  34 +++++
+ 8 files changed, 312 insertions(+), 68 deletions(-)
+a1f6ca2 | 2026-11-18 13:38 | An Nhung | [Nhung][N23] 05a thêm RMSE Train cạnh Valid từng fold, lưu lần chạy bằng luu_lan_chay(); Valid khớp EXP-011, không đụng Test (#37)
+
+ ...5a_random_forest_mac_dinh_cv_rmse_tung_fold.svg |  72 +++++------
+ ...11-18_1318_05a_random_forest_mac_dinh_Nhung.log |  78 +++++++++++
+ .../05a_random_forest_mac_dinh_Nhung.ipynb         | 144 ++++++++++++++++-----
+ .../bang_tong_hop.csv                              |   2 +-
+ .../ket_qua_tung_fold.csv                          |  10 +-
+ .../config.json                                    |  29 +++++
+ .../ket_qua_tung_fold.csv                          |  11 ++
+ .../tom_tat.json                                   |  34 +++++
+ 8 files changed, 307 insertions(+), 73 deletions(-)
 3bfa394 | 2026-11-18 12:26 | Cao Ngọc Hân | [Han][H11] 08a: viet o Ket qua (so lay tu log 1218), nhat ky commit 1c69ae2
 
  .../08a_kmeans_ho_so_ngay_Han.ipynb                | 54 +++++++++++++++++++++-
