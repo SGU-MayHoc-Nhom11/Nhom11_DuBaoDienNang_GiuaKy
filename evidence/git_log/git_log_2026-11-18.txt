@@ -1,0 +1,97 @@
+# git log ngày 2026-11-18 – repo Nhom11_DuBaoDienNang_GiuaKy (mọi nhánh trên GitHub đã fetch về máy Hân)
+# Xuất lúc 19/11/2026 19:41 (xuất bù cho H17, giờ Việt Nam); lệnh: TZ=Asia/Ho_Chi_Minh git log --all --since='2026-11-18 00:00' --until='2026-11-18 23:59'
+# Cao Ngọc Hân và CaoNgocHan13 là cùng một người (tài khoản miuca13, caongochan142@gmail.com); CaoNgocHan13 là tên khi bấm Merge PR trên web GitHub.
+# Các nhánh lúc xuất: origin/HEAD 25be22c; origin/Han 8adc5e3; origin/Linh 6c43138; origin/Nhung 59b9895; origin/main 25be22c
+# Nhánh Han còn 3 commit chưa có PR vào main: 8adc5e3, 3bfa394, 1c69ae2.
+
+## Số commit theo email (commit thường | merge | tổng)
+Cao Ngọc Hân/CaoNgocHan13 <caongochan142@gmail.com>: 6 | 3 | 9
+L83y12 <linhtdk83@gmail.com>: 0 | 0 | 0
+An Nhung <nguyenannhung9@gmail.com>: 2 | 0 | 2
+
+## Chi tiết (mã | giờ | tên commit | email | nội dung)
+8adc5e3 | 14:38 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][BC] Nhap bao cao muc 1.1, 2.7, 3.1-3.4, 4.1-4.3 (H13, H14, H15, C12)
+3bfa394 | 12:26 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H11] 08a: viet o Ket qua (so lay tu log 1218), nhat ky commit 1c69ae2
+1c69ae2 | 12:18 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H11][H12] 08a K-Means ho so 24 gio ngay Train, chon k theo Silhouette, PCA, mo ta cum; ghi run W&B
+25be22c | 12:08 | CaoNgocHan13 | caongochan142@gmail.com | Merge pull request #111 from SGU-MayHoc-Nhom11/Han
+82f0b71 | 12:05 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H5][H8] Luu output 05_models co EXP-023-025; bien ban ghi du cau hinh RF tinh chinh (#24, #30)
+6bc970f | 12:03 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][N4][H5] Nhap EXP-023-025 (05d, Nhung) len W&B thay Nhung; chay 05_models co RF tinh chinh (#21, #24)
+f8e27eb | 11:56 | Cao Ngọc Hân | caongochan142@gmail.com | Merge branch 'main' of https://github.com/SGU-MayHoc-Nhom11/Nhom11_DuBaoDienNang_GiuaKy into Han
+22f862d | 11:56 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H8][H5][N4] Bien ban muc 3 mo hinh cuoi, quy uoc C14; 05_models them EXP-023-025; 07 chuan bi nhap W&B cho 05d
+2e0e28f | 11:45 | CaoNgocHan13 | caongochan142@gmail.com | Merge pull request #110 from SGU-MayHoc-Nhom11/Nhung
+59b9895 | 00:28 | An Nhung | nguyenannhung9@gmail.com | [Nhung][NK] Nhật ký 17/11: thêm N1, N6, N2; sửa tiêu đề 16/11; ghi lại N7 theo cách Hân chốt (log vào kiem_tra_cheo/)
+7fa7bde | 00:22 | An Nhung | nguyenannhung9@gmail.com | [Nhung][N2] Chấm Test một lần RF tinh chỉnh sau khi chốt N6 (EXP-024 Train 0,4144; EXP-025 Test 0,4781); lưu random_forest_tuned_train_z9.joblib 5,08 MiB
+
+## Thống kê file theo commit (git log --stat)
+
+8adc5e3 | 2026-11-18 14:38 | Cao Ngọc Hân | [Han][BC] Nhap bao cao muc 1.1, 2.7, 3.1-3.4, 4.1-4.3 (H13, H14, H15, C12)
+
+ report/nhap/Han_2026-11-18.docx | Bin 0 -> 2250905 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+3bfa394 | 2026-11-18 12:26 | Cao Ngọc Hân | [Han][H11] 08a: viet o Ket qua (so lay tu log 1218), nhat ky commit 1c69ae2
+
+ .../08a_kmeans_ho_so_ngay_Han.ipynb                | 54 +++++++++++++++++++++-
+ 1 file changed, 52 insertions(+), 2 deletions(-)
+1c69ae2 | 2026-11-18 12:18 | Cao Ngọc Hân | [Han][H11][H12] 08a K-Means ho so 24 gio ngay Train, chon k theo Silhouette, PCA, mo ta cum; ghi run W&B
+
+ figures/gom_cum_figures/08a_chon_k.png             |  Bin 0 -> 89907 bytes
+ figures/gom_cum_figures/08a_chon_k.svg             | 2407 +++++++++++
+ figures/gom_cum_figures/08a_cum_theo_thang_thu.png |  Bin 0 -> 68262 bytes
+ figures/gom_cum_figures/08a_cum_theo_thang_thu.svg | 3363 ++++++++++++++++
+ .../gom_cum_figures/08a_ho_so_cum_k3_tham_khao.png |  Bin 0 -> 137085 bytes
+ .../gom_cum_figures/08a_ho_so_cum_k3_tham_khao.svg | 2276 +++++++++++
+ figures/gom_cum_figures/08a_ho_so_cum_k_chon.png   |  Bin 0 -> 108871 bytes
+ figures/gom_cum_figures/08a_ho_so_cum_k_chon.svg   | 2143 ++++++++++
+ figures/gom_cum_figures/08a_pca_2d.png             |  Bin 0 -> 180930 bytes
+ figures/gom_cum_figures/08a_pca_2d.svg             | 4199 ++++++++++++++++++++
+ .../2026-11-18_1218_08a_kmeans_ho_so_ngay_Han.log  |   79 +
+ logs/gom_cum_log/wandb_links_08a_Han.csv           |    2 +
+ .../08a_kmeans_ho_so_ngay_Han.ipynb                |  849 ++++
+ .../bang_chon_k.csv                                |    8 +
+ .../bang_so_ngay.csv                               |    4 +
+ .../config.json                                    |   50 +
+ .../mo_ta_cum_k2.csv                               |    3 +
+ .../mo_ta_cum_k3.csv                               |    4 +
+ .../nhan_cum_tung_ngay.csv                         | 1069 +++++
+ .../tam_cum_k2.csv                                 |    3 +
+ .../tam_cum_k3.csv                                 |    4 +
+ .../tom_tat.json                                   |   14 +
+ 22 files changed, 16477 insertions(+)
+25be22c | 2026-11-18 12:08 | CaoNgocHan13 | Merge pull request #111 from SGU-MayHoc-Nhom11/Han
+82f0b71 | 2026-11-18 12:05 | Cao Ngọc Hân | [Han][H5][H8] Luu output 05_models co EXP-023-025; bien ban ghi du cau hinh RF tinh chinh (#24, #30)
+
+ evidence/bien_ban_hop_2026-11-17.md            |   2 +-
+ logs/mo_hinh_log/2026-11-18_1205_05_models.log |  25 ++
+ notebooks/mo_hinh_notebooks/05_models.ipynb    | 367 ++++++++++++++-----------
+ 3 files changed, 240 insertions(+), 154 deletions(-)
+6bc970f | 2026-11-18 12:03 | Cao Ngọc Hân | [Han][N4][H5] Nhap EXP-023-025 (05d, Nhung) len W&B thay Nhung; chay 05_models co RF tinh chinh (#21, #24)
+
+ logs/mo_hinh_log/2026-11-18_1200_05_models.log     |   25 +
+ ...11-18_1156_07_nhap_wandb_experiment_log_Han.log |  118 ++
+ logs/wandb_links_experiment_log.csv                |    3 +
+ .../07_nhap_wandb_experiment_log_Han.ipynb         | 1970 +-------------------
+ 4 files changed, 242 insertions(+), 1874 deletions(-)
+f8e27eb | 2026-11-18 11:56 | Cao Ngọc Hân | Merge branch 'main' of https://github.com/SGU-MayHoc-Nhom11/Nhom11_DuBaoDienNang_GiuaKy into Han
+22f862d | 2026-11-18 11:56 | Cao Ngọc Hân | [Han][H8][H5][N4] Bien ban muc 3 mo hinh cuoi, quy uoc C14; 05_models them EXP-023-025; 07 chuan bi nhap W&B cho 05d
+
+ evidence/bien_ban_hop_2026-11-17.md                          | 12 +++++++-----
+ notebooks/mo_hinh_notebooks/05_models.ipynb                  |  4 ++++
+ .../07_nhap_wandb_experiment_log_Han.ipynb                   |  7 ++++---
+ 3 files changed, 15 insertions(+), 8 deletions(-)
+2e0e28f | 2026-11-18 11:45 | CaoNgocHan13 | Merge pull request #110 from SGU-MayHoc-Nhom11/Nhung
+59b9895 | 2026-11-18 00:28 | An Nhung | [Nhung][NK] Nhật ký 17/11: thêm N1, N6, N2; sửa tiêu đề 16/11; ghi lại N7 theo cách Hân chốt (log vào kiem_tra_cheo/)
+
+ nhat_ky/Nhung.md | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
+7fa7bde | 2026-11-18 00:22 | An Nhung | [Nhung][N2] Chấm Test một lần RF tinh chỉnh sau khi chốt N6 (EXP-024 Train 0,4144; EXP-025 Test 0,4781); lưu random_forest_tuned_train_z9.joblib 5,08 MiB
+
+ logs/experiment_log.xlsx                           | Bin 19311 -> 19593 bytes
+ ...-18_0000_05d_random_forest_tinh_chinh_Nhung.log |  79 +++++++
+ models/random_forest_tuned_train_z9.joblib         | Bin 0 -> 5324440 bytes
+ .../05d_random_forest_tinh_chinh_Nhung.ipynb       | 247 +++++++++++++++++----
+ .../bang_cau_hinh.csv                              |  25 +++
+ .../config.json                                    |  52 +++++
+ .../ket_qua_train_test.json                        |  17 ++
+ .../ket_qua_tung_fold.csv                          |  11 +
+ .../tom_tat.json                                   |  34 +++
+ 9 files changed, 422 insertions(+), 43 deletions(-)
