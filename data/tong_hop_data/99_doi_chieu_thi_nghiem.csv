@@ -1,0 +1,7 @@
+﻿Thư mục lần chạy,Mô hình,File đọc,RMSE Valid TB (thư mục),Độ lệch chuẩn qua fold,RMSE Train TB từng fold,RMSE CV-Train (log),"Khớp (|lệch| ≤ 0,0005)"
+baseline_thi_nghiem/04a_naive_t1_Linh_261117-2130,Naive t-1,tom_tat.json,0.6841,0.0652,0.7272,0.6841,True
+baseline_thi_nghiem/04b_naive_t24_Linh_261117-2136,Naive t-24,tom_tat.json,0.9414,0.1096,1.0688,0.9414,True
+baseline_thi_nghiem/04c_linear_regression_Linh_261117-2142,Linear Regression,tom_tat.json,0.5933,0.0558,0.6311,0.5933,True
+mo_hinh_thi_nghiem/05a_random_forest_mac_dinh_Nhung,Random Forest mặc định,bang_tong_hop.csv,0.5573,0.0556,,0.5572978827734002,True
+mo_hinh_thi_nghiem/05b_xgboost_mac_dinh_Nhung,XGBoost mặc định,bang_tong_hop.csv,0.5814,0.0725,,0.5814436051200662,True
+mo_hinh_thi_nghiem/05d_random_forest_tinh_chinh_Nhung_261118-0011,Random Forest tinh chỉnh,tom_tat.json,0.537,0.0597,0.4119,0.536984,True

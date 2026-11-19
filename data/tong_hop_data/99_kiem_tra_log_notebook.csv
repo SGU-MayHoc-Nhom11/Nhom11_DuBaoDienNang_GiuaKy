@@ -1,0 +1,25 @@
+﻿Notebook,Có ô ghi log,Thư mục log,Số file log,Log mới nhất,Số ô code,Ô chạy liên tục từ 1,Số ô lỗi,Đạt
+baseline_notebooks/04_baseline.ipynb,True,logs/baseline_log,1,2026-11-17_2116_04_baseline.log,2,True,0,True
+baseline_notebooks/04_linear_regression_Linh.ipynb,True,logs/baseline_log,3,2026-11-17_2142_04_linear_regression_Linh.log,3,False,0,False
+baseline_notebooks/04_naive_t1_Linh.ipynb,True,logs/baseline_log,4,2026-11-17_2130_04_naive_t1_Linh.log,3,True,0,True
+baseline_notebooks/04_naive_t24_Linh.ipynb,True,logs/baseline_log,3,2026-11-17_2136_04_naive_t24_Linh.log,3,False,0,False
+dac_trung_notebooks/03_features.ipynb,True,logs/dac_trung_log,2,2026-11-16_2247_03_features.log,6,True,0,True
+eda_notebooks/00_E0.1_cach_ghi_va_thoi_gian_Han.ipynb,True,logs/eda_log,4,2026-11-14_0000_00_E0.1_cach_ghi_va_thoi_gian_Han.log,8,True,0,True
+eda_notebooks/00_E0.2_khoang_thieu_Han.ipynb,True,logs/eda_log,4,2026-11-14_0000_00_E0.2_khoang_thieu_Han.log,7,True,0,True
+eda_notebooks/00_E0.3_phan_bo_va_quan_he_muc_phut_Han.ipynb,True,logs/eda_log,4,2026-11-14_0000_00_E0.3_phan_bo_va_quan_he_muc_phut_Han.log,9,True,0,True
+eda_notebooks/00_EDA_tong_hop_Han.ipynb,True,logs/eda_log,3,2026-11-14_0141_00_EDA_tong_hop_Han.log,45,True,0,True
+eda_notebooks/02_E0.4_phan_bo_cong_suat_theo_gio_Han.ipynb,True,logs/eda_log,3,2026-11-14_0001_02_E0.4_phan_bo_cong_suat_theo_gio_Han.log,7,True,0,True
+eda_notebooks/02_E0.5_rq1_theo_gio_va_thu_Han.ipynb,True,logs/eda_log,2,2026-11-14_0001_02_E0.5_rq1_theo_gio_va_thu_Han.log,10,True,0,True
+eda_notebooks/02_E0.6_rq1_theo_thang_mua_xu_huong_Han.ipynb,True,logs/eda_log,2,2026-11-14_0001_02_E0.6_rq1_theo_thang_mua_xu_huong_Han.log,10,True,0,True
+eda_notebooks/02_E0.7_rq1_chu_ky_va_cong_to_phu_Han.ipynb,True,logs/eda_log,2,2026-11-14_0001_02_E0.7_rq1_chu_ky_va_cong_to_phu_Han.log,9,True,0,True
+eda_notebooks/02_E0.8_rq2_tuong_quan_Han.ipynb,True,logs/eda_log,3,2026-11-14_0002_02_E0.8_rq2_tuong_quan_Han.log,11,True,0,True
+gom_cum_notebooks/08a_kmeans_ho_so_ngay_Han.ipynb,True,logs/gom_cum_log,1,2026-11-18_1218_08a_kmeans_ho_so_ngay_Han.log,10,True,0,True
+mo_hinh_notebooks/05_models.ipynb,True,logs/mo_hinh_log,2,2026-11-18_1205_05_models.log,4,True,0,True
+mo_hinh_notebooks/05a_random_forest_mac_dinh_Nhung.ipynb,True,logs/mo_hinh_log,1,2026-11-15_1120_05a_random_forest_mac_dinh_Nhung.log,6,True,0,True
+mo_hinh_notebooks/05b_xgboost_mac_dinh_Nhung.ipynb,True,logs/mo_hinh_log,1,2026-11-15_1150_05b_xgboost_mac_dinh_Nhung.log,6,True,0,True
+mo_hinh_notebooks/05c_xgboost_gridsearch_Nhung.ipynb,True,logs/mo_hinh_log,1,2026-11-15_1204_05c_xgboost_gridsearch_Nhung.log,6,True,0,True
+mo_hinh_notebooks/05d_random_forest_tinh_chinh_Nhung.ipynb,True,logs/mo_hinh_log,2,2026-11-18_0000_05d_random_forest_tinh_chinh_Nhung.log,10,True,0,True
+mo_hinh_notebooks/05g_nen_lai_mo_hinh_Nhung.ipynb,True,logs/mo_hinh_log,1,2026-11-17_2016_05g_nen_lai_mo_hinh_Nhung.log,6,False,0,False
+nhap_wandb_notebooks/07_nhap_wandb_experiment_log_Han.ipynb,True,logs/nhap_wandb_log,4,2026-11-18_1156_07_nhap_wandb_experiment_log_Han.log,3,True,0,True
+phan_tich_sai_so_notebooks/06_phan_tich_sai_so.ipynb,True,logs/phan_tich_sai_so_log,2,2026-11-17_2122_06_phan_tich_sai_so.log,11,True,0,True
+tien_xu_ly_notebooks/01_cleaning.ipynb,True,logs/tien_xu_ly_log,2,2026-11-19_1235_01_cleaning.log,17,True,0,True
