@@ -36,7 +36,7 @@ README này là bản đồ để rà repo: mỗi file và thư mục ghi **ai l
 | Báo cáo | `report/Nhom11_DuBaoDienNang_GiuaKy.docx` |
 | Báo cáo cuối kỳ (Google Doc, cả nhóm viết chung, mỗi mục ghi tên người viết) | https://docs.google.com/document/d/1_3A932cF3LDqhOQ3Do4BMN9FSCDWFhouBXjunt6Nc6I/edit; khung gốc của Linh: `report/Nhom11_DuBaoDienNang_CuoiKy.docx` |
 | Slide | `slides/Nhom11_DuBaoDienNang_GiuaKy.pptx` (giữa kỳ) |
-| Hình, bảng tổng hợp cuối kỳ (PowerPoint, H18) | `slides/PowerPoint_tong_hop_hinh_bang_CK_Han.pptx`: mỗi trang một hình hoặc bảng, ghi file nguồn |
+| Hình, bảng tổng hợp cuối kỳ (PowerPoint, H18) | `slides/Tong_Hop_Hinh&Bang_Han.pptx`: mỗi trang một hình hoặc bảng, ghi file nguồn |
 | Sổ thí nghiệm (RQ, kế hoạch, kết quả có link W&B, so sánh, phân công, nguồn số liệu, nhật ký, kiểm tra chéo) | Google Sheet `So_thi_nghiem_DuBaoDienNang_Nhom11`: https://docs.google.com/spreadsheets/d/1RtQVZ9b1St0k87rLDhcY1LoY_NWXwgwrkXPh-efEFhY |
 | Nhật ký thực nghiệm gốc (EXP-001 → EXP-025) | `logs/experiment_log.xlsx` |
 | W&B | project `cuoi-ky-du-bao-dien-nang`: https://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang; danh sách link `logs/wandb_links_experiment_log.csv` |
@@ -189,7 +189,7 @@ Số trong bảng chép từ log và sổ thí nghiệm, không tính lại.
 | EXP-023 → 025 | RQ3 | Tinh chỉnh Random Forest | Nhung | GridSearchCV 24 cấu hình, TimeSeriesSplit 5 fold; chấm Test một lần sau khi chốt mô hình cuối | 17–18/11 | `mo_hinh_notebooks/05d_…` | `mo_hinh_log/2026-11-18_0000_05d_…` | RMSE CV-Train 0,5370 (max_depth 12, max_features 0.5, min_samples_leaf 5); Train 0,4144; Test 0,4781 |
 | CHOT | RQ3 | Chọn mô hình cuối | Nhung, Hân ghi biên bản | Chỉ theo RMSE CV-Train | 17/11 | – | `evidence/bien_ban_hop_2026-11-17.md` | XGBoost tối ưu (0,5294 < RF tinh chỉnh 0,5370) |
 | 08a | RQ1 | Các ngày có rơi vào vài kiểu ngày điển hình không | Hân | K-Means trên hồ sơ 24 giờ của 1.068 ngày Train, chọn k theo Silhouette, PCA để vẽ | 18/11 | `gom_cum_notebooks/08a_…` | `gom_cum_log/2026-11-18_1218_08a_…` | k = 2 (Silhouette 0,2348): ngày dùng ít 20,20 kWh, ngày dùng nhiều 36,45 kWh (mùa đông, cuối tuần) |
-| 99 | – | Tổng hợp, kiểm tra notebook có log | Hân | Chỉ đọc experiment_log.xlsx, thi_nghiem/, notebook và log | 19/11 | `tong_hop_notebooks/99_tong_hop_Han` | `tong_hop_log/` | 6/6 thư mục lần chạy khớp log; mô hình cuối có RMSE CV-Train thấp nhất |
+| 99 | – | Tổng hợp, kiểm tra notebook có log | Hân | Chỉ đọc experiment_log.xlsx, thi_nghiem/, notebook và log | 19/11 | `tong_hop_notebooks/99_tong_hop_Han` | `tong_hop_log/` | 7/7 thư mục lần chạy khớp log; mô hình cuối có RMSE CV-Train thấp nhất |
 | EXP-007 → 010 | – | Số cũ trên tập 25.788 dòng | Nhung | – | 02/11 | – | `logs/experiment_log.xlsx` | Không dùng cho kết quả chính |
 | IMP | RQ3 | Đặc trưng quan trọng | Nhung | Impurity RF, gain XGB, hệ số LR, trên Train | 03–04/11 | `src/mo_hinh_src/day5_interpretation.py` | – | Global_intensity_at_t: RF 0,472, XGB 0,599 |
 | ERR | RQ3 | Mô hình sai ở đâu trên Test | Linh | Tính lại từ mô hình đã lưu, không train lại | 02–07/11 | `phan_tich_sai_so_notebooks/phien_ban_cu/06_…` | – | RMSE tính lại khớp EXP-018 → 022 |
