@@ -108,6 +108,7 @@ notebooks/
     07_nhap_wandb_experiment_log_Han      nhập EXP-001 → 025 lên W&B, không train lại (eaa3cd9 → 6bc970f)
   gom_cum_notebooks/                      Hân
     08a_kmeans_ho_so_ngay_Han             K-Means hồ sơ 24 giờ của ngày Train, chọn k theo Silhouette, PCA để vẽ (1c69ae2, 18/11)
+    08b_sai_so_theo_kieu_ngay_Han         Sai số OOF CV-Train của 4 mô hình theo kiểu ngày của 08a (mở rộng, 20/11)
   tong_hop_notebooks/                     Hân
     99_tong_hop_Han                       chỉ đọc kết quả và log: bảng tổng hợp mọi thí nghiệm, kiểm tra notebook có log (H19, 19/11)
 
@@ -122,7 +123,7 @@ logs/
   mo_hinh_log/                            Nhung – 05a, 05b, 05c (69bbff1, 2978ed2, a58fc3b)
   phan_tich_sai_so_log/                   Linh – 06 chế độ CV-Train (6d66e84, chạy 15/11)
   nhap_wandb_log/                         Hân – 07 (d6696d2, 706d191, 18/11)
-  gom_cum_log/                            Hân – 08a, kèm wandb_links_08a_Han.csv (1c69ae2)
+  gom_cum_log/                            Hân – 08a, 08b, kèm wandb_links_08a_Han.csv, wandb_links_08b_Han.csv
   tong_hop_log/                           Hân – 99_tong_hop_Han (19/11)
 
 src/                                      file dùng chung ở gốc; script riêng từng bước trong src/<bước>_src/
@@ -149,7 +150,7 @@ figures/                                  gom theo bước giống data/ (17/11)
   mo_hinh_figures/           05_*                  Nhung – importance, hệ số, pipeline (05_pipeline_ve_tay_Nhung vẽ tay, 18ef409)
                              05a_*, 05b_*, 05c_*   Nhung – RMSE từng fold, lưới cấu hình
                              05d_*                 Nhung – đường cong validation RF tinh chỉnh
-  gom_cum_figures/           08a_*                 Hân – chọn k, hồ sơ cụm, PCA (1c69ae2)
+  gom_cum_figures/           08a_*, 08b_*          Hân – chọn k, hồ sơ cụm, PCA; RMSE theo kiểu ngày
   phan_tich_sai_so_figures/
     test/                    06_*                  Linh – phân tích sai số trên Test (a3dd4d7, 06/11)
     cv_train/                06_*                  Linh – lượt CV-Train 15/11 (2c05bcf)
@@ -160,6 +161,7 @@ thi_nghiem/                               kết quả từng lần chạy, đặ
     05d_…_Nhung_261117-2341/, _261118-0011/    Nhung – lần chạy RF tinh chỉnh (CV-Train; lần 2 kèm Train/Test một lần)
   baseline_thi_nghiem/                    Linh – bảng từng fold, tóm tắt, đối chiếu với EXP-001/003/005
   gom_cum_thi_nghiem/08a_…_261118-1218/   Hân – bảng chọn k, tâm cụm, nhãn cụm từng ngày
+  gom_cum_thi_nghiem/08b_…_261120-2218/   Hân – sai số theo kiểu ngày, theo fold, theo giờ; đối chiếu 06
   phan_tich_sai_so_thi_nghiem/06_…_Linh_261118-1646/, _261118-2324/   Linh – OOF CV-Train 6 mô hình (L11; c2f4f6e, 013de2e)
 tong_ket_mo_hinh/                         Linh – bảng đọc từ experiment_log.xlsx (fbbb1c9); bang_tong_hop_CK.csv Hân (99_tong_hop_Han, 19/11)
 data/tong_hop_data/                       Hân – 99_doi_chieu_thi_nghiem.csv, 99_kiem_tra_log_notebook.csv (19/11)
@@ -196,6 +198,7 @@ Số trong bảng chép từ log và sổ thí nghiệm, không tính lại.
 | EXP-023 → 025 | RQ3 | Tinh chỉnh Random Forest | Nhung | GridSearchCV 24 cấu hình, TimeSeriesSplit 5 fold; chấm Test một lần sau khi chốt mô hình cuối | 17–18/11 | `mo_hinh_notebooks/05d_…` | `mo_hinh_log/2026-11-18_0000_05d_…` | RMSE CV-Train 0,5370 (max_depth 12, max_features 0.5, min_samples_leaf 5); Train 0,4144; Test 0,4781 |
 | CHOT | RQ3 | Chọn mô hình cuối | Nhung, Hân ghi biên bản | Chỉ theo RMSE CV-Train | 17/11 | – | `evidence/bien_ban_hop_2026-11-17.md` | XGBoost tối ưu (0,5294 < RF tinh chỉnh 0,5370) |
 | 08a | RQ1 | Các ngày có rơi vào vài kiểu ngày điển hình không | Hân | K-Means trên hồ sơ 24 giờ của 1.068 ngày Train, chọn k theo Silhouette, PCA để vẽ | 18/11 | `gom_cum_notebooks/08a_…` | `gom_cum_log/2026-11-18_1218_08a_…` | k = 2 (Silhouette 0,2348): ngày dùng ít 20,20 kWh, ngày dùng nhiều 36,45 kWh (mùa đông, cuối tuần) |
+| 08b | RQ3 | Mô hình sai nhiều hơn ở kiểu ngày nào | Hân | Dự báo OOF CV-Train (giống 06, khớp EXP-013) gắn với kiểu ngày của 08a; không dùng Test | 20/11 | `gom_cum_notebooks/08b_…` | `gom_cum_log/2026-11-20_2217_08b_…` | XGBoost tối ưu: ngày dùng ít 0,457 kW, ngày dùng nhiều 0,651 kW (5/5 fold); RMSE tương đối 0,54 so với 0,44; hơn Naive t-1 ở mọi kiểu ngày |
 | 99 | – | Tổng hợp, kiểm tra notebook có log | Hân | Chỉ đọc experiment_log.xlsx, thi_nghiem/, notebook và log | 19/11 | `tong_hop_notebooks/99_tong_hop_Han` | `tong_hop_log/` | 7/7 thư mục lần chạy khớp log; mô hình cuối có RMSE CV-Train thấp nhất |
 | EXP-007 → 010 | – | Số cũ trên tập 25.788 dòng | Nhung | – | 02/11 | – | `logs/experiment_log.xlsx` | Không dùng cho kết quả chính |
 | IMP | RQ3 | Đặc trưng quan trọng | Nhung | Impurity RF, gain XGB, hệ số LR, trên Train | 03–04/11 | `src/mo_hinh_src/day5_interpretation.py` | – | Global_intensity_at_t: RF 0,472, XGB 0,599 |
@@ -228,6 +231,7 @@ Giải nén `data/raw/individual+household+electric+power+consumption.zip` vào 
 | 5 | `notebooks/mo_hinh_notebooks/05a`, `05b`, `05c`, `05d` (ô chấm Test tự bỏ qua vì EXP-025 đã có), `05e`, rồi `05_models` |
 | 6 | `notebooks/phan_tich_sai_so_notebooks/06_phan_tich_sai_so.ipynb` |
 | 8 | `notebooks/gom_cum_notebooks/08a_kmeans_ho_so_ngay_Han.ipynb` (chỉ dùng ngày Train) |
+| 8b | `notebooks/gom_cum_notebooks/08b_sai_so_theo_kieu_ngay_Han.ipynb` (sau 08a và 06; chạy bằng kernel `.venv`) |
 | 99 | `notebooks/tong_hop_notebooks/99_tong_hop_Han.ipynb` (chỉ đọc kết quả, chạy cuối cùng) |
 
 **Không chạy lại Test.** Test đã chấm một lần ngày 03/11 (EXP-018 → 022); RF tinh chỉnh chấm một lần ngày 18/11 (EXP-025) sau khi đã chốt mô hình cuối. Không chạy `python -m src.run_model_comparison` chỉ để xem lại kết quả.
