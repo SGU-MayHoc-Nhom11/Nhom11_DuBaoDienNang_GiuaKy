@@ -1,0 +1,30 @@
+{
+  "so_gio_oof": 21285,
+  "so_gio_co_cum": 21189,
+  "khop_06_lech_lon_nhat": 2e-05,
+  "rmse_mo_hinh_cuoi": {
+    "Cụm 1 – ngày dùng ít": 0.4571,
+    "Cụm 2 – ngày dùng nhiều": 0.6511
+  },
+  "rmse_tuong_doi_mo_hinh_cuoi": {
+    "Cụm 1 – ngày dùng ít": 0.5398492421044243,
+    "Cụm 2 – ngày dùng nhiều": 0.4437527672031397
+  },
+  "giam_so_voi_naive_t1_pct": {
+    "Cụm 1 – ngày dùng ít": 23.034180838524996,
+    "Cụm 2 – ngày dùng nhiều": 21.930455635491597
+  },
+  "ty_trong_sai_so_pct": {
+    "Cụm 1 – ngày dùng ít": {
+      "% số giờ": 65.3,
+      "% tổng bình phương sai số": 48.2
+    },
+    "Cụm 2 – ngày dùng nhiều": {
+      "% số giờ": 34.7,
+      "% tổng bình phương sai số": 51.8
+    }
+  },
+  "so_fold_cum2_rmse_cao_hon": 5,
+  "so_cap_fold_kieu_ngay_mo_hinh_cuoi_hon_naive": "10/10",
+  "thoi_gian_oof_giay": 23.8
+}

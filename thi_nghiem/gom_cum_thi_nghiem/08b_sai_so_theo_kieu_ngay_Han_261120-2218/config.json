@@ -1,0 +1,38 @@
+{
+  "ma": "08b",
+  "ten": "sai_so_theo_kieu_ngay_Han",
+  "buoc": "gom_cum",
+  "nguoi_chay": "Han",
+  "thoi_diem": "2026-11-20T22:18:03",
+  "tham_so": {
+    "mo_hinh": [
+      "Naive t-1",
+      "Linear Regression",
+      "Random Forest tinh chỉnh",
+      "XGBoost tối ưu"
+    ],
+    "mo_hinh_cuoi": "XGBoost tối ưu",
+    "cach_lay_cau_hinh": "clone() pipeline đã lưu trong models/",
+    "nhan_cum": "08a_kmeans_ho_so_ngay_Han_261118-1218/nhan_cum_tung_ngay.csv (k = 2, bảng phụ k = 3)",
+    "gan_ngay": "ngày của nhãn (giờ t+1)",
+    "doi_chieu": "06_phan_tich_sai_so_Linh_261118-2324/tom_tat.json"
+  },
+  "seed": 42,
+  "cach_chia": "TimeSeriesSplit 5 fold trong Train (src/split.py get_cv); dự báo out-of-fold; Test không nạp",
+  "bo_dac_trung": "26 đặc trưng (data/processed/features.csv)",
+  "phien_ban_thu_vien": {
+    "python": "3.13.11",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "xgboost": "3.4.1",
+    "matplotlib": "3.10.6",
+    "scipy": "1.16.3",
+    "joblib": "1.6.0",
+    "openpyxl": "3.1.5",
+    "wandb": "0.31.0"
+  },
+  "ma_commit": "2d1af74",
+  "duong_dan_log": "logs/gom_cum_log/2026-11-20_2217_08b_sai_so_theo_kieu_ngay_Han.log",
+  "co_ket_qua_fold": false
+}
