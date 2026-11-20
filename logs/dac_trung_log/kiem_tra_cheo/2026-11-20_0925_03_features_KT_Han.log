@@ -1,0 +1,27 @@
+2026-11-20 09:25:33 | INFO | Bắt đầu chạy 03_features – người chạy: Nhung – file log: /Users/caongochan/Documents/_kt_H25_Han_0925/logs/dac_trung_log/2026-11-20_0925_03_features.log
+2026-11-20 09:25:33 | INFO | MD5 features.csv trước khi chạy: b5151eb1cbc197e535568ef951476baa
+Input file: /Users/caongochan/Documents/_kt_H25_Han_0925/data/processed/hourly_clean.csv
+Hourly data shape: (34588, 18)
+Columns: ['datetime', 'Global_active_power', 'Global_reactive_power', 'Voltage', 'Global_intensity', 'Sub_metering_1', 'Sub_metering_2', 'Sub_metering_3', 'Global_active_power_ffill', 'Global_reactive_power_ffill', 'Voltage_ffill', 'Global_intensity_ffill', 'Sub_metering_1_ffill', 'Sub_metering_2_ffill', 'Sub_metering_3_ffill', 'n_valid_min', 'is_missing', 'is_filled']
+Leakage assertion: PASSED
+Feature table shape: (34588, 27)
+Forecast origins: 2006-12-16 17:00:00 to 2010-11-26 20:00:00
+Leading warm-up rows with incomplete lag/rolling history: 168
+Warm-up rows excluded from every model: 168
+Rows physically removed during feature creation: 0
+Missing raw target hours: 431
+Missing t+1 labels (includes final origin with no next hour): 432
+Rows retained by common model loader: 33,817
+Common Train rows (split by label time t+1): 25,545
+Common Test rows (split by label time t+1): 8,272
+Saved: data/processed/features.csv
+Thời điểm dự báo của từng mẫu:
+  Mẫu 1: 2006-12-16 17:00
+  Mẫu 2: 2006-12-16 18:00
+  Mẫu 3: 2006-12-16 19:00
+  Mẫu 4: 2006-12-16 20:00
+  Mẫu 5: 2006-12-16 21:00
+2026-11-20 09:25:35 | INFO | MD5 features.csv sau khi chạy:  6dbc211e6cd3b03bd43ff9ade8bfab3b
+2026-11-20 09:25:35 | WARNING | features.csv ĐÃ ĐỔI so với bản trước khi chạy – không commit file mới, ghi lý do vào nhật ký
+2026-11-20 09:25:35 | INFO | Bảng đặc trưng: 34,588 dòng × 27 cột (26 đặc trưng + nhãn); tập dòng chung 33,817 (Train 25,545 / Test 8,272)
+2026-11-20 09:25:35 | INFO | Chưa ghi W&B (BAT_WANDB khác 1)
