@@ -8,6 +8,8 @@ Thành viên:
 | Trần Đỗ Khánh Linh | 3124411151 | Thiết kế thực nghiệm, baseline, phân tích sai số, gộp báo cáo, poster | https://github.com/L83y12 |
 | Nguyễn An Nhung | 3124411203 | Bài toán, đặc trưng, mô hình, demo, slide | https://github.com/nguyenannhung9-afk |
 
+Tỷ lệ đóng góp (%) của từng người: điền sau khi nhóm chốt ở biên bản H8, mục 4 (`evidence/bien_ban_hop_2026-11-17.md`), cùng số với bảng thành viên trong báo cáo (L16).
+
 README này là bản đồ để rà repo: mỗi file và thư mục ghi **ai làm** và **commit nào**. Có thể kiểm lại bằng `git log --follow -- <đường dẫn>`. Ngày 17/11/2026 Hân gom notebook và log theo từng bước, lấy `notebooks/eda_notebooks/` và `logs/eda_log/` làm mẫu. Thư mục con đặt đuôi theo thư mục cha giống `logs/eda_log/`: `eda_notebooks/`, `eda_data/`, `eda_figures/`; script riêng của từng bước nằm trong `src/<bước>_src/`, file dùng chung giữ ở gốc `src/`. Lịch sử từng file vẫn còn, xem bằng `git log --follow`. Nhật ký trước 17/11 ghi đường dẫn cũ (`notebooks/<tên>.ipynb`, `logs/<tên>.log`).
 
 ## 1. Bài toán
@@ -36,6 +38,7 @@ README này là bản đồ để rà repo: mỗi file và thư mục ghi **ai l
 | Báo cáo | `report/Nhom11_DuBaoDienNang_GiuaKy.docx` |
 | Báo cáo cuối kỳ (Google Doc, cả nhóm viết chung, mỗi mục ghi tên người viết) | https://docs.google.com/document/d/1_3A932cF3LDqhOQ3Do4BMN9FSCDWFhouBXjunt6Nc6I/edit; khung gốc của Linh: `report/Nhom11_DuBaoDienNang_CuoiKy.docx` |
 | Slide | `slides/Nhom11_DuBaoDienNang_GiuaKy.pptx` (giữa kỳ) |
+| Demo Streamlit | `app/app.py` (Nhung, N5 → N16); cách chạy ở mục 6.2 |
 | Hình, bảng tổng hợp cuối kỳ (PowerPoint, H18) | `slides/Tong_Hop_Hinh&Bang_Han.pptx`: mỗi trang một hình hoặc bảng, ghi file nguồn |
 | Sổ thí nghiệm (RQ, kế hoạch, kết quả có link W&B, so sánh, phân công, nguồn số liệu, nhật ký, kiểm tra chéo) | Google Sheet `So_thi_nghiem_DuBaoDienNang_Nhom11`: https://docs.google.com/spreadsheets/d/1RtQVZ9b1St0k87rLDhcY1LoY_NWXwgwrkXPh-efEFhY |
 | Nhật ký thực nghiệm gốc (EXP-001 → EXP-025) | `logs/experiment_log.xlsx` |
@@ -94,6 +97,7 @@ notebooks/
     05b_xgboost_mac_dinh_Nhung            (2978ed2, 15/11)
     05c_xgboost_gridsearch_Nhung          (a58fc3b, 15/11)
     05d_random_forest_tinh_chinh_Nhung    RF tinh chỉnh GridSearchCV 24 cấu hình, EXP-023 → 025 (9aca6cc, 7fa7bde; 17–18/11)
+    05e_dac_trung_quan_trong_Nhung        độ quan trọng 3 mô hình đã lưu, hệ số LR; không huấn luyện, không Test (6beeef4, 18/11)
     05g_nen_lai_mo_hinh_Nhung             nén lại file RF mặc định (3bd5355, 17/11)
     05_models.ipynb                       bảng tổng hợp, chỉ đọc experiment_log.xlsx (916431e → 615eee2)
     phien_ban_cu/                         6 bản cũ 05_models, Nhung lấy từ lịch sử Git (65afdf6, 16/11)
@@ -136,6 +140,7 @@ src/                                      file dùng chung ở gốc; script ri�
   phan_tich_sai_so_src/
     day6_fold_diagnostics.py              Linh (a3dd4d7 → 2c05bcf)
   tong_hop_src/tong_ket_mo_hinh_linh.py   Linh (fbbb1c9)
+  tong_hop_src/kiem_tra_cheo_H25_Han.py   Hân – chạy lại 03, 05a–05e, 05_models trong worktree tạm, so với lần chạy gốc (H25, 20/11)
 
 figures/                                  gom theo bước giống data/ (17/11)
   tien_xu_ly_figures/        01_*                  Hân – hình tiền xử lý
@@ -155,9 +160,11 @@ thi_nghiem/                               kết quả từng lần chạy, đặ
     05d_…_Nhung_261117-2341/, _261118-0011/    Nhung – lần chạy RF tinh chỉnh (CV-Train; lần 2 kèm Train/Test một lần)
   baseline_thi_nghiem/                    Linh – bảng từng fold, tóm tắt, đối chiếu với EXP-001/003/005
   gom_cum_thi_nghiem/08a_…_261118-1218/   Hân – bảng chọn k, tâm cụm, nhãn cụm từng ngày
+  phan_tich_sai_so_thi_nghiem/06_…_Linh_261118-1646/, _261118-2324/   Linh – OOF CV-Train 6 mô hình (L11; c2f4f6e, 013de2e)
 tong_ket_mo_hinh/                         Linh – bảng đọc từ experiment_log.xlsx (fbbb1c9); bang_tong_hop_CK.csv Hân (99_tong_hop_Han, 19/11)
 data/tong_hop_data/                       Hân – 99_doi_chieu_thi_nghiem.csv, 99_kiem_tra_log_notebook.csv (19/11)
-models/xgboost_best_train_cv.joblib       Nhung (916431e → 0ace656); bản Random Forest 55 MB không đưa lên GitHub
+models/                                   Nhung – xgboost_best_train_cv.joblib (mô hình cuối, 0,15 MiB), random_forest_default_train_z9.joblib (49,0 MiB, 3bd5355), random_forest_tuned_train_z9.joblib (5,08 MiB, 7fa7bde)
+app/app.py                                Nhung – demo Streamlit (7c1fa5e → e82352a)
 nhat_ky/                                  Han.md (Hân), Nhung.md (Nhung)
 evidence/                                 Hân – ảnh W&B và sổ thí nghiệm (fa43e98)
 report/, slides/                          Linh (28f298c → fbbb1c9); slide do Hân tải lên 07/11 (00ce0b3), Linh đổi tên 15/11
@@ -197,11 +204,17 @@ Số trong bảng chép từ log và sổ thí nghiệm, không tính lại.
 
 ## 6. Cách chạy lại
 
+### 6.1 Cài đặt
+
+Dùng môi trường ảo riêng: `requirements.txt` ghim cứng phiên bản (`pandas==2.3.3`, `scikit-learn==1.7.2`, `xgboost==3.4.1`…), cài thẳng vào môi trường chung (ví dụ `base` của conda) sẽ hạ hoặc nâng các gói đang có. Mỗi lệnh một dòng, không chép phần chú thích vào terminal.
+
 ```bash
 python -m venv .venv
-source .venv/bin/activate          # Windows: .\.venv\Scripts\Activate.ps1
+source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
+
+Windows: thay dòng thứ hai bằng `.\.venv\Scripts\Activate.ps1`.
 
 Giải nén `data/raw/individual+household+electric+power+consumption.zip` vào `data/raw/` trước. Chạy theo thứ tự, mỗi notebook bấm Restart + Run All (hoặc `jupyter nbconvert --to notebook --execute --inplace <notebook>`):
 
@@ -212,7 +225,7 @@ Giải nén `data/raw/individual+household+electric+power+consumption.zip` vào 
 | 2 | `notebooks/eda_notebooks/02_E0.4` → `02_E0.8` (bản gộp: `00_EDA_tong_hop_Han.ipynb`) |
 | 3 | `notebooks/dac_trung_notebooks/03_features.ipynb` |
 | 4 | `notebooks/baseline_notebooks/04_naive_t1_Linh`, `04_naive_t24_Linh`, `04_linear_regression_Linh`, rồi `04_baseline` |
-| 5 | `notebooks/mo_hinh_notebooks/05a`, `05b`, `05c`, `05d` (chỉ phần CV-Train), rồi `05_models` |
+| 5 | `notebooks/mo_hinh_notebooks/05a`, `05b`, `05c`, `05d` (ô chấm Test tự bỏ qua vì EXP-025 đã có), `05e`, rồi `05_models` |
 | 6 | `notebooks/phan_tich_sai_so_notebooks/06_phan_tich_sai_so.ipynb` |
 | 8 | `notebooks/gom_cum_notebooks/08a_kmeans_ho_so_ngay_Han.ipynb` (chỉ dùng ngày Train) |
 | 99 | `notebooks/tong_hop_notebooks/99_tong_hop_Han.ipynb` (chỉ đọc kết quả, chạy cuối cùng) |
@@ -220,6 +233,20 @@ Giải nén `data/raw/individual+household+electric+power+consumption.zip` vào 
 **Không chạy lại Test.** Test đã chấm một lần ngày 03/11 (EXP-018 → 022); RF tinh chỉnh chấm một lần ngày 18/11 (EXP-025) sau khi đã chốt mô hình cuối. Không chạy `python -m src.run_model_comparison` chỉ để xem lại kết quả.
 
 Mỗi lần chạy notebook tạo một file `logs/<bước>_log/<năm-tháng-ngày>_<giờphút>_<tên notebook>.log` (ô log PL1 bản 2 ở đầu notebook).
+
+### 6.2 Chạy demo
+
+Demo chỉ nạp mô hình cuối `models/xgboost_best_train_cv.joblib` và đọc `data/processed/features.csv`, `hourly_clean.csv`; không huấn luyện, không chấm Test. Trong môi trường ở mục 6.1:
+
+```bash
+python -m streamlit run app/app.py
+```
+
+Trình duyệt mở `http://localhost:8501`. Chọn ngày và giờ t để xem dự báo công suất giờ t+1 và biểu đồ 24 giờ trước; chế độ "Nhập mức tiêu thụ gần đây" cho nhập công suất 3 giờ gần nhất để xem dự báo giả định. Giờ thuộc khoảng thiếu dữ liệu (ví dụ 17–22/08/2010) báo "Không có dữ liệu để dự báo".
+
+### 6.3 Kiểm tra chéo
+
+Người kiểm tra chạy lại notebook của người khác trên máy mình từ `main` mới nhất, không commit notebook của người khác; log để trong `logs/<bước>_log/kiem_tra_cheo/` với đuôi `_KT_<Tên>`, nhận xét ghi ở tab Kiểm tra chéo của sổ thí nghiệm. Ví dụ `src/tong_hop_src/kiem_tra_cheo_H25_Han.py` chạy lại 03, 05a–05e, 05_models trong một git worktree tạm và ghi bảng so sánh `logs/mo_hinh_log/kiem_tra_cheo/H25_so_sanh_KT_Han.csv`.
 
 ## 7. Nguồn dữ liệu
 
@@ -229,6 +256,35 @@ Mỗi lần chạy notebook tạo một file `logs/<bước>_log/<năm-tháng-ng
 
 ## 8. Nguồn hỗ trợ
 
+| Thành viên | Công cụ | Dùng vào việc gì |
+|---|---|---|
+| Hân | Claude (Cowork) | Soạn và chạy notebook 99_tong_hop, script kiểm tra chéo H25, PowerPoint tổng hợp hình bảng; đối chiếu số trong báo cáo với log; xuất git log; ghi sổ thí nghiệm. Các lần Claude chạy hộ ghi rõ trong `nhat_ky/Han.md` |
+| Nhung | Claude | Viết code demo `app/app.py` theo yêu cầu (ghi trong đầu file), dựng bố cục sơ đồ pipeline trên draw.io, so log khi kiểm tra chéo (`nhat_ky/Nhung.md`) |
+| Linh | (Linh bổ sung) | |
+
 - Claude, ChatGPT, Gemini và NotebookLM được dùng hỗ trợ trình bày, rà soát câu chữ, tra cứu cú pháp và khái niệm, tóm tắt tài liệu, và kiểm tra chéo tính nhất quán giữa báo cáo, mã nguồn và Experiment Log.
 - Toàn bộ số liệu do mã nguồn nhóm tính, AI không tạo dữ liệu hay kết quả thực nghiệm.
 - Nội dung được kiểm tra lại và người thực hiện chịu trách nhiệm về phần mình nộp.
+
+## 9. Tài liệu tham khảo
+
+Danh sách tạm, gom từ phần viết của 3 người; Linh chốt kiểu trích dẫn và danh sách cuối ở L18.
+
+- Arthur, D., & Vassilvitskii, S. (2007). k-means++: The advantages of careful seeding. *Proceedings of the 18th ACM-SIAM Symposium on Discrete Algorithms*, 1027–1035.
+- Breiman, L. (2001). Random forests. *Machine Learning*, 45(1), 5–32. https://doi.org/10.1023/A:1010933404324
+- Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. *Proceedings of KDD 2016*, 785–794. https://doi.org/10.1145/2939672.2939785
+- Davies, D. L., & Bouldin, D. W. (1979). A cluster separation measure. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 1(2), 224–227.
+- Friedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. *Annals of Statistics*, 29(5), 1189–1232.
+- Gasparin, A., Lukovic, S., & Alippi, C. (2019). Deep learning for time series forecasting: The electric load case. arXiv:1907.09207. https://arxiv.org/abs/1907.09207
+- Hastie, T., Tibshirani, R., & Friedman, J. (2009). *The Elements of Statistical Learning* (2nd ed.). Springer.
+- Hebrail, G., & Berard, A. (2012). Individual Household Electric Power Consumption [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C58K54
+- Hubert, L., & Arabie, P. (1985). Comparing partitions. *Journal of Classification*, 2(1), 193–218.
+- Kong, W., Dong, Z. Y., Jia, Y., Hill, D. J., Xu, Y., & Zhang, Y. (2019). Short-term residential load forecasting based on LSTM recurrent neural network. *IEEE Transactions on Smart Grid*, 10(1), 841–851. https://doi.org/10.1109/TSG.2017.2753802
+- Lloyd, S. (1982). Least squares quantization in PCM. *IEEE Transactions on Information Theory*, 28(2), 129–137.
+- MacQueen, J. (1967). Some methods for classification and analysis of multivariate observations. *Proceedings of the 5th Berkeley Symposium on Mathematical Statistics and Probability*, 1, 281–297.
+- Marino, D. L., Amarasinghe, K., & Manic, M. (2016). Building energy load forecasting using deep neural networks. *IECON 2016*. https://doi.org/10.1109/IECON.2016.7793413
+- Mocanu, E., Nguyen, P. H., Gibescu, M., & Kling, W. L. (2016). Deep learning for estimating building energy consumption. *Sustainable Energy, Grids and Networks*, 6, 91–99. https://doi.org/10.1016/j.segan.2016.02.005
+- Oprea, S. V., & Bâra, A. (2019). Machine learning algorithms for short-term load forecast in residential buildings using smart meters, sensors and big data solutions. *IEEE Access*, 7, 177874–177889. https://doi.org/10.1109/ACCESS.2019.2958383
+- Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research*, 12, 2825–2830.
+- Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. *Journal of Computational and Applied Mathematics*, 20, 53–65.
+- Strobl, C., Boulesteix, A.-L., Zeileis, A., & Hothorn, T. (2007). Bias in random forest variable importance measures: Illustrations, sources and a solution. *BMC Bioinformatics*, 8, 25.
