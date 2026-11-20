@@ -1,0 +1,162 @@
+# git log ngày 2026-11-19 – repo Nhom11_DuBaoDienNang_GiuaKy (mọi nhánh trên GitHub)
+# Xuất lúc 20/11/2026 09:35 sau git fetch (giờ Việt Nam); lệnh: TZ=Asia/Ho_Chi_Minh git log --all --since='2026-11-19 00:00' --until='2026-11-19 23:59'
+# Cao Ngọc Hân và CaoNgocHan13 là cùng một người (tài khoản miuca13, caongochan142@gmail.com); CaoNgocHan13 là tên khi bấm Merge PR trên web GitHub.
+# Các nhánh lúc xuất: origin/HEAD c422d36; origin/Han 6ded711; origin/Linh 238baa1; origin/Nhung 73c6474; origin/main c422d36
+
+## Số commit theo email (commit thường | merge | tổng)
+Cao Ngọc Hân/CaoNgocHan13 <caongochan142@gmail.com>: 12 | 6 | 18
+L83y12 <linhtdk83@gmail.com>: 5 | 0 | 5
+An Nhung <nguyenannhung9@gmail.com>: 3 | 0 | 3
+
+## Chi tiết (mã | giờ | tên commit | email | nội dung)
+dd158a6 | 23:51 | L83y12 | linhtdk83@gmail.com | [Linh][baseline][L11] file log baseline, chay lai phan tich sai so
+c422d36 | 23:25 | CaoNgocHan13 | caongochan142@gmail.com | Merge pull request #118 from SGU-MayHoc-Nhom11/Han
+6ded711 | 23:21 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H19] 99 chay lai sau khi gop PR #116, #117: 24/25 notebook dat (con 06), 7/7 thu muc khop log
+ccfdc54 | 23:16 | CaoNgocHan13 | caongochan142@gmail.com | Merge pull request #116 from SGU-MayHoc-Nhom11/Nhung
+96c8bc4 | 23:15 | CaoNgocHan13 | caongochan142@gmail.com | Merge pull request #117 from SGU-MayHoc-Nhom11/Linh
+634877c | 22:54 | L83y12 | linhtdk83@gmail.com | [Linh][04] chay lai linear regression va naive t24
+4c8021d | 22:21 | An Nhung | nguyenannhung9@gmail.com | [Nhung][05g] Chạy lại toàn bộ 05g, 2 ô đầu đã chạy; không commit lại file z9
+7f6517a | 20:50 | CaoNgocHan13 | caongochan142@gmail.com | Merge pull request #115 from SGU-MayHoc-Nhom11/Han
+6b2489c | 20:47 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H22][NK] README ten slide moi, 7/7; nhat ky sua PR #112, so commit 18/11
+6e864ba | 20:47 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H19] 99 chay lai sau khi keo main: 05a-05c lan chay N23, them 05c, 05e; 7/7 thu muc khop log
+4b2a30a | 20:47 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H17] Xuat lai git log 18/11 sau khi fetch: du commit Linh, Nhung
+cdf6a2b | 20:22 | CaoNgocHan13 | caongochan142@gmail.com | Rename PowerPoint_tong_hop_hinh_bang_CK_Han.pptx to Tong_Hop_Hinh&Bang_Han.pptx
+244b169 | 20:21 | CaoNgocHan13 | caongochan142@gmail.com | Add files via upload
+913f7f9 | 19:53 | CaoNgocHan13 | caongochan142@gmail.com | Merge pull request #114 from SGU-MayHoc-Nhom11/Han
+0bb67b8 | 19:53 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][NK] Nhat ky 17, 18, 19/11
+f1c770d | 19:53 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][01] 01_cleaning: ten nguoi chay tu git config, QC tach 2 kieu ghi thieu, them svg; doi chieu E0.4-E0.8
+7c36db2 | 19:53 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H22] README: them 05d, 08a, 99, EXP-023-025, thu tu chay moi
+961b65f | 19:53 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H18] PowerPoint tong hop hinh, bang CK (44 trang, ghi file nguon)
+c6f10b1 | 19:53 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H19] 99_tong_hop_Han: bang tong hop CK, doi chieu thi_nghiem voi log, kiem tra notebook co log
+f43815b | 19:53 | Cao Ngọc Hân | caongochan142@gmail.com | [Han][H17] Xuat bu git log ngay 18/11 (gio VN), dem commit tung nguoi
+1c19e3a | 19:22 | CaoNgocHan13 | caongochan142@gmail.com | Merge pull request #113 from SGU-MayHoc-Nhom11/Nhung
+e82352a | 14:58 | An Nhung | nguyenannhung9@gmail.com | [Nhung][N16] Demo hoàn chỉnh: chế độ nhập mức tiêu thụ 3 giờ gần nhất, kiểm tra đầu vào, biểu đồ (#65)
+7619c9b | 13:55 | An Nhung | nguyenannhung9@gmail.com | [Nhung][N15] Ghim phiên bản requirements.txt theo config.json lần chạy 18/11, thêm streamlit, ipykernel, wandb; thử cài trong venv sạch, demo chạy (#số issue)
+dc34a55 | 01:28 | L83y12 | linhtdk83@gmail.com | [Linh][Baocao] Cap nhat cau truc bao cao
+336f099 | 01:25 | L83y12 | linhtdk83@gmail.com | [Linh][Baocao] Phan viet cua ngay 18/11: 1.2, 2.1-2.3, 3.7, 4.4, 4.6, 4.8, chuong 5
+013de2e | 00:00 | L83y12 | linhtdk83@gmail.com | [Linh][L11][KT] 06 sua: khong nap Test, them EXP-025, ghi chu W&B, chay lai tren main moi
+
+## Thống kê file theo commit (git log --stat)
+
+dd158a6 | 2026-11-19 23:51 | L83y12 | [Linh][baseline][L11] file log baseline, chay lai phan tich sai so
+
+ .../2026-11-19_2246_04_linear_regression_Linh.log  |  16 ++
+ .../2026-11-19_2247_04_naive_t24_Linh.log          |  16 ++
+ .../2026-11-19_2328_06_phan_tich_sai_so.log        |  31 +++
+ .../06_phan_tich_sai_so.ipynb                      | 269 ++-------------------
+ 4 files changed, 88 insertions(+), 244 deletions(-)
+c422d36 | 2026-11-19 23:25 | CaoNgocHan13 | Merge pull request #118 from SGU-MayHoc-Nhom11/Han
+6ded711 | 2026-11-19 23:21 | Cao Ngọc Hân | [Han][H19] 99 chay lai sau khi gop PR #116, #117: 24/25 notebook dat (con 06), 7/7 thu muc khop log
+
+ data/tong_hop_data/99_kiem_tra_log_notebook.csv    |  8 +--
+ .../2026-11-19_2317_99_tong_hop_Han.log            | 27 ++++++++++
+ notebooks/tong_hop_notebooks/99_tong_hop_Han.ipynb | 57 +++++++++++-----------
+ 3 files changed, 59 insertions(+), 33 deletions(-)
+ccfdc54 | 2026-11-19 23:16 | CaoNgocHan13 | Merge pull request #116 from SGU-MayHoc-Nhom11/Nhung
+96c8bc4 | 2026-11-19 23:15 | CaoNgocHan13 | Merge pull request #117 from SGU-MayHoc-Nhom11/Linh
+634877c | 2026-11-19 22:54 | L83y12 | [Linh][04] chay lai linear regression va naive t24
+
+ .../04_linear_regression_Linh.ipynb                  | 20 ++++++++++----------
+ notebooks/baseline_notebooks/04_naive_t24_Linh.ipynb | 20 ++++++++++----------
+ 2 files changed, 20 insertions(+), 20 deletions(-)
+4c8021d | 2026-11-19 22:21 | An Nhung | [Nhung][05g] Chạy lại toàn bộ 05g, 2 ô đầu đã chạy; không commit lại file z9
+
+ .../2026-11-19_2201_05g_nen_lai_mo_hinh_Nhung.log  |  1 +
+ .../05g_nen_lai_mo_hinh_Nhung.ipynb                | 44 +++++++++++-----------
+ .../05g_nen_lai_mo_hinh_Nhung/bang_so_sanh_nen.csv |  6 +--
+ 3 files changed, 26 insertions(+), 25 deletions(-)
+7f6517a | 2026-11-19 20:50 | CaoNgocHan13 | Merge pull request #115 from SGU-MayHoc-Nhom11/Han
+6b2489c | 2026-11-19 20:47 | Cao Ngọc Hân | [Han][H22][NK] README ten slide moi, 7/7; nhat ky sua PR #112, so commit 18/11
+
+ README.md      |  4 ++--
+ nhat_ky/Han.md | 10 +++++-----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+6e864ba | 2026-11-19 20:47 | Cao Ngọc Hân | [Han][H19] 99 chay lai sau khi keo main: 05a-05c lan chay N23, them 05c, 05e; 7/7 thu muc khop log
+
+ data/tong_hop_data/99_doi_chieu_thi_nghiem.csv     |   5 +-
+ data/tong_hop_data/99_kiem_tra_log_notebook.csv    |   9 +-
+ .../2026-11-19_2033_99_tong_hop_Han.log            |  29 ++
+ notebooks/tong_hop_notebooks/99_tong_hop_Han.ipynb | 524 +++++++++++++++++----
+ 4 files changed, 461 insertions(+), 106 deletions(-)
+4b2a30a | 2026-11-19 20:47 | Cao Ngọc Hân | [Han][H17] Xuat lai git log 18/11 sau khi fetch: du commit Linh, Nhung
+
+ evidence/git_log/git_log_2026-11-18.txt | 115 ++++++++++++++++++++++++++++++--
+ 1 file changed, 109 insertions(+), 6 deletions(-)
+cdf6a2b | 2026-11-19 20:22 | CaoNgocHan13 | Rename PowerPoint_tong_hop_hinh_bang_CK_Han.pptx to Tong_Hop_Hinh&Bang_Han.pptx
+
+ slides/PowerPoint_tong_hop_hinh_bang_CK_Han.pptx | Bin 4386540 -> 0 bytes
+ slides/Tong_Hop_Hinh&Bang_Han.pptx               |   1 +
+ 2 files changed, 1 insertion(+)
+244b169 | 2026-11-19 20:21 | CaoNgocHan13 | Add files via upload
+
+ slides/PowerPoint_tong_hop_hinh_bang_CK_Han.pptx | Bin 5122783 -> 4386540 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+913f7f9 | 2026-11-19 19:53 | CaoNgocHan13 | Merge pull request #114 from SGU-MayHoc-Nhom11/Han
+0bb67b8 | 2026-11-19 19:53 | Cao Ngọc Hân | [Han][NK] Nhat ky 17, 18, 19/11
+
+ nhat_ky/Han.md | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+f1c770d | 2026-11-19 19:53 | Cao Ngọc Hân | [Han][01] 01_cleaning: ten nguoi chay tu git config, QC tach 2 kieu ghi thieu, them svg; doi chieu E0.4-E0.8
+
+ data/tien_xu_ly_data/quality_control_table.csv     |     6 +-
+ data/tien_xu_ly_data/quality_control_table.md      |     6 +-
+ figures/tien_xu_ly_figures/01_boxplot_raw.png      |   Bin 82582 -> 92582 bytes
+ figures/tien_xu_ly_figures/01_boxplot_raw.svg      | 54977 +++++++++++++++++++
+ figures/tien_xu_ly_figures/01_missing_gaps.png     |   Bin 56427 -> 64089 bytes
+ figures/tien_xu_ly_figures/01_missing_gaps.svg     |  2755 +
+ .../2026-11-19_1936_02_E0.4-E0.8_doi_chieu_Han.log |    23 +
+ .../tien_xu_ly_log/2026-11-19_1946_01_cleaning.log |    54 +
+ notebooks/tien_xu_ly_notebooks/01_cleaning.ipynb   |   470 +-
+ 9 files changed, 58024 insertions(+), 267 deletions(-)
+7c36db2 | 2026-11-19 19:53 | Cao Ngọc Hân | [Han][H22] README: them 05d, 08a, 99, EXP-023-025, thu tu chay moi
+
+ README.md | 36 ++++++++++++++++++++++++++++--------
+ 1 file changed, 28 insertions(+), 8 deletions(-)
+961b65f | 2026-11-19 19:53 | Cao Ngọc Hân | [Han][H18] PowerPoint tong hop hinh, bang CK (44 trang, ghi file nguon)
+
+ slides/PowerPoint_tong_hop_hinh_bang_CK_Han.pptx | Bin 0 -> 5122783 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+c6f10b1 | 2026-11-19 19:53 | Cao Ngọc Hân | [Han][H19] 99_tong_hop_Han: bang tong hop CK, doi chieu thi_nghiem voi log, kiem tra notebook co log
+
+ data/tong_hop_data/99_doi_chieu_thi_nghiem.csv     |    7 +
+ data/tong_hop_data/99_kiem_tra_log_notebook.csv    |   25 +
+ .../2026-11-19_1944_99_tong_hop_Han.log            |   27 +
+ .../2026-11-19_1946_99_tong_hop_Han.log            |   26 +
+ notebooks/tong_hop_notebooks/99_tong_hop_Han.ipynb | 1305 ++++++++++++++++++++
+ tong_ket_mo_hinh/bang_tong_hop_CK.csv              |    8 +
+ 6 files changed, 1398 insertions(+)
+f43815b | 2026-11-19 19:53 | Cao Ngọc Hân | [Han][H17] Xuat bu git log ngay 18/11 (gio VN), dem commit tung nguoi
+
+ evidence/git_log/git_log_2026-11-18.txt | 97 +++++++++++++++++++++++++++++++++
+ 1 file changed, 97 insertions(+)
+1c19e3a | 2026-11-19 19:22 | CaoNgocHan13 | Merge pull request #113 from SGU-MayHoc-Nhom11/Nhung
+e82352a | 2026-11-19 14:58 | An Nhung | [Nhung][N16] Demo hoàn chỉnh: chế độ nhập mức tiêu thụ 3 giờ gần nhất, kiểm tra đầu vào, biểu đồ (#65)
+
+ app/app.py | 139 +++++++++++++++++++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 121 insertions(+), 18 deletions(-)
+7619c9b | 2026-11-19 13:55 | An Nhung | [Nhung][N15] Ghim phiên bản requirements.txt theo config.json lần chạy 18/11, thêm streamlit, ipykernel, wandb; thử cài trong venv sạch, demo chạy (#số issue)
+
+ requirements.txt | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
+dc34a55 | 2026-11-19 01:28 | L83y12 | [Linh][Baocao] Cap nhat cau truc bao cao
+
+ report/Nhom11_DuBaoDienNang_CuoiKy_ver2.docx | Bin 0 -> 857926 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+336f099 | 2026-11-19 01:25 | L83y12 | [Linh][Baocao] Phan viet cua ngay 18/11: 1.2, 2.1-2.3, 3.7, 4.4, 4.6, 4.8, chuong 5
+
+ report/nhap/Linh_2026-11-18.docx | Bin 0 -> 31447 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+013de2e | 2026-11-19 00:00 | L83y12 | [Linh][L11][KT] 06 sua: khong nap Test, them EXP-025, ghi chu W&B, chay lai tren main moi
+
+ .../cv_train/06_phan_du.svg                        | 42838 +++++++++----------
+ .../cv_train/06_sai_so_theo_nhom.svg               |   478 +-
+ .../cv_train/06_thuc_te_vs_du_bao_1_tuan.svg       |   728 +-
+ .../cv_train/06_thuc_te_vs_du_bao_toan_tap.svg     |    44 +-
+ .../cv_train/06_xgb_luoi_cau_hinh.svg              |    30 +-
+ .../2026-11-18_2319_06_phan_tich_sai_so.log        |   108 +
+ logs/phan_tich_sai_so_log/wandb_links_06_Linh.csv  |     1 +
+ .../06_phan_tich_sai_so.ipynb                      |   196 +-
+ .../config.json                                    |    38 +
+ .../ket_qua_tung_fold.csv                          |    31 +
+ .../tom_tat.json                                   |    54 +
+ 11 files changed, 22389 insertions(+), 22157 deletions(-)

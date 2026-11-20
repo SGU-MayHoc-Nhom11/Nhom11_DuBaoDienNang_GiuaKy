@@ -1,0 +1,109 @@
+2026-11-20 09:28:04 | INFO | Bắt đầu chạy 05c_xgboost_gridsearch_Nhung – người chạy: Nhung – file log: /Users/caongochan/Documents/_kt_H25_Han_0925/logs/mo_hinh_log/2026-11-20_0928_05c_xgboost_gridsearch_Nhung.log
+2026-11-20 09:28:04 | INFO | Train: 25,545 dòng, 26 đặc trưng; nhãn t+1 từ 2006-12-23 18:00:00 đến 2009-11-30 23:00:00
+2026-11-20 09:28:04 | INFO | Kỳ kiểm định từng fold (thời điểm nhãn t+1):
+ fold  n_fit  n_val            nhan_dau           nhan_cuoi
+    1   4260   4257 2007-06-22 23:00:00 2007-12-17 12:00:00
+    2   8517   4257 2007-12-17 13:00:00 2008-06-11 21:00:00
+    3  12774   4257 2008-06-11 22:00:00 2008-12-06 09:00:00
+    4  17031   4257 2008-12-06 10:00:00 2009-06-02 00:00:00
+    5  21288   4257 2009-06-02 01:00:00 2009-11-30 23:00:00
+2026-11-20 09:28:04 | INFO | xgboost 3.4.1 | lưới 8 cấu hình: {'model__n_estimators': [100, 200], 'model__max_depth': [3, 6], 'model__learning_rate': [0.05, 0.1]}
+Fitting 5 folds for each of 8 candidates, totalling 40 fits
+[CV 1/5] END model__learning_rate=0.05, model__max_depth=3, model__n_estimators=100; mae: (test=-0.418) r2: (test=0.600) rmse: (test=-0.590) total time=   0.1s
+[CV 2/5] END model__learning_rate=0.05, model__max_depth=3, model__n_estimators=100; mae: (test=-0.435) r2: (test=0.605) rmse: (test=-0.614) total time=   0.1s
+[CV 3/5] END model__learning_rate=0.05, model__max_depth=3, model__n_estimators=100; mae: (test=-0.351) r2: (test=0.644) rmse: (test=-0.505) total time=   0.1s
+[CV 4/5] END model__learning_rate=0.05, model__max_depth=3, model__n_estimators=100; mae: (test=-0.398) r2: (test=0.590) rmse: (test=-0.566) total time=   0.1s
+[CV 5/5] END model__learning_rate=0.05, model__max_depth=3, model__n_estimators=100; mae: (test=-0.336) r2: (test=0.606) rmse: (test=-0.479) total time=   0.1s
+[CV 1/5] END model__learning_rate=0.05, model__max_depth=3, model__n_estimators=200; mae: (test=-0.403) r2: (test=0.614) rmse: (test=-0.580) total time=   0.1s
+[CV 2/5] END model__learning_rate=0.05, model__max_depth=3, model__n_estimators=200; mae: (test=-0.429) r2: (test=0.623) rmse: (test=-0.600) total time=   0.2s
+[CV 3/5] END model__learning_rate=0.05, model__max_depth=3, model__n_estimators=200; mae: (test=-0.336) r2: (test=0.667) rmse: (test=-0.489) total time=   0.2s
+[CV 4/5] END model__learning_rate=0.05, model__max_depth=3, model__n_estimators=200; mae: (test=-0.379) r2: (test=0.620) rmse: (test=-0.545) total time=   0.2s
+[CV 5/5] END model__learning_rate=0.05, model__max_depth=3, model__n_estimators=200; mae: (test=-0.321) r2: (test=0.636) rmse: (test=-0.461) total time=   0.2s
+[CV 1/5] END model__learning_rate=0.05, model__max_depth=6, model__n_estimators=100; mae: (test=-0.396) r2: (test=0.621) rmse: (test=-0.574) total time=   0.2s
+[CV 2/5] END model__learning_rate=0.05, model__max_depth=6, model__n_estimators=100; mae: (test=-0.432) r2: (test=0.618) rmse: (test=-0.604) total time=   0.2s
+[CV 3/5] END model__learning_rate=0.05, model__max_depth=6, model__n_estimators=100; mae: (test=-0.341) r2: (test=0.672) rmse: (test=-0.485) total time=   0.2s
+[CV 4/5] END model__learning_rate=0.05, model__max_depth=6, model__n_estimators=100; mae: (test=-0.367) r2: (test=0.633) rmse: (test=-0.535) total time=   0.2s
+[CV 5/5] END model__learning_rate=0.05, model__max_depth=6, model__n_estimators=100; mae: (test=-0.308) r2: (test=0.656) rmse: (test=-0.448) total time=   0.2s
+[CV 1/5] END model__learning_rate=0.05, model__max_depth=6, model__n_estimators=200; mae: (test=-0.394) r2: (test=0.620) rmse: (test=-0.575) total time=   0.3s
+[CV 2/5] END model__learning_rate=0.05, model__max_depth=6, model__n_estimators=200; mae: (test=-0.445) r2: (test=0.604) rmse: (test=-0.615) total time=   0.4s
+[CV 3/5] END model__learning_rate=0.05, model__max_depth=6, model__n_estimators=200; mae: (test=-0.355) r2: (test=0.661) rmse: (test=-0.493) total time=   0.4s
+[CV 4/5] END model__learning_rate=0.05, model__max_depth=6, model__n_estimators=200; mae: (test=-0.364) r2: (test=0.637) rmse: (test=-0.533) total time=   0.4s
+[CV 5/5] END model__learning_rate=0.05, model__max_depth=6, model__n_estimators=200; mae: (test=-0.306) r2: (test=0.656) rmse: (test=-0.448) total time=   0.5s
+[CV 1/5] END model__learning_rate=0.1, model__max_depth=3, model__n_estimators=100; mae: (test=-0.400) r2: (test=0.616) rmse: (test=-0.578) total time=   0.1s
+[CV 2/5] END model__learning_rate=0.1, model__max_depth=3, model__n_estimators=100; mae: (test=-0.433) r2: (test=0.618) rmse: (test=-0.604) total time=   0.1s
+[CV 3/5] END model__learning_rate=0.1, model__max_depth=3, model__n_estimators=100; mae: (test=-0.335) r2: (test=0.668) rmse: (test=-0.488) total time=   0.1s
+[CV 4/5] END model__learning_rate=0.1, model__max_depth=3, model__n_estimators=100; mae: (test=-0.381) r2: (test=0.617) rmse: (test=-0.547) total time=   0.1s
+[CV 5/5] END model__learning_rate=0.1, model__max_depth=3, model__n_estimators=100; mae: (test=-0.319) r2: (test=0.640) rmse: (test=-0.458) total time=   0.1s
+[CV 1/5] END model__learning_rate=0.1, model__max_depth=3, model__n_estimators=200; mae: (test=-0.392) r2: (test=0.624) rmse: (test=-0.572) total time=   0.1s
+[CV 2/5] END model__learning_rate=0.1, model__max_depth=3, model__n_estimators=200; mae: (test=-0.440) r2: (test=0.615) rmse: (test=-0.606) total time=   0.2s
+[CV 3/5] END model__learning_rate=0.1, model__max_depth=3, model__n_estimators=200; mae: (test=-0.335) r2: (test=0.675) rmse: (test=-0.483) total time=   0.2s
+[CV 4/5] END model__learning_rate=0.1, model__max_depth=3, model__n_estimators=200; mae: (test=-0.370) r2: (test=0.630) rmse: (test=-0.538) total time=   0.2s
+[CV 5/5] END model__learning_rate=0.1, model__max_depth=3, model__n_estimators=200; mae: (test=-0.313) r2: (test=0.649) rmse: (test=-0.452) total time=   0.2s
+[CV 1/5] END model__learning_rate=0.1, model__max_depth=6, model__n_estimators=100; mae: (test=-0.396) r2: (test=0.618) rmse: (test=-0.577) total time=   0.2s
+[CV 2/5] END model__learning_rate=0.1, model__max_depth=6, model__n_estimators=100; mae: (test=-0.442) r2: (test=0.608) rmse: (test=-0.612) total time=   0.2s
+[CV 3/5] END model__learning_rate=0.1, model__max_depth=6, model__n_estimators=100; mae: (test=-0.370) r2: (test=0.640) rmse: (test=-0.508) total time=   0.2s
+[CV 4/5] END model__learning_rate=0.1, model__max_depth=6, model__n_estimators=100; mae: (test=-0.364) r2: (test=0.635) rmse: (test=-0.534) total time=   0.2s
+[CV 5/5] END model__learning_rate=0.1, model__max_depth=6, model__n_estimators=100; mae: (test=-0.308) r2: (test=0.654) rmse: (test=-0.450) total time=   0.2s
+[CV 1/5] END model__learning_rate=0.1, model__max_depth=6, model__n_estimators=200; mae: (test=-0.406) r2: (test=0.610) rmse: (test=-0.583) total time=   0.3s
+[CV 2/5] END model__learning_rate=0.1, model__max_depth=6, model__n_estimators=200; mae: (test=-0.452) r2: (test=0.596) rmse: (test=-0.621) total time=   0.3s
+[CV 3/5] END model__learning_rate=0.1, model__max_depth=6, model__n_estimators=200; mae: (test=-0.389) r2: (test=0.606) rmse: (test=-0.532) total time=   0.4s
+[CV 4/5] END model__learning_rate=0.1, model__max_depth=6, model__n_estimators=200; mae: (test=-0.367) r2: (test=0.630) rmse: (test=-0.537) total time=   0.4s
+[CV 5/5] END model__learning_rate=0.1, model__max_depth=6, model__n_estimators=200; mae: (test=-0.311) r2: (test=0.649) rmse: (test=-0.452) total time=   0.4s
+2026-11-20 09:28:13 | INFO | Xong 8 cấu hình × 5 fold trong 8.7 giây
+2026-11-20 09:28:13 | INFO | 05c | C01 | learning_rate=0.05, max_depth=3, n_estimators=100 | RMSE 0.5509 ± 0.0569 | MAE 0.3877 | R² 0.6091 | fit TB 0.11 giây/fold | hạng 8
+2026-11-20 09:28:13 | INFO | 05c | C02 | learning_rate=0.05, max_depth=3, n_estimators=200 | RMSE 0.5350 ± 0.0592 | MAE 0.3737 | R² 0.6318 | fit TB 0.18 giây/fold | hạng 4
+2026-11-20 09:28:13 | INFO | 05c | C03 | learning_rate=0.05, max_depth=6, n_estimators=100 | RMSE 0.5294 ± 0.0635 | MAE 0.3687 | R² 0.6400 | fit TB 0.21 giây/fold | hạng 1
+2026-11-20 09:28:13 | INFO | 05c | C04 | learning_rate=0.05, max_depth=6, n_estimators=200 | RMSE 0.5328 ± 0.0657 | MAE 0.3727 | R² 0.6356 | fit TB 0.38 giây/fold | hạng 3
+2026-11-20 09:28:13 | INFO | 05c | C05 | learning_rate=0.1, max_depth=3, n_estimators=100 | RMSE 0.5351 ± 0.0610 | MAE 0.3735 | R² 0.6318 | fit TB 0.10 giây/fold | hạng 5
+2026-11-20 09:28:13 | INFO | 05c | C06 | learning_rate=0.1, max_depth=3, n_estimators=200 | RMSE 0.5303 ± 0.0630 | MAE 0.3698 | R² 0.6386 | fit TB 0.18 giây/fold | hạng 2
+2026-11-20 09:28:13 | INFO | 05c | C07 | learning_rate=0.1, max_depth=6, n_estimators=100 | RMSE 0.5360 ± 0.0627 | MAE 0.3758 | R² 0.6310 | fit TB 0.20 giây/fold | hạng 6
+2026-11-20 09:28:13 | INFO | 05c | C08 | learning_rate=0.1, max_depth=6, n_estimators=200 | RMSE 0.5451 ± 0.0633 | MAE 0.3847 | R² 0.6181 | fit TB 0.36 giây/fold | hạng 7
+2026-11-20 09:28:13 | INFO | Cấu hình tốt nhất theo RMSE CV-Train: C03 (learning_rate=0.05, max_depth=6, n_estimators=100) | RMSE 0.5294 ± 0.0635 | MAE 0.3687 | R² 0.6400
+| Hạng | Mã | learning_rate | max_depth | n_estimators | RMSE TB ± độ lệch chuẩn (kW) | MAE (kW) | R² | Fit TB (giây/fold) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | C03 | 0,05 | 6 | 100 | 0,5294 ± 0,0635 | 0,3687 | 0,6400 | 0,21 |
+| 2 | C06 | 0,10 | 3 | 200 | 0,5303 ± 0,0630 | 0,3698 | 0,6386 | 0,18 |
+| 3 | C04 | 0,05 | 6 | 200 | 0,5328 ± 0,0657 | 0,3727 | 0,6356 | 0,38 |
+| 4 | C02 | 0,05 | 3 | 200 | 0,5350 ± 0,0592 | 0,3737 | 0,6318 | 0,18 |
+| 5 | C05 | 0,10 | 3 | 100 | 0,5351 ± 0,0610 | 0,3735 | 0,6318 | 0,10 |
+| 6 | C07 | 0,10 | 6 | 100 | 0,5360 ± 0,0627 | 0,3758 | 0,6310 | 0,20 |
+| 7 | C08 | 0,10 | 6 | 200 | 0,5451 ± 0,0633 | 0,3847 | 0,6181 | 0,36 |
+| 8 | C01 | 0,05 | 3 | 100 | 0,5509 ± 0,0569 | 0,3877 | 0,6091 | 0,11 |
+2026-11-20 09:28:13 | INFO | Đã lưu hình figures/mo_hinh_figures/05c_xgboost_gridsearch_rmse_cau_hinh.png và .svg
+2026-11-20 09:28:13 | INFO | Phiên bản: numpy 2.3.5, pandas 2.3.3, scikit-learn 1.7.2, xgboost 3.4.1
+2026-11-20 09:28:13 | INFO | EXP-013: XGBoost tối ưu | CV-Train | ngày 03/11/2026 | {"model__learning_rate": 0.05, "model__max_depth": 6, "model__n_estimators": 100}; GridSearchCV 8 cau hinh; refit=True; xgboost 3.4.1; base XGBRegressor(random_state=42)
+2026-11-20 09:28:13 | INFO | Cấu hình hạng 1 lần này: {'model__learning_rate': 0.05, 'model__max_depth': 6, 'model__n_estimators': 100} | EXP-013: {'model__learning_rate': 0.05, 'model__max_depth': 6, 'model__n_estimators': 100} | giống nhau
+2026-11-20 09:28:13 | INFO | So C03 với EXP-013 (trung bình 5 fold):
+ma_cau_hinh chi_so      moi       cu  chenh_lech
+        C03   RMSE 0.529373 0.529373         0.0
+        C03    MAE 0.368720 0.368720         0.0
+        C03     R² 0.639970 0.639970         0.0
+2026-11-20 09:28:13 | INFO | So RMSE từng fold của C03 với data/phan_tich_sai_so_data/day6_fold_rmse_cv_train.csv:
+ fold  rmse_moi  rmse_cu   chenh_lech
+    1  0.574468 0.574468 0.000000e+00
+    2  0.603700 0.603700 0.000000e+00
+    3  0.484924 0.484924 5.551115e-17
+    4  0.535455 0.535455 0.000000e+00
+    5  0.448320 0.448320 0.000000e+00
+2026-11-20 09:28:13 | INFO | Số mới khớp số cũ (lệch lớn nhất 5.55e-17)
+2026-11-20 09:28:13 | INFO | Chưa ghi W&B (GHI_WANDB = False)
+2026-11-20 09:28:22 | INFO | 05c | RMSE TB 5 fold Train và Valid từng cấu hình (chạy lại 9.3 giây; Valid khớp GridSearchCV, lệch lớn nhất 0.0e+00):
+              Train   Valid  chenh_valid_train  learning_rate  max_depth  n_estimators  hang_theo_rmse
+ma_cau_hinh                                                                                           
+C03          0.4508  0.5294             0.0786           0.05          6           100               1
+C06          0.5064  0.5303             0.0239           0.10          3           200               2
+C04          0.3918  0.5328             0.1409           0.05          6           200               3
+C02          0.5385  0.5350            -0.0036           0.05          3           200               4
+C05          0.5380  0.5351            -0.0029           0.10          3           100               5
+C07          0.3912  0.5360             0.1447           0.10          6           100               6
+C08          0.3152  0.5451             0.2300           0.10          6           200               7
+C01          0.5710  0.5509            -0.0201           0.05          3           100               8
+2026-11-20 09:28:22 | INFO | 05c | C03 (hạng 1) – Train và Valid từng fold:
+tap    Train   Valid
+fold                
+1     0.3915  0.5745
+2     0.4442  0.6037
+3     0.4730  0.4849
+4     0.4679  0.5355
+5     0.4774  0.4483
+2026-11-20 09:28:22 | INFO | Thư mục lần chạy: thi_nghiem/mo_hinh_thi_nghiem/05c_xgboost_gridsearch_Nhung_261120-0928
