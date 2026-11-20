@@ -74,4 +74,5 @@ Tạo file ngày 14/11/2026; mục 13/11 ghi bù theo lịch sử commit và fil
   - H24: `evidence/git_log/git_log_2026-11-19.txt` (Hân 12 commit thường + 6 merge, Linh 5, Nhung 3; 26 commit).
   - H27: README bản cuối: cài đặt (venv, phiên bản ghim), chạy demo (`python -m streamlit run app/app.py`), kiểm tra chéo, nguồn hỗ trợ, tài liệu tham khảo, mô tả `models/`. Còn chờ tỷ lệ đóng góp (biên bản H8 mục 4), nguồn hỗ trợ của Linh, link video demo (N17).
 - File log: `logs/dac_trung_log/kiem_tra_cheo/2026-11-20_0925_03_features_KT_Han.log`; `logs/mo_hinh_log/kiem_tra_cheo/2026-11-20_09*_KT_Han.log` (6 file).
+- C14: đã tải 7 log `_KT_Han` và `H25_so_sanh_KT_Han.csv` lên Drive (thư mục con `dac_trung`, `mo_hinh`).
 - Ghi chú: script H25 do Claude viết, Hân chạy trên máy mình trong `.venv`. Nguồn hỗ trợ: Claude.
