@@ -1,1 +1,23 @@
 2026-11-19 22:01:26 | INFO | Bắt đầu chạy 05g_nen_lai_mo_hinh_Nhung – người chạy: Nhung – file log: c:\Users\ACER\Documents\GitHub\Nhom11_DuBaoDienNang_GiuaKy\logs\mo_hinh_log\2026-11-19_2201_05g_nen_lai_mo_hinh_Nhung.log
+2026-11-19 22:01:32 | INFO | Phiên bản: numpy 2.3.5, pandas 2.3.3, scikit-learn 1.7.2, joblib 1.6.0
+2026-11-19 22:01:32 | INFO | Dòng Train dùng để kiểm tra dự đoán: 20 dòng, 26 đặc trưng, thời điểm t từ 2006-12-23 17:00:00 đến 2009-11-30 22:00:00
+2026-11-19 22:01:34 | INFO | File cũ: random_forest_default_train.joblib | 55,880,728 byte (53.3 MiB) | nạp 2.4 giây | SHA-256 6ec5857405c1314c86664e50562f25679c982197a4b9a699d4eddacfdceb855e
+2026-11-19 22:01:34 | INFO | Mô hình: RandomForestRegressor, các bước pipeline ['imputer', 'model'], số cây 100
+2026-11-19 22:01:34 | INFO | Dự đoán 5 dòng đầu (file cũ): [3.813784, 3.901948, 4.009706, 3.386576, 3.690481]
+2026-11-19 22:03:19 | INFO | z9: 51,326,928 byte (48.9 MiB) | lưu 102.4 giây | nạp 2.0 giây | dự đoán giống hệt file cũ: True
+2026-11-19 22:04:14 | INFO | lzma3: 40,819,724 byte (38.9 MiB) | lưu 49.1 giây | nạp 6.0 giây | dự đoán giống hệt file cũ: True
+2026-11-19 22:04:14 | INFO | Bảng so sánh cách nén:
+            cach_nen                                     file     byte  giay_luu  giay_nap  du_doan_giong_het   MiB  duoi_50MiB   dat
+compress=3 (file cũ)       random_forest_default_train.joblib 55880728       NaN      2.39               True 53.29       False False
+          compress=9    random_forest_default_train_z9.joblib 51326928    102.36      2.02               True 48.95        True  True
+compress=('lzma', 3) random_forest_default_train_lzma3.joblib 40819724     49.13      6.01               True 38.93        True  True
+2026-11-19 22:04:14 | INFO | TRƯỜNG HỢP A: chọn random_forest_default_train_z9.joblib (compress=9), 48.9 MiB < 50 MiB, nạp 2.0 giây, dự đoán giống hệt -> commit vào models/
+| Cách nén | File | Dung lượng (MiB) | Lưu (giây) | Nạp (giây) | Dự đoán giống hệt | < 50 MiB |
+|---|---|---|---|---|---|---|
+| compress=3 (file cũ) | `random_forest_default_train.joblib` | 53,3 | – | 2,4 | có | không |
+| compress=9 | `random_forest_default_train_z9.joblib` | 48,9 | 102,4 | 2,0 | có | có |
+| compress=('lzma', 3) | `random_forest_default_train_lzma3.joblib` | 38,9 | 49,1 | 6,0 | có | có |
+2026-11-19 22:04:14 | INFO | Đã xoá file tạm của cách không chọn: random_forest_default_train_lzma3.joblib
+2026-11-19 22:04:14 | INFO | Giữ lại: random_forest_default_train_z9.joblib | 51,326,928 byte | SHA-256 1a9bdf2d17b9b00092900897f7426b24499da445ba3ccfdb7a2baea0d3b7d65a | trường hợp A
+2026-11-19 22:04:14 | INFO | File cũ vẫn còn trên máy (git đang bỏ qua theo .gitignore): random_forest_default_train.joblib
+2026-11-19 22:04:14 | INFO | Xong 05g_nen_lai_mo_hinh_Nhung. Không huấn luyện lại, không dùng Test, không ghi experiment_log.xlsx
