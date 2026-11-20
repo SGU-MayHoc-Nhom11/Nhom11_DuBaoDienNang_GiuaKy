@@ -1,0 +1,107 @@
+2026-11-20 09:31:30 | INFO | Bắt đầu chạy 05e_dac_trung_quan_trong_Nhung – người chạy: Nhung – file log: /Users/caongochan/Documents/_kt_H25_Han_0925/logs/mo_hinh_log/2026-11-20_0931_05e_dac_trung_quan_trong_Nhung.log
+2026-11-20 09:31:30 | INFO | 26 đặc trưng, thứ tự theo feature_columns(): ['power_lag_1h', 'power_lag_24h', 'power_lag_168h', 'Global_reactive_power_at_t', 'Voltage_at_t', 'Global_intensity_at_t', 'Sub_metering_1_at_t', 'Sub_metering_2_at_t', 'Sub_metering_3_at_t', 'is_filled', 'ffill_is_missing', 'n_valid_min_at_t', 'power_rolling_mean_3h', 'power_rolling_std_3h', 'power_rolling_mean_24h', 'power_rolling_std_24h', 'power_rolling_mean_168h', 'power_rolling_std_168h', 'hour', 'day_of_week', 'month', 'is_weekend', 'hour_sin', 'hour_cos', 'month_sin', 'month_cos']
+2026-11-20 09:31:30 | INFO | Số đặc trưng mỗi nhóm: {'Lịch': 8, 'Đo tại t': 6, 'Cửa sổ trượt': 6, 'Độ trễ': 3, 'Chất lượng dữ liệu': 3}
+2026-11-20 09:31:31 | INFO | Nạp models/random_forest_default_train_z9.joblib: 48.96 MiB, 0.6 giây; loại impurity; tổng độ quan trọng 1.0000
+2026-11-20 09:31:31 | INFO | Nạp models/random_forest_tuned_train_z9.joblib: 5.08 MiB, 0.1 giây; loại impurity; tổng độ quan trọng 1.0000
+2026-11-20 09:31:31 | INFO | Nạp models/xgboost_best_train_cv.joblib: 0.15 MiB, 0.0 giây; loại gain; tổng độ quan trọng 1.0000
+2026-11-20 09:31:31 | INFO | Thứ hạng đặc trưng (1 = quan trọng nhất), xếp theo mô hình cuối:
+mo_hinh                     RF mặc định  RF tinh chỉnh  XGBoost tối ưu (cuối)
+dac_trung                                                                    
+Global_intensity_at_t                 1              1                      1
+power_lag_1h                          2              2                      2
+hour_cos                              6              6                      3
+hour                                  3              4                      4
+hour_sin                              5              7                      5
+month_cos                            20             20                      6
+Sub_metering_3_at_t                   4              5                      7
+day_of_week                          19             19                      8
+power_rolling_std_168h               17             15                      9
+Sub_metering_1_at_t                  18             18                     10
+power_rolling_mean_168h              14             10                     11
+Sub_metering_2_at_t                   9              8                     12
+power_rolling_mean_3h                 8              3                     13
+power_lag_168h                        7              9                     14
+power_rolling_mean_24h               11             11                     15
+n_valid_min_at_t                     24             26                     16
+power_rolling_std_24h                16             16                     17
+Voltage_at_t                         13             17                     18
+power_rolling_std_3h                 12             14                     19
+month_sin                            22             23                     20
+Global_reactive_power_at_t           10             12                     21
+month                                21             21                     22
+power_lag_24h                        15             13                     23
+is_filled                            25             24                     24
+ffill_is_missing                     26             25                     25
+is_weekend                           23             22                     26
+2026-11-20 09:31:31 | INFO | RF mặc định – top 10:
+ hang                  dac_trung         nhom  importance
+    1      Global_intensity_at_t     Đo tại t      0.4720
+    2               power_lag_1h       Độ trễ      0.0888
+    3                       hour         Lịch      0.0382
+    4        Sub_metering_3_at_t     Đo tại t      0.0347
+    5                   hour_sin         Lịch      0.0286
+    6                   hour_cos         Lịch      0.0277
+    7             power_lag_168h       Độ trễ      0.0264
+    8      power_rolling_mean_3h Cửa sổ trượt      0.0262
+    9        Sub_metering_2_at_t     Đo tại t      0.0257
+   10 Global_reactive_power_at_t     Đo tại t      0.0241
+2026-11-20 09:31:31 | INFO | RF tinh chỉnh – top 10:
+ hang               dac_trung         nhom  importance
+    1   Global_intensity_at_t     Đo tại t      0.4046
+    2            power_lag_1h       Độ trễ      0.2041
+    3   power_rolling_mean_3h Cửa sổ trượt      0.0651
+    4                    hour         Lịch      0.0442
+    5     Sub_metering_3_at_t     Đo tại t      0.0400
+    6                hour_cos         Lịch      0.0364
+    7                hour_sin         Lịch      0.0324
+    8     Sub_metering_2_at_t     Đo tại t      0.0169
+    9          power_lag_168h       Độ trễ      0.0151
+   10 power_rolling_mean_168h Cửa sổ trượt      0.0149
+2026-11-20 09:31:31 | INFO | XGBoost tối ưu (cuối) – top 10:
+ hang              dac_trung         nhom  importance
+    1  Global_intensity_at_t     Đo tại t      0.5992
+    2           power_lag_1h       Độ trễ      0.0869
+    3               hour_cos         Lịch      0.0472
+    4                   hour         Lịch      0.0367
+    5               hour_sin         Lịch      0.0320
+    6              month_cos         Lịch      0.0218
+    7    Sub_metering_3_at_t     Đo tại t      0.0178
+    8            day_of_week         Lịch      0.0162
+    9 power_rolling_std_168h Cửa sổ trượt      0.0138
+   10    Sub_metering_1_at_t     Đo tại t      0.0138
+2026-11-20 09:31:31 | INFO | Khớp bảng cũ của script day5 (52 dòng, lệch lớn nhất 1.0e-16): file z9 giữ nguyên mô hình
+2026-11-20 09:31:31 | INFO | Tương quan Spearman của độ quan trọng giữa các mô hình:
+mo_hinh                RF mặc định  RF tinh chỉnh  XGBoost tối ưu (cuối)
+mo_hinh                                                                 
+RF mặc định                   1.00          0.970                  0.690
+RF tinh chỉnh                 0.97          1.000                  0.692
+XGBoost tối ưu (cuối)         0.69          0.692                  1.000
+2026-11-20 09:31:31 | INFO | Tỷ trọng độ quan trọng theo nhóm đặc trưng:
+mo_hinh             RF mặc định  RF tinh chỉnh  XGBoost tối ưu (cuối)
+nhom                                                                 
+Đo tại t                 0.5932         0.4959                 0.6576
+Lịch                     0.1308         0.1392                 0.1677
+Độ trễ                   0.1379         0.2323                 0.1034
+Cửa sổ trượt             0.1379         0.1327                 0.0627
+Chất lượng dữ liệu       0.0002         0.0000                 0.0086
+2026-11-20 09:31:31 | INFO | Đã lưu hình figures/mo_hinh_figures/05e_dac_trung_quan_trong_3_mo_hinh.png, 05e_dac_trung_quan_trong_theo_nhom.png (và .svg)
+2026-11-20 09:31:31 | INFO | Đọc hệ số từ thi_nghiem/baseline_thi_nghiem/04c_linear_regression_Linh_261117-2142/he_so_linear_regression.csv (26 đặc trưng)
+2026-11-20 09:31:31 | INFO | So với bảng hệ số cũ của script day5: lệch lớn nhất 1.45e-14
+2026-11-20 09:31:32 | INFO | 15 hệ số lớn nhất:
+                 dac_trung         nhom  he_so_sau_chuan_hoa
+              power_lag_1h       Độ trễ               0.5630
+     Global_intensity_at_t     Đo tại t               0.3545
+       Sub_metering_3_at_t     Đo tại t              -0.1655
+     power_rolling_mean_3h Cửa sổ trượt              -0.1628
+       Sub_metering_2_at_t     Đo tại t              -0.1365
+       Sub_metering_1_at_t     Đo tại t              -0.1241
+                  hour_cos         Lịch              -0.1030
+   power_rolling_mean_168h Cửa sổ trượt               0.0580
+Global_reactive_power_at_t     Đo tại t               0.0574
+     power_rolling_std_24h Cửa sổ trượt               0.0529
+                 month_cos         Lịch               0.0493
+                      hour         Lịch               0.0344
+              Voltage_at_t     Đo tại t              -0.0317
+            power_lag_168h       Độ trễ               0.0298
+                is_weekend         Lịch               0.0254
+2026-11-20 09:31:32 | INFO | Thư mục lần chạy: thi_nghiem/mo_hinh_thi_nghiem/05e_dac_trung_quan_trong_Nhung_261120-0931

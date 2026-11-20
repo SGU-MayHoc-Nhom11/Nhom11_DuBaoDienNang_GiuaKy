@@ -1,0 +1,16 @@
+2026-11-20 10:03:12 | INFO | Bắt đầu chạy 04_naive_t1_Linh – người chạy: Linh – file log: c:\Users\ACER\Documents\GitHub\Nhom11_DuBaoDienNang_GiuaKy\logs\baseline_log\2026-11-20_1003_04_naive_t1_Linh.log
+ fold     model  n_fit  n_val   RMSE    MAE     R2  fit_predict_seconds
+    1 Naive t-1   4260   4257 0.7246 0.4616 0.3975             0.002118
+    2 Naive t-1   8517   4257 0.7572 0.5007 0.3995             0.001726
+    3 Naive t-1  12774   4257 0.6271 0.3836 0.4513             0.001676
+    4 Naive t-1  17031   4257 0.7068 0.4720 0.3599             0.001832
+    5 Naive t-1  21288   4257 0.6050 0.3903 0.3727             0.001838
+    model  n_train  n_features   RMSE    MAE     R2  std_RMSE                                               file_log         scope
+Naive t-1    25545          26 0.6841 0.4416 0.3962  0.065202 logs\baseline_log\2026-11-20_1003_04_naive_t1_Linh.log CV-Train only
+     ID metric  historical  rerun  delta
+EXP-001   RMSE      0.6841 0.6841    0.0
+EXP-001    MAE      0.4416 0.4416    0.0
+EXP-001     R2      0.3962 0.3962    0.0
+Thu muc lan chay: thi_nghiem\baseline_thi_nghiem\04a_naive_t1_Linh_261120-1003
+RMSE trung bình 5 fold = 0.6841 kW, độ lệch chuẩn = 0.0652 kW.
+2026-11-20 10:03:14 | INFO | RMSE trung bình 5 fold = 0.6841 kW, độ lệch chuẩn = 0.0652 kW.

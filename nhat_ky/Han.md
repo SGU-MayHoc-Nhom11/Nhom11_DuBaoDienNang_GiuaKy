@@ -60,3 +60,19 @@ Tạo file ngày 14/11/2026; mục 13/11 ghi bù theo lịch sử commit và fil
 - File log: `logs/tong_hop_log/2026-11-19_1944_99_tong_hop_Han.log` (lần đầu tự kiểm cả chính notebook 99), `2026-11-19_1946_…` (trước khi kéo main), `2026-11-19_2033_99_tong_hop_Han.log` (bản chính); `logs/tien_xu_ly_log/2026-11-19_1946_01_cleaning.log`; `logs/eda_log/2026-11-19_1936_02_E0.4-E0.8_doi_chieu_Han.log`.
 - Ghi chú: các lần chạy ngày 19/11 do Claude chạy hộ (01_cleaning, 99 trên máy ảo Linux của app Claude trong máy Hân; đối chiếu E0.4–E0.8 trên môi trường cloud), không có Jupyter nên chạy lần lượt từng ô bằng script. Nguồn hỗ trợ: Claude.
 - Chưa làm được: H20 (tab CuoiKy trong Sheet), H21 (xuất sổ thí nghiệm .xlsx, ảnh GitHub Contributors) cần Hân mở Google Sheet và GitHub; H23 chờ N16; H24 cuối ngày sau khi gộp PR.
+
+## 20/11/2026 (ngày 4 phân công CK – kiểm tra chéo, README, hạn nội bộ)
+- Làm:
+  - H25 kiểm tra chéo phần Nhung: `src/tong_hop_src/kiem_tra_cheo_H25_Han.py` lấy `origin/main` (`c422d36`) ra một worktree riêng, chạy lại `03_features`, `05a`–`05e`, `05_models` trên máy Hân (cùng phiên bản numpy 2.3.5, pandas 2.3.3, scikit-learn 1.7.2 với `config.json` của Nhung), xong xoá worktree, repo chính không đổi. Kết quả `logs/mo_hinh_log/kiem_tra_cheo/H25_so_sanh_KT_Han.csv`:
+    - 7/7 notebook chạy không lỗi (khoảng 6 phút).
+    - 05b, 05c: RMSE Train, Valid trùng hoàn toàn (Valid 0,5814; 0,5294 khớp EXP-012, EXP-013).
+    - 05a: Valid 0,557298 → 0,557589 (lệch 0,0003 kW); 05d: Valid 0,536984 → 0,537006 (lệch 0,00003 kW). Lệch ở chữ số thứ 4 trở đi, không đổi thứ hạng mô hình.
+    - 05e: độ quan trọng lệch tối đa 0,0006, do 05d chạy trước đã lưu đè `random_forest_tuned_train_z9.joblib` trong worktree.
+    - `logs/experiment_log.xlsx`, `xgboost_best_train_cv.joblib`, RF mặc định không đổi → không chấm lại Test.
+    - `features.csv` khác MD5 (`b5151eb1…` → `6dbc211e…`) nhưng số dòng, số cột, tập Train/Test (25.545 / 8.272), leakage PASSED đều giống; file trong repo không phải CRLF nên không do xuống dòng; có thể khác ở cách ghi số thực giữa hai máy. Không commit file mới.
+  - Góp ý cho Nhung: ô log trong 03, 05a–05e ghi cứng "người chạy: Nhung", log kiểm tra chéo cũng ra tên Nhung; nên lấy từ `git config user.name` như `05_models`.
+  - H24: `evidence/git_log/git_log_2026-11-19.txt` (Hân 12 commit thường + 6 merge, Linh 5, Nhung 3; 26 commit).
+  - H27: README bản cuối: cài đặt (venv, phiên bản ghim), chạy demo (`python -m streamlit run app/app.py`), kiểm tra chéo, nguồn hỗ trợ, tài liệu tham khảo, mô tả `models/`. Còn chờ tỷ lệ đóng góp (biên bản H8 mục 4), nguồn hỗ trợ của Linh, link video demo (N17).
+- File log: `logs/dac_trung_log/kiem_tra_cheo/2026-11-20_0925_03_features_KT_Han.log`; `logs/mo_hinh_log/kiem_tra_cheo/2026-11-20_09*_KT_Han.log` (6 file).
+- C14: đã tải 7 log `_KT_Han` và `H25_so_sanh_KT_Han.csv` lên Drive (thư mục con `dac_trung`, `mo_hinh`).
+- Ghi chú: script H25 do Claude viết, Hân chạy trên máy mình trong `.venv`. Nguồn hỗ trợ: Claude.
