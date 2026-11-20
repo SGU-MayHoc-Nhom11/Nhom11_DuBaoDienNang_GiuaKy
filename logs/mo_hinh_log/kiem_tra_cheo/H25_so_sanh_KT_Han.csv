@@ -1,0 +1,13 @@
+﻿notebook,mo_ta,so_o_code,loi,phut_chay,log_KT,thu_muc_lan_chay_moi,RMSE Train TB (gốc),RMSE Train TB (KT),RMSE Valid TB (gốc),RMSE Valid TB (KT),lech_lon_nhat
+03_features,03 tạo đặc trưng,6.0,,0.0,logs/dac_trung_log/kiem_tra_cheo/2026-11-20_0925_03_features_KT_Han.log,,,,,,
+05a_random_forest_mac_dinh_Nhung,05a RF mặc định,7.0,,2.4,logs/mo_hinh_log/kiem_tra_cheo/2026-11-20_0925_05a_random_forest_mac_dinh_Nhung_KT_Han.log,05a_random_forest_mac_dinh_Nhung_261120-0928,0.214628,0.214624,0.557298,0.557589,0.00029125
+05b_xgboost_mac_dinh_Nhung,05b XGBoost mặc định,7.0,,0.0,logs/mo_hinh_log/kiem_tra_cheo/2026-11-20_0928_05b_xgboost_mac_dinh_Nhung_KT_Han.log,05b_xgboost_mac_dinh_Nhung_261120-0928,0.262758,0.262758,0.581444,0.581444,0.0
+05c_xgboost_gridsearch_Nhung,05c XGBoost lưới 8 cấu hình,7.0,,0.3,logs/mo_hinh_log/kiem_tra_cheo/2026-11-20_0928_05c_xgboost_gridsearch_Nhung_KT_Han.log,05c_xgboost_gridsearch_Nhung_261120-0928,0.450806,0.450806,0.529373,0.529373,0.0
+05d_random_forest_tinh_chinh_Nhung,05d RF tinh chỉnh,10.0,,3.1,logs/mo_hinh_log/kiem_tra_cheo/2026-11-20_0928_05d_random_forest_tinh_chinh_Nhung_KT_Han.log,05d_random_forest_tinh_chinh_Nhung_261120-0931,0.411904,0.411878,0.536984,0.537006,2.601e-05
+05e_dac_trung_quan_trong_Nhung,05e đặc trưng quan trọng,7.0,,0.0,logs/mo_hinh_log/kiem_tra_cheo/2026-11-20_0931_05e_dac_trung_quan_trong_Nhung_KT_Han.log,05e_dac_trung_quan_trong_Nhung_261120-0931,,,,,0.0006059
+05_models,05_models bảng tổng hợp,4.0,,0.0,logs/mo_hinh_log/kiem_tra_cheo/2026-11-20_0931_05_models_KT_Han.log,,,,,,
+(file),data/processed/features.csv,,,,md5 trước b5151eb1cb / sau 6dbc211e6c,,,,,,1.0
+(file),logs/experiment_log.xlsx,,,,md5 trước 0837dfbd9c / sau 0837dfbd9c,,,,,,0.0
+(file),models/xgboost_best_train_cv.joblib,,,,md5 trước 27da7d1b35 / sau 27da7d1b35,,,,,,0.0
+(file),models/random_forest_tuned_train_z9.joblib,,,,md5 trước d80c0ba9d6 / sau db3f8eebb9,,,,,,1.0
+(file),models/random_forest_default_train_z9.joblib,,,,md5 trước 26ac168878 / sau 26ac168878,,,,,,0.0

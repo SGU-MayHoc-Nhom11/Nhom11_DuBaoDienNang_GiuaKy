@@ -1,0 +1,11 @@
+﻿noi_dung,so_cua_Nhung,so_cua_Linh_chay_lai,lech,ket_luan
+"RMSE CV-Train cấu hình tốt nhất (max_depth=12, min_samples_leaf=5, max_features=0.5)",0.536984 (EXP-023),0.5370 (log chạy lại),0.0000,Khớp
+"24 cấu hình GridSearchCV: rmse_cv_tb, rmse_cv_std, rmse_train_tb, mae_cv_tb, r2_cv_tb (bang_cau_hinh.csv, so từng cấu hình)",24 dòng,24 dòng,lệch lớn nhất 0.0,Khớp 100%
+"Train và Valid từng fold của cấu hình tốt nhất (ket_qua_tung_fold.csv, 10 dòng)",10 dòng,10 dòng,lệch lớn nhất 0.0,Khớp 100%
+Cấu hình mặc định trong lưới (CV RMSE) so với EXP-011,0.5573,0.5573,0.0000,Khớp
+RMSE Train RF tinh chỉnh (EXP-024),0.4144,0.4144,0.0000,Khớp (đọc lại từ sổ)
+RMSE Test RF tinh chỉnh (EXP-025),0.4781,0.4781,0.0000,Khớp; KHÔNG chấm Test lại (ô chặn in 'KHÔNG chấm lại')
+SHA-256 random_forest_tuned_train_z9.joblib (5.08 MiB),3f14e1cedcf4690b45ae4448aebe02a13ae81346a06b6b580aa62a06bae40787,3f14e1cedcf4690b45ae4448aebe02a13ae81346a06b6b580aa62a06bae40787,giống,Khớp
+Thời gian GridSearchCV (s),675.8 (máy Nhung),281.2 (máy Linh),khác máy,Không so sánh số
+Dòng mới trong logs/experiment_log.xlsx sau khi chạy lại,—,0 dòng (EXP-023/024/025 giữ nguyên),—,Đúng: chặn trùng hoạt động
+"Ô chạy liên tục từ 1, không ô lỗi",ec 1–10,ec 1–10,—,Đạt

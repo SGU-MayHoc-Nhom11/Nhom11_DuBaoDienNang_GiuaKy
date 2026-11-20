@@ -1,0 +1,38 @@
+{
+  "ma": "06",
+  "ten": "phan_tich_sai_so_Linh",
+  "buoc": "phan_tich_sai_so",
+  "nguoi_chay": "Linh",
+  "thoi_diem": "2026-11-18T16:46:24",
+  "tham_so": {
+    "mo_hinh": [
+      "Naive t-1",
+      "Naive t-24",
+      "Linear Regression",
+      "Random Forest mặc định",
+      "Random Forest tinh chỉnh",
+      "XGBoost tối ưu"
+    ],
+    "mo_hinh_cuoi": "XGBoost tối ưu",
+    "che_do": "CV-Train out-of-fold",
+    "RUN_TEST": false
+  },
+  "seed": 42,
+  "cach_chia": "TimeSeriesSplit 5 fold trong Train (src/split.py get_cv); Test không dùng",
+  "bo_dac_trung": "26 đặc trưng (data/processed/features.csv)",
+  "phien_ban_thu_vien": {
+    "python": "3.12.5",
+    "numpy": "2.3.4",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.7.2",
+    "xgboost": "3.4.1",
+    "matplotlib": "3.10.7",
+    "scipy": "1.16.2",
+    "joblib": "1.6.0",
+    "openpyxl": "3.1.5",
+    "wandb": "0.31.0"
+  },
+  "ma_commit": "25be22c",
+  "duong_dan_log": "logs/phan_tich_sai_so_log/2026-11-18_1642_06_phan_tich_sai_so.log",
+  "co_ket_qua_fold": true
+}

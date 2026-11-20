@@ -29,3 +29,50 @@ Tạo file ngày 14/11/2026; mục 13/11 ghi bù theo lịch sử commit và fil
   - Commit lại các hình `figures/02_*.svg` sinh lại khi chạy lại E0.4–E0.8 (commit `994b05d`).
 - Output: 8 run EDA + 21 run EXP trên W&B; bản gộp EDA chạy hết, không ô nào lỗi.
 - File log: `logs/2026-11-14_0002/0006/0007_07_nhap_wandb_experiment_log_Han.log`; `logs/eda_log/2026-11-14_0000…0002_*` (lần chạy có W&B); `logs/eda_log/2026-11-14_0141_00_EDA_tong_hop_Han.log`.
+
+## 17/11/2026 (ngày 1 phân công CK – xong code)
+- Làm:
+  - H6 gom thư mục theo mục 8 của phân công CK: `notebooks/`, `logs/`, `data/`, `figures/`, `thi_nghiem/` đặt đuôi theo bước; script riêng vào `src/<bước>_src/`; sửa đường dẫn, không chạy lại, không đổi output (commit `36a1782`, `c3bfb65`, `42fb044`, `2f90eca`, `ff127de`).
+  - H7 README: bảng thành viên có GitHub cá nhân, link Drive kết quả, Google Slides hình chung, GitHub Issues (commit `09313d0`, `cda2a38`, `fa6458e`, `6e68664`).
+  - Bỏ bảng nguồn số liệu tự sinh 544 dòng để Linh điền lại tay vào sổ (commit `7b4d827`).
+  - N7: trả `00_EDA_tong_hop_Han`, `01_cleaning` về bản của Hân, log kiểm tra chéo của Nhung chuyển vào `kiem_tra_cheo/` (commit `ed39aad`).
+  - H8 biên bản họp 17/11 bản nháp (commit `bd7117c`); H5 ô log `05_models` lấy tên từ `git config` (commit `42c54d8`).
+  - H9 kiểm tra chéo 04a–04c của Linh trên máy Hân, log `_KT_Han`, bảng so từng fold (commit `9e3d99f`).
+  - H10 git log ngày 17/11, đếm commit từng người (commit `aec7b93`, sửa `229e53e`).
+- File log: `logs/baseline_log/kiem_tra_cheo/2026-11-17_2329_*_KT_Han.log`; `evidence/git_log/git_log_2026-11-17.txt`.
+
+## 18/11/2026 (ngày 2 phân công CK – viết phần mình)
+- Làm:
+  - H8 biên bản mục 3 (mô hình cuối XGBoost tối ưu theo RMSE CV-Train), quy ước C14; H5 `05_models` có EXP-023–025; N4 nhập EXP-023–025 (05d của Nhung) lên W&B thay Nhung (commit `22f862d`, `6bc970f`, `82f0b71`).
+  - H11, H12: `08a_kmeans_ho_so_ngay_Han.ipynb` gom cụm hồ sơ 24 giờ của 1.068 ngày Train đủ 24 giờ, chọn k = 2 theo Silhouette (0,2348), PCA để vẽ, mô tả cụm; ghi run W&B `rxiz5mkb` (commit `1c69ae2`, `3bfa394`).
+  - H13, H14, H15, C12: nháp báo cáo mục 1.1, 2.7, 3.1–3.4, 4.1–4.3, tải về `report/nhap/Han_2026-11-18.docx` (commit `8adc5e3`).
+- Output: `thi_nghiem/gom_cum_thi_nghiem/08a_kmeans_ho_so_ngay_Han_261118-1218/`; `figures/gom_cum_figures/08a_*`; `logs/gom_cum_log/wandb_links_08a_Han.csv`.
+- File log: `logs/gom_cum_log/2026-11-18_1218_08a_kmeans_ho_so_ngay_Han.log`; `logs/mo_hinh_log/2026-11-18_1200_05_models.log`, `2026-11-18_1205_05_models.log`.
+- C4: PR nhánh Han vào main là PR #112, Nhung gộp lúc 21:49 (c1d5694). H17 git log 18/11 xuất bù ngày 19/11.
+
+## 19/11/2026 (ngày 3 phân công CK – gộp, slide, poster, demo)
+- Làm:
+  - H17 (tồn ngày 18): xuất bù `evidence/git_log/git_log_2026-11-18.txt` theo giờ Việt Nam, đếm commit từng người (Hân 9, Nhung 11, Linh 4; bản xuất lúc 19:41 thiếu commit của Linh, Nhung vì máy chưa fetch, đã xuất lại lúc 20:34); ghi nhật ký 17/11, 18/11 vào file này.
+  - H19: `notebooks/tong_hop_notebooks/99_tong_hop_Han.ipynb` chỉ đọc `experiment_log.xlsx`, `thi_nghiem/`, notebook và log. Ra `tong_ket_mo_hinh/bang_tong_hop_CK.csv` (7 mô hình × CV-Train/Train/Test), `data/tong_hop_data/99_doi_chieu_thi_nghiem.csv` (7/7 thư mục lần chạy khớp log, 05a–05c dùng lần chạy N23), `data/tong_hop_data/99_kiem_tra_log_notebook.csv` (22/25 notebook đạt; 3 notebook có ô chưa chạy: `04_linear_regression_Linh`, `04_naive_t24_Linh`, `05g_nen_lai_mo_hinh_Nhung`); thêm phần 05e; thư mục lần chạy 06 (L11) chưa có trong repo. Chạy lại lúc 20:33 sau khi kéo main `cdf6a2b`.
+  - H18: PowerPoint tổng hợp hình, bảng 44 trang (33 hình, 5 bảng), mỗi trang ghi file nguồn (961b65f); Hân sửa và đổi tên thành `slides/Tong_Hop_Hinh&Bang_Han.pptx` (244b169, cdf6a2b). Chưa có hình 05e (N8) và demo (N16).
+  - H22 (một phần): README thêm 05d, 08a, 99, EXP-023 → 025, mô hình cuối, thứ tự chạy mới. Còn chờ N16 (cách chạy demo), L16 (bảng thành viên %), L18 (tài liệu tham khảo).
+  - Bổ sung phân công giữa kỳ Ngày 2: `01_cleaning` lấy tên người chạy từ `git config`, bảng kiểm soát chất lượng tách 2 kiểu ghi thiếu (6 cột `?`, `Sub_metering_3` để trống) và thêm min/max, lưu thêm `.svg`; chạy lại, `hourly_clean.csv` không đổi (sha256 `89deffb7…a0e`). Đối chiếu E0.4–E0.8: 10/10 bảng `data/eda_data/` giống từng byte.
+- File log: `logs/tong_hop_log/2026-11-19_1944_99_tong_hop_Han.log` (lần đầu tự kiểm cả chính notebook 99), `2026-11-19_1946_…` (trước khi kéo main), `2026-11-19_2033_99_tong_hop_Han.log` (bản chính); `logs/tien_xu_ly_log/2026-11-19_1946_01_cleaning.log`; `logs/eda_log/2026-11-19_1936_02_E0.4-E0.8_doi_chieu_Han.log`.
+- Ghi chú: các lần chạy ngày 19/11 do Claude chạy hộ (01_cleaning, 99 trên máy ảo Linux của app Claude trong máy Hân; đối chiếu E0.4–E0.8 trên môi trường cloud), không có Jupyter nên chạy lần lượt từng ô bằng script. Nguồn hỗ trợ: Claude.
+- Chưa làm được: H20 (tab CuoiKy trong Sheet), H21 (xuất sổ thí nghiệm .xlsx, ảnh GitHub Contributors) cần Hân mở Google Sheet và GitHub; H23 chờ N16; H24 cuối ngày sau khi gộp PR.
+
+## 20/11/2026 (ngày 4 phân công CK – kiểm tra chéo, README, hạn nội bộ)
+- Làm:
+  - H25 kiểm tra chéo phần Nhung: `src/tong_hop_src/kiem_tra_cheo_H25_Han.py` lấy `origin/main` (`c422d36`) ra một worktree riêng, chạy lại `03_features`, `05a`–`05e`, `05_models` trên máy Hân (cùng phiên bản numpy 2.3.5, pandas 2.3.3, scikit-learn 1.7.2 với `config.json` của Nhung), xong xoá worktree, repo chính không đổi. Kết quả `logs/mo_hinh_log/kiem_tra_cheo/H25_so_sanh_KT_Han.csv`:
+    - 7/7 notebook chạy không lỗi (khoảng 6 phút).
+    - 05b, 05c: RMSE Train, Valid trùng hoàn toàn (Valid 0,5814; 0,5294 khớp EXP-012, EXP-013).
+    - 05a: Valid 0,557298 → 0,557589 (lệch 0,0003 kW); 05d: Valid 0,536984 → 0,537006 (lệch 0,00003 kW). Lệch ở chữ số thứ 4 trở đi, không đổi thứ hạng mô hình.
+    - 05e: độ quan trọng lệch tối đa 0,0006, do 05d chạy trước đã lưu đè `random_forest_tuned_train_z9.joblib` trong worktree.
+    - `logs/experiment_log.xlsx`, `xgboost_best_train_cv.joblib`, RF mặc định không đổi → không chấm lại Test.
+    - `features.csv` khác MD5 (`b5151eb1…` → `6dbc211e…`) nhưng số dòng, số cột, tập Train/Test (25.545 / 8.272), leakage PASSED đều giống; file trong repo không phải CRLF nên không do xuống dòng; có thể khác ở cách ghi số thực giữa hai máy. Không commit file mới.
+  - Góp ý cho Nhung: ô log trong 03, 05a–05e ghi cứng "người chạy: Nhung", log kiểm tra chéo cũng ra tên Nhung; nên lấy từ `git config user.name` như `05_models`.
+  - H24: `evidence/git_log/git_log_2026-11-19.txt` (Hân 12 commit thường + 6 merge, Linh 5, Nhung 3; 26 commit).
+  - H27: README bản cuối: cài đặt (venv, phiên bản ghim), chạy demo (`python -m streamlit run app/app.py`), kiểm tra chéo, nguồn hỗ trợ, tài liệu tham khảo, mô tả `models/`. Còn chờ tỷ lệ đóng góp (biên bản H8 mục 4), nguồn hỗ trợ của Linh, link video demo (N17).
+- File log: `logs/dac_trung_log/kiem_tra_cheo/2026-11-20_0925_03_features_KT_Han.log`; `logs/mo_hinh_log/kiem_tra_cheo/2026-11-20_09*_KT_Han.log` (6 file).
+- C14: đã tải 7 log `_KT_Han` và `H25_so_sanh_KT_Han.csv` lên Drive (thư mục con `dac_trung`, `mo_hinh`).
+- Ghi chú: script H25 do Claude viết, Hân chạy trên máy mình trong `.venv`. Nguồn hỗ trợ: Claude.
