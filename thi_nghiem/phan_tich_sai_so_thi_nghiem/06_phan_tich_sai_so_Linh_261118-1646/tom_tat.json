@@ -1,0 +1,54 @@
+{
+  "Valid": {
+    "Naive t-1": {
+      "RMSE_gop_OOF": 0.6867,
+      "MAE_gop_OOF": 0.4417,
+      "R2_gop_OOF": 0.4107,
+      "RMSE_tb_5_fold": 0.68414,
+      "RMSE_std_5_fold": 0.06520151838722776,
+      "doi_chieu": "EXP-001"
+    },
+    "Naive t-24": {
+      "RMSE_gop_OOF": 0.9465,
+      "MAE_gop_OOF": 0.6296,
+      "R2_gop_OOF": -0.1197,
+      "RMSE_tb_5_fold": 0.94144,
+      "RMSE_std_5_fold": 0.10960165600938698,
+      "doi_chieu": "EXP-003"
+    },
+    "Linear Regression": {
+      "RMSE_gop_OOF": 0.5954,
+      "MAE_gop_OOF": 0.4203,
+      "R2_gop_OOF": 0.5569,
+      "RMSE_tb_5_fold": 0.59334,
+      "RMSE_std_5_fold": 0.05580611973610065,
+      "doi_chieu": "EXP-005"
+    },
+    "Random Forest mặc định": {
+      "RMSE_gop_OOF": 0.5595,
+      "MAE_gop_OOF": 0.3946,
+      "R2_gop_OOF": 0.6088,
+      "RMSE_tb_5_fold": 0.5572999999999999,
+      "RMSE_std_5_fold": 0.05556991092308858,
+      "doi_chieu": "EXP-011"
+    },
+    "Random Forest tinh chỉnh": {
+      "RMSE_gop_OOF": 0.5396,
+      "MAE_gop_OOF": 0.3729,
+      "R2_gop_OOF": 0.6361,
+      "RMSE_tb_5_fold": 0.537,
+      "RMSE_std_5_fold": 0.059653248025568574,
+      "doi_chieu": "EXP-023"
+    },
+    "XGBoost tối ưu": {
+      "RMSE_gop_OOF": 0.5324,
+      "MAE_gop_OOF": 0.3687,
+      "R2_gop_OOF": 0.6457,
+      "RMSE_tb_5_fold": 0.52938,
+      "RMSE_std_5_fold": 0.06353968838450501,
+      "doi_chieu": "EXP-013"
+    }
+  },
+  "mo_hinh_cuoi": "XGBoost tối ưu",
+  "ghi_chu": "Dự báo OOF trong Train; không chấm Test; cấu hình lấy bằng clone() pipeline đã lưu"
+}
