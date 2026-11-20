@@ -1,0 +1,78 @@
+2026-11-20 09:25:35 | INFO | Bắt đầu chạy 05a_random_forest_mac_dinh_Nhung – người chạy: Nhung – file log: /Users/caongochan/Documents/_kt_H25_Han_0925/logs/mo_hinh_log/2026-11-20_0925_05a_random_forest_mac_dinh_Nhung.log
+2026-11-20 09:25:37 | INFO | Train: 25,545 dòng, 26 đặc trưng; nhãn t+1 từ 2006-12-23 18:00:00 đến 2009-11-30 23:00:00
+2026-11-20 09:25:37 | INFO | Kỳ kiểm định từng fold (thời điểm nhãn t+1):
+ fold  n_fit  n_val            nhan_dau           nhan_cuoi
+    1   4260   4257 2007-06-22 23:00:00 2007-12-17 12:00:00
+    2   8517   4257 2007-12-17 13:00:00 2008-06-11 21:00:00
+    3  12774   4257 2008-06-11 22:00:00 2008-12-06 09:00:00
+    4  17031   4257 2008-12-06 10:00:00 2009-06-02 00:00:00
+    5  21288   4257 2009-06-02 01:00:00 2009-11-30 23:00:00
+2026-11-20 09:25:37 | INFO | 05a | Random Forest mặc định | pipeline: Pipeline(steps=[('imputer',
+                 SimpleImputer(keep_empty_features=True, strategy='median')),
+                ('model', RandomForestRegressor(random_state=42))])
+2026-11-20 09:25:37 | INFO | Tham số mô hình: {'bootstrap': True, 'ccp_alpha': 0.0, 'criterion': 'squared_error', 'max_depth': None, 'max_features': 1.0, 'max_leaf_nodes': None, 'max_samples': None, 'min_impurity_decrease': 0.0, 'min_samples_leaf': 1, 'min_samples_split': 2, 'min_weight_fraction_leaf': 0.0, 'monotonic_cst': None, 'n_estimators': 100, 'n_jobs': None, 'oob_score': False, 'random_state': 42, 'verbose': 0, 'warm_start': False}
+2026-11-20 09:26:49 | INFO | 05a | fold 1/5 | RMSE 0.6013 | MAE 0.4213 | R² 0.5852 | fit 4.0 giây
+2026-11-20 09:26:49 | INFO | 05a | fold 2/5 | RMSE 0.6082 | MAE 0.4297 | R² 0.6127 | fit 8.6 giây
+2026-11-20 09:26:49 | INFO | 05a | fold 3/5 | RMSE 0.5587 | MAE 0.4144 | R² 0.5645 | fit 15.6 giây
+2026-11-20 09:26:49 | INFO | 05a | fold 4/5 | RMSE 0.5511 | MAE 0.3787 | R² 0.6108 | fit 18.5 giây
+2026-11-20 09:26:49 | INFO | 05a | fold 5/5 | RMSE 0.4686 | MAE 0.3279 | R² 0.6236 | fit 24.1 giây
+2026-11-20 09:26:49 | INFO | 05a | Random Forest mặc định | CV-Train 5 fold: RMSE 0.5576 ± 0.0557, MAE 0.3944, R² 0.5994, tổng thời gian 71.1 giây
+2026-11-20 09:26:49 | INFO | Kết quả từng fold:
+ fold  n_fit  n_val            nhan_dau           nhan_cuoi     rmse      mae       r2  fit_giay
+    1   4260   4257 2007-06-22 23:00:00 2007-12-17 12:00:00 0.601266 0.421314 0.585197  3.965227
+    2   8517   4257 2007-12-17 13:00:00 2008-06-11 21:00:00 0.608156 0.429667 0.612675  8.579374
+    3  12774   4257 2008-06-11 22:00:00 2008-12-06 09:00:00 0.558748 0.414397 0.564491 15.561698
+    4  17031   4257 2008-12-06 10:00:00 2009-06-02 00:00:00 0.551141 0.378693 0.610824 18.541391
+    5  21288   4257 2009-06-02 01:00:00 2009-11-30 23:00:00 0.468635 0.327887 0.623614 24.097246
+2026-11-20 09:26:49 | INFO | Bảng tổng hợp:
+ma                                                                  05a
+mo_hinh                                          Random Forest mặc định
+tap_danh_gia                                                   CV-Train
+so_fold                                                               5
+so_dong_train                                                     25545
+rmse_tb                                                        0.557589
+rmse_std                                                       0.055724
+mae_tb                                                         0.394391
+r2_tb                                                           0.59936
+thoi_gian_cv_giay                                              71.13063
+file_log           2026-11-20_0925_05a_random_forest_mac_dinh_Nhung.log
+| Fold | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Kỳ kiểm định (nhãn t+1) | 06/2007–12/2007 | 12/2007–06/2008 | 06/2008–12/2008 | 12/2008–06/2009 | 06/2009–11/2009 |
+| RMSE (kW) | 0,6013 | 0,6082 | 0,5587 | 0,5511 | 0,4686 |
+| MAE (kW) | 0,4213 | 0,4297 | 0,4144 | 0,3787 | 0,3279 |
+| R² | 0,5852 | 0,6127 | 0,5645 | 0,6108 | 0,6236 |
+
+| Chỉ số (TB 5 fold) | Giá trị |
+|---|---|
+| RMSE (kW) | 0,5576 ± 0,0557 |
+| MAE (kW) | 0,3944 |
+| R² | 0,5994 |
+| Thời gian CV 5 fold | 71,1 giây |
+2026-11-20 09:26:49 | INFO | Đã lưu hình figures/mo_hinh_figures/05a_random_forest_mac_dinh_cv_rmse_tung_fold.png và .svg
+2026-11-20 09:26:49 | INFO | Phiên bản: numpy 2.3.5, pandas 2.3.3, scikit-learn 1.7.2
+2026-11-20 09:26:49 | INFO | EXP-011: Random Forest mặc định | CV-Train | ngày 03/11/2026 | RandomForestRegressor(random_state=42; tham so con lai mac dinh)
+2026-11-20 09:26:49 | INFO | So với EXP-011 (trung bình 5 fold):
+chi_so      moi       cu  chenh_lech
+  RMSE 0.557589 0.557298    0.000291
+   MAE 0.394391 0.394597   -0.000206
+    R² 0.599360 0.599831   -0.000471
+2026-11-20 09:26:49 | INFO | So RMSE từng fold với data/phan_tich_sai_so_data/day6_fold_rmse_cv_train.csv:
+ fold  rmse_moi  rmse_cu  chenh_lech
+    1  0.601266 0.602043   -0.000777
+    2  0.608156 0.608583   -0.000427
+    3  0.558748 0.555733    0.003015
+    4  0.551141 0.550049    0.001093
+    5  0.468635 0.469443   -0.000808
+2026-11-20 09:26:49 | WARNING | Số mới lệch số cũ (lệch lớn nhất 3.02e-03): giữ nguyên số mới, ghi lý do vào nhật ký
+2026-11-20 09:26:49 | INFO | Chưa ghi W&B (GHI_WANDB = False)
+2026-11-20 09:28:01 | INFO | 05a | RMSE Train và Valid từng fold (chạy lại CV 72.4 giây):
+tap    Train   Valid  chenh_valid_train
+fold                                   
+1     0.2242  0.6013             0.3771
+2     0.2180  0.6082             0.3901
+3     0.2176  0.5587             0.3411
+4     0.2079  0.5511             0.3433
+5     0.2054  0.4686             0.2632
+2026-11-20 09:28:01 | INFO | RMSE Valid khớp lần CV ở ô trên (lệch lớn nhất 0.0e+00); TB Train 0.2146, TB Valid 0.5576, chênh TB 0.3430
+2026-11-20 09:28:01 | INFO | Thư mục lần chạy: thi_nghiem/mo_hinh_thi_nghiem/05a_random_forest_mac_dinh_Nhung_261120-0928
