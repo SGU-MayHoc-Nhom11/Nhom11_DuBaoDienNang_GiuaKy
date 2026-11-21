@@ -1,0 +1,5 @@
+﻿Mô hình,RMSE TB 5 fold (08b),RMSE TB 5 fold (06),Lệch,Đối chiếu
+Naive t-1,0.6841,0.6841,0.0,EXP-001
+Linear Regression,0.5933,0.5933,0.0,EXP-005
+Random Forest tinh chỉnh,0.537,0.537,2e-05,EXP-023
+XGBoost tối ưu,0.5294,0.5294,0.0,EXP-013
