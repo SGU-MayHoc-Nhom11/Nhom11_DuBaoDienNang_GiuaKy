@@ -1,0 +1,19 @@
+2026-11-20 22:16:36 | INFO | Bắt đầu chạy 08b_sai_so_theo_kieu_ngay_Han – người chạy: Han – file log: /Users/caongochan/Documents/Nhom11_DuBaoDienNang_GiuaKy/logs/gom_cum_log/2026-11-20_2216_08b_sai_so_theo_kieu_ngay_Han.log
+2026-11-20 22:16:38 | INFO | Train: 25,545 dòng, 26 đặc trưng (Test không được nạp trong notebook này)
+2026-11-20 22:16:38 | INFO | Nhãn cụm 08a: 1,068 ngày Train đủ 24 giờ; số ngày mỗi cụm k=2: {1: 672, 2: 396}
+2026-11-20 22:16:38 | WARNING | /opt/miniconda3/lib/python3.13/site-packages/sklearn/base.py:463: InconsistentVersionWarning: Trying to unpickle estimator SimpleImputer from version 1.7.2 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+
+2026-11-20 22:16:39 | WARNING | /opt/miniconda3/lib/python3.13/site-packages/sklearn/base.py:463: InconsistentVersionWarning: Trying to unpickle estimator DecisionTreeRegressor from version 1.7.2 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+
+2026-11-20 22:16:39 | WARNING | /opt/miniconda3/lib/python3.13/site-packages/sklearn/base.py:463: InconsistentVersionWarning: Trying to unpickle estimator RandomForestRegressor from version 1.7.2 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+
+2026-11-20 22:16:39 | WARNING | /opt/miniconda3/lib/python3.13/site-packages/sklearn/base.py:463: InconsistentVersionWarning: Trying to unpickle estimator Pipeline from version 1.7.2 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+
