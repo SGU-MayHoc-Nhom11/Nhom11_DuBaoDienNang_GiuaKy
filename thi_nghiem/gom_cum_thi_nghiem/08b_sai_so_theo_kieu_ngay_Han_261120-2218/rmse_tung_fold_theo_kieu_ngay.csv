@@ -1,0 +1,41 @@
+﻿fold,Kiểu ngày,Mô hình,Số giờ,RMSE,MAE
+1,Cụm 1 – ngày dùng ít,Naive t-1,2855,0.66,0.4054
+1,Cụm 1 – ngày dùng ít,Linear Regression,2855,0.5721,0.4037
+1,Cụm 1 – ngày dùng ít,Random Forest tinh chỉnh,2855,0.5361,0.3703
+1,Cụm 1 – ngày dùng ít,XGBoost tối ưu,2855,0.523,0.3629
+1,Cụm 2 – ngày dùng nhiều,Naive t-1,1381,0.8464,0.5812
+1,Cụm 2 – ngày dùng nhiều,Linear Regression,1381,0.7379,0.525
+1,Cụm 2 – ngày dùng nhiều,Random Forest tinh chỉnh,1381,0.6797,0.4734
+1,Cụm 2 – ngày dùng nhiều,XGBoost tối ưu,1381,0.671,0.4656
+2,Cụm 1 – ngày dùng ít,Naive t-1,1990,0.624,0.4039
+2,Cụm 1 – ngày dùng ít,Linear Regression,1990,0.551,0.4048
+2,Cụm 1 – ngày dùng ít,Random Forest tinh chỉnh,1990,0.4963,0.3643
+2,Cụm 1 – ngày dùng ít,XGBoost tối ưu,1990,0.5128,0.3868
+2,Cụm 2 – ngày dùng nhiều,Naive t-1,2267,0.8573,0.5857
+2,Cụm 2 – ngày dùng nhiều,Linear Regression,2267,0.7327,0.521
+2,Cụm 2 – ngày dùng nhiều,Random Forest tinh chỉnh,2267,0.6776,0.4711
+2,Cụm 2 – ngày dùng nhiều,XGBoost tối ưu,2267,0.6735,0.4711
+3,Cụm 1 – ngày dùng ít,Naive t-1,3241,0.5497,0.3266
+3,Cụm 1 – ngày dùng ít,Linear Regression,3241,0.4831,0.3405
+3,Cụm 1 – ngày dùng ít,Random Forest tinh chỉnh,3241,0.4357,0.3252
+3,Cụm 1 – ngày dùng ít,XGBoost tối ưu,3241,0.4245,0.3124
+3,Cụm 2 – ngày dùng nhiều,Naive t-1,994,0.8317,0.5706
+3,Cụm 2 – ngày dùng nhiều,Linear Regression,994,0.7251,0.5112
+3,Cụm 2 – ngày dùng nhiều,Random Forest tinh chỉnh,994,0.6547,0.4433
+3,Cụm 2 – ngày dùng nhiều,XGBoost tối ưu,994,0.6445,0.4369
+4,Cụm 1 – ngày dùng ít,Naive t-1,2327,0.6022,0.3973
+4,Cụm 1 – ngày dùng ít,Linear Regression,2327,0.5174,0.3823
+4,Cụm 1 – ngày dùng ít,Random Forest tinh chỉnh,2327,0.4508,0.3184
+4,Cụm 1 – ngày dùng ít,XGBoost tối ưu,2327,0.4418,0.3147
+4,Cụm 2 – ngày dùng nhiều,Naive t-1,1886,0.815,0.5602
+4,Cụm 2 – ngày dùng nhiều,Linear Regression,1886,0.7092,0.5029
+4,Cụm 2 – ngày dùng nhiều,Random Forest tinh chỉnh,1886,0.6399,0.4348
+4,Cụm 2 – ngày dùng nhiều,XGBoost tối ưu,1886,0.6291,0.4275
+5,Cụm 1 – ngày dùng ít,Naive t-1,3432,0.5508,0.3514
+5,Cụm 1 – ngày dùng ít,Linear Regression,3432,0.4767,0.348
+5,Cụm 1 – ngày dùng ít,Random Forest tinh chỉnh,3432,0.4097,0.2884
+5,Cụm 1 – ngày dùng ít,XGBoost tối ưu,3432,0.4006,0.2799
+5,Cụm 2 – ngày dùng nhiều,Naive t-1,816,0.7929,0.5543
+5,Cụm 2 – ngày dùng nhiều,Linear Regression,816,0.6796,0.4872
+5,Cụm 2 – ngày dùng nhiều,Random Forest tinh chỉnh,816,0.6254,0.4332
+5,Cụm 2 – ngày dùng nhiều,XGBoost tối ưu,816,0.6108,0.4291

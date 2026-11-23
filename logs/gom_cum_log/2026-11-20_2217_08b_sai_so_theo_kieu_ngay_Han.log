@@ -1,0 +1,103 @@
+2026-11-20 22:17:37 | INFO | Bắt đầu chạy 08b_sai_so_theo_kieu_ngay_Han – người chạy: Han – file log: /Users/caongochan/Documents/Nhom11_DuBaoDienNang_GiuaKy/logs/gom_cum_log/2026-11-20_2217_08b_sai_so_theo_kieu_ngay_Han.log
+2026-11-20 22:17:38 | INFO | Train: 25,545 dòng, 26 đặc trưng (Test không được nạp trong notebook này)
+2026-11-20 22:17:38 | INFO | Nhãn cụm 08a: 1,068 ngày Train đủ 24 giờ; số ngày mỗi cụm k=2: {1: 672, 2: 396}
+2026-11-20 22:17:39 | INFO | fold 1 | Linear Regression          | RMSE valid 0.6298 | 0.0 s
+2026-11-20 22:17:40 | INFO | fold 1 | Random Forest tinh chỉnh   | RMSE valid 0.5859 | 1.3 s
+2026-11-20 22:17:40 | INFO | fold 1 | XGBoost tối ưu             | RMSE valid 0.5745 | 0.2 s
+2026-11-20 22:17:40 | INFO | fold 2 | Linear Regression          | RMSE valid 0.6541 | 0.0 s
+2026-11-20 22:17:43 | INFO | fold 2 | Random Forest tinh chỉnh   | RMSE valid 0.5997 | 2.8 s
+2026-11-20 22:17:43 | INFO | fold 2 | XGBoost tối ưu             | RMSE valid 0.6037 | 0.2 s
+2026-11-20 22:17:43 | INFO | fold 3 | Linear Regression          | RMSE valid 0.5494 | 0.0 s
+2026-11-20 22:17:48 | INFO | fold 3 | Random Forest tinh chỉnh   | RMSE valid 0.4958 | 4.4 s
+2026-11-20 22:17:48 | INFO | fold 3 | XGBoost tối ưu             | RMSE valid 0.4849 | 0.2 s
+2026-11-20 22:17:48 | INFO | fold 4 | Linear Regression          | RMSE valid 0.6119 | 0.0 s
+2026-11-20 22:17:54 | INFO | fold 4 | Random Forest tinh chỉnh   | RMSE valid 0.5450 | 6.3 s
+2026-11-20 22:17:54 | INFO | fold 4 | XGBoost tối ưu             | RMSE valid 0.5355 | 0.3 s
+2026-11-20 22:17:54 | INFO | fold 5 | Linear Regression          | RMSE valid 0.5215 | 0.0 s
+2026-11-20 22:18:02 | INFO | fold 5 | Random Forest tinh chỉnh   | RMSE valid 0.4587 | 7.7 s
+2026-11-20 22:18:02 | INFO | fold 5 | XGBoost tối ưu             | RMSE valid 0.4483 | 0.3 s
+2026-11-20 22:18:02 | INFO | OOF: 21,285 giờ validation, 5 fold, 24 giây
+2026-11-20 22:18:02 | INFO | Đối chiếu với lần chạy 06:
+                 Mô hình  RMSE TB 5 fold (08b)  RMSE TB 5 fold (06)    Lệch Đối chiếu
+               Naive t-1                0.6841               0.6841 0.00000   EXP-001
+       Linear Regression                0.5933               0.5933 0.00000   EXP-005
+Random Forest tinh chỉnh                0.5370               0.5370 0.00002   EXP-023
+          XGBoost tối ưu                0.5294               0.5294 0.00000   EXP-013
+2026-11-20 22:18:02 | INFO | Khớp 06 với mọi mô hình (lệch < 0,0005): dự báo OOF đúng là của các cấu hình đã chốt
+2026-11-20 22:18:02 | INFO | Số giờ OOF theo kiểu ngày:
+                                so_gio  so_ngay  % số giờ
+kieu_ngay                                                
+Cụm 1 – ngày dùng ít             13845      579      65.0
+Cụm 2 – ngày dùng nhiều           7344      306      34.5
+Không xếp cụm (ngày thiếu giờ)      96        6       0.5
+2026-11-20 22:18:02 | INFO | Sai số OOF theo kiểu ngày (k = 2):
+              Kiểu ngày                  Mô hình  Số giờ  Số ngày  Công suất TB (kW)  Độ lệch chuẩn công suất (kW)   RMSE    MAE     R2  Độ lệch TB (thực tế − dự báo)  RMSE / công suất TB  Giảm RMSE so với Naive t-1 (%)
+   Cụm 1 – ngày dùng ít                Naive t-1   13845      579             0.8467                        0.7058 0.5939 0.3720 0.2920                        -0.0021               0.7014                          0.0000
+   Cụm 1 – ngày dùng ít        Linear Regression   13845      579             0.8467                        0.7058 0.5168 0.3717 0.4639                        -0.0282               0.6104                         12.9820
+   Cụm 1 – ngày dùng ít Random Forest tinh chỉnh   13845      579             0.8467                        0.7058 0.4636 0.3299 0.5686                        -0.0799               0.5475                         21.9397
+   Cụm 1 – ngày dùng ít           XGBoost tối ưu   13845      579             0.8467                        0.7058 0.4571 0.3258 0.5805                        -0.0805               0.5398                         23.0342
+Cụm 2 – ngày dùng nhiều                Naive t-1    7344      306             1.4673                        1.0576 0.8340 0.5728 0.3780                         0.0040               0.5684                          0.0000
+Cụm 2 – ngày dùng nhiều        Linear Regression    7344      306             1.4673                        1.0576 0.7209 0.5120 0.5353                         0.0920               0.4913                         13.5612
+Cụm 2 – ngày dùng nhiều Random Forest tinh chỉnh    7344      306             1.4673                        1.0576 0.6597 0.4542 0.6108                         0.0467               0.4496                         20.8993
+Cụm 2 – ngày dùng nhiều           XGBoost tối ưu    7344      306             1.4673                        1.0576 0.6511 0.4496 0.6209                         0.0439               0.4438                         21.9305
+2026-11-20 22:18:02 | INFO | Tỷ trọng sai số của XGBoost tối ưu theo kiểu ngày:
+                         % số giờ  % tổng bình phương sai số
+kieu_ngay                                                   
+Cụm 1 – ngày dùng ít         65.3                       48.2
+Cụm 2 – ngày dùng nhiều      34.7                       51.8
+2026-11-20 22:18:02 | INFO | XGBoost tối ưu: RMSE cụm 2 / cụm 1 = 1.42 lần; RMSE tương đối cụm 2 / cụm 1 = 0.82 lần
+2026-11-20 22:18:02 | INFO | Sai số OOF theo kiểu ngày k = 3 (bảng phụ, tham khảo):
+                     Kiểu ngày                  Mô hình  Số giờ  Công suất TB (kW)   RMSE  RMSE / công suất TB  Giảm RMSE so với Naive t-1 (%)
+        k3 cụm 1 – dùng rất ít                Naive t-1    6847             0.6692 0.5011               0.7488                          0.0000
+        k3 cụm 1 – dùng rất ít        Linear Regression    6847             0.6692 0.4503               0.6729                         10.1377
+        k3 cụm 1 – dùng rất ít Random Forest tinh chỉnh    6847             0.6692 0.4400               0.6575                         12.1932
+        k3 cụm 1 – dùng rất ít           XGBoost tối ưu    6847             0.6692 0.4349               0.6499                         13.2109
+      k3 cụm 2 – ngày làm việc                Naive t-1    9134             1.0822 0.7080               0.6542                          0.0000
+      k3 cụm 2 – ngày làm việc        Linear Regression    9134             1.0822 0.6013               0.5556                         15.0706
+      k3 cụm 2 – ngày làm việc Random Forest tinh chỉnh    9134             1.0822 0.5131               0.4741                         27.5282
+      k3 cụm 2 – ngày làm việc           XGBoost tối ưu    9134             1.0822 0.5045               0.4662                         28.7429
+k3 cụm 3 – ngày nghỉ, mùa lạnh                Naive t-1    5208             1.5422 0.8421               0.5460                          0.0000
+k3 cụm 3 – ngày nghỉ, mùa lạnh        Linear Regression    5208             1.5422 0.7363               0.4774                         12.5638
+k3 cụm 3 – ngày nghỉ, mùa lạnh Random Forest tinh chỉnh    5208             1.5422 0.6847               0.4440                         18.6914
+k3 cụm 3 – ngày nghỉ, mùa lạnh           XGBoost tối ưu    5208             1.5422 0.6771               0.4391                         19.5939
+2026-11-20 22:18:03 | INFO | RMSE của XGBoost tối ưu theo fold và kiểu ngày:
+Kiểu ngày  Cụm 1 – ngày dùng ít  Cụm 2 – ngày dùng nhiều  Cụm 2 − Cụm 1
+fold                                                                   
+1                        0.5230                   0.6710         0.1480
+2                        0.5128                   0.6735         0.1607
+3                        0.4245                   0.6445         0.2200
+4                        0.4418                   0.6291         0.1873
+5                        0.4006                   0.6108         0.2102
+2026-11-20 22:18:03 | INFO | Cụm 2 có RMSE cao hơn cụm 1 ở 5/5 fold
+2026-11-20 22:18:03 | INFO | XGBoost tối ưu có RMSE thấp hơn Naive t-1 ở 10/10 cặp (fold, kiểu ngày)
+2026-11-20 22:18:03 | INFO | Cụm 1 – ngày dùng ít: RMSE XGBoost tối ưu cao nhất lúc 20h (0.686 kW), thấp nhất lúc 3h (0.192 kW)
+2026-11-20 22:18:03 | INFO | Cụm 2 – ngày dùng nhiều: RMSE XGBoost tối ưu cao nhất lúc 20h (0.896 kW), thấp nhất lúc 4h (0.211 kW)
+2026-11-20 22:18:03 | INFO | Đã lưu figures/gom_cum_figures/08b_rmse_theo_kieu_ngay.png, .svg
+2026-11-20 22:18:03 | INFO | Đã lưu figures/gom_cum_figures/08b_rmse_theo_gio_kieu_ngay.png, .svg
+2026-11-20 22:18:03 | INFO | Đã lưu lần chạy: thi_nghiem/gom_cum_thi_nghiem/08b_sai_so_theo_kieu_ngay_Han_261120-2218 (config.json, kiem_tra_khop_06.csv, rmse_theo_gio_theo_kieu_ngay.csv, rmse_tung_fold_theo_kieu_ngay.csv, sai_so_theo_kieu_ngay_k2.csv, sai_so_theo_kieu_ngay_k3.csv, so_gio_theo_kieu_ngay.csv, tom_tat.json, ty_trong_sai_so.csv)
+[34m[1mwandb[0m: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from /Users/caongochan/.netrc.
+[34m[1mwandb[0m: Currently logged in as: [33mcaongochan142[0m ([33msgu-mayhoc-nhom11[0m) to [32mhttps://api.forge.coreweave.com[0m. Use [1m`wandb login --relogin`[0m to force relogin
+[34m[1mwandb[0m: setting up run jlww6kwg
+[34m[1mwandb[0m: Tracking run with wandb version 0.31.0
+[34m[1mwandb[0m: Run data is saved locally in [35m[1m/Users/caongochan/Documents/Nhom11_DuBaoDienNang_GiuaKy/notebooks/gom_cum_notebooks/wandb/run-20261120_221805-jlww6kwg[0m
+[34m[1mwandb[0m: Run [1m`wandb offline`[0m to turn off syncing.
+[34m[1mwandb[0m: Syncing run [33mck-08b-han-sai-so-theo-kieu-ngay[0m
+[34m[1mwandb[0m: ⭐️ View project at [34m[4mhttps://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang[0m
+[34m[1mwandb[0m: 🚀 View run at [34m[4mhttps://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/jlww6kwg[0m
+2026-11-20 22:18:08 | INFO | Run W&B 08b: https://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/jlww6kwg – link ghi ở logs/gom_cum_log/wandb_links_08b_Han.csv
+[34m[1mwandb[0m: updating run metadata; uploading artifact run-jlww6kwg-sai_so_theo_kieu_ngay_k2; uploading artifact run-jlww6kwg-rmse_tung_fold_theo_kieu_ngay
+[34m[1mwandb[0m: uploading artifact run-jlww6kwg-sai_so_theo_kieu_ngay_k2; uploading artifact run-jlww6kwg-rmse_tung_fold_theo_kieu_ngay
+[34m[1mwandb[0m: uploading artifact run-jlww6kwg-rmse_tung_fold_theo_kieu_ngay
+[34m[1mwandb[0m: uploading artifact run-jlww6kwg-rmse_tung_fold_theo_kieu_ngay; uploading media/images/08b_rmse_theo_gio_kieu_ngay_0_88f9326e5acd027151fc.png; uploading output.log; uploading config.yaml; uploading wandb-metadata.json (+ 5 more)
+[34m[1mwandb[0m: uploading media/images/08b_rmse_theo_gio_kieu_ngay_0_88f9326e5acd027151fc.png; uploading media/table/rmse_tung_fold_theo_kieu_ngay_0_dd6222a8672e45141886.table.json; uploading media/images/08b_rmse_theo_kieu_ngay_0_3eb814a4ae96d906ffa1.png; uploading wandb-summary.json
+[34m[1mwandb[0m: uploading media/images/08b_rmse_theo_gio_kieu_ngay_0_88f9326e5acd027151fc.png; uploading media/images/08b_rmse_theo_kieu_ngay_0_3eb814a4ae96d906ffa1.png
+[34m[1mwandb[0m: uploading history steps 0-0, summary, console lines 0-0
+[34m[1mwandb[0m: 
+[34m[1mwandb[0m: Run summary:
+[34m[1mwandb[0m: rmse_cum1 0.4571
+[34m[1mwandb[0m: rmse_cum2 0.6511
+[34m[1mwandb[0m: 
+[34m[1mwandb[0m: 🚀 View run [33mck-08b-han-sai-so-theo-kieu-ngay[0m at: [34m[4mhttps://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang/runs/jlww6kwg[0m
+[34m[1mwandb[0m: ⭐️ View project at: [34m[4mhttps://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang[0m
+[34m[1mwandb[0m: Synced 5 W&B file(s), 4 media file(s), 4 artifact file(s) and 0 other file(s)
+[34m[1mwandb[0m: Find logs at: [35m[1m./wandb/run-20261120_221805-jlww6kwg/logs[0m
