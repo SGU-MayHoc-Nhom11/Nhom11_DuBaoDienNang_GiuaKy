@@ -1,0 +1,31 @@
+2026-11-19 23:28:27 | INFO | Bắt đầu chạy 06_phan_tich_sai_so – người chạy: Linh – file log: d:\a_ju1semes\Advanced - Fundamentals of Artificial Intelligence\Nhom11_DuBaoDienNang_GiuaKy\logs\phan_tich_sai_so_log\2026-11-19_2328_06_phan_tich_sai_so.log
+25545 dòng Train (Test không được nạp trong notebook này)
+fold 1 | Linear Regression          | RMSE valid 0.6298 | 0.0 s
+fold 1 | Random Forest mặc định     | RMSE valid 0.6011 | 5.6 s
+fold 1 | Random Forest tinh chỉnh   | RMSE valid 0.5859 | 1.8 s
+fold 1 | XGBoost tối ưu             | RMSE valid 0.5745 | 0.3 s
+fold 2 | Linear Regression          | RMSE valid 0.6541 | 0.0 s
+fold 2 | Random Forest mặc định     | RMSE valid 0.6082 | 11.2 s
+fold 2 | Random Forest tinh chỉnh   | RMSE valid 0.5998 | 3.7 s
+fold 2 | XGBoost tối ưu             | RMSE valid 0.6037 | 0.2 s
+fold 3 | Linear Regression          | RMSE valid 0.5494 | 0.0 s
+fold 3 | Random Forest mặc định     | RMSE valid 0.5562 | 17.6 s
+fold 3 | Random Forest tinh chỉnh   | RMSE valid 0.4957 | 5.6 s
+fold 3 | XGBoost tối ưu             | RMSE valid 0.4849 | 0.3 s
+fold 4 | Linear Regression          | RMSE valid 0.6119 | 0.0 s
+fold 4 | Random Forest mặc định     | RMSE valid 0.5521 | 24.3 s
+fold 4 | Random Forest tinh chỉnh   | RMSE valid 0.5449 | 7.7 s
+fold 4 | XGBoost tối ưu             | RMSE valid 0.5355 | 0.3 s
+fold 5 | Linear Regression          | RMSE valid 0.5215 | 0.1 s
+fold 5 | Random Forest mặc định     | RMSE valid 0.4689 | 31.5 s
+fold 5 | Random Forest tinh chỉnh   | RMSE valid 0.4587 | 9.7 s
+fold 5 | XGBoost tối ưu             | RMSE valid 0.4483 | 0.3 s
+Tập phân tích: CV-Train (out-of-fold) | số dòng: 21285 | mô hình: ['Naive t-1', 'Naive t-24', 'Linear Regression', 'Random Forest mặc định', 'Random Forest tinh chỉnh', 'XGBoost tối ưu']
+Lưu ý: RMSE gộp OOF lệch nhẹ so với log (log = TRUNG BÌNH RMSE 5 fold). Báo cáo dùng số trong log.
+Trung bình RMSE 5 fold khớp Experiment Log (độ lệch < 0,0005) cho cả 6 mô hình
+Thư mục lần chạy: thi_nghiem\phan_tich_sai_so_thi_nghiem\06_phan_tich_sai_so_Linh_261119-2330
+Bias (TB phần dư) = -0.0376 kW | std = 0.5311 | |res|>2kW: 0.71%
+2026-11-19 23:30:36 | WARNING | C:\Users\Lenovo\AppData\Local\Temp\ipykernel_47928\1916434399.py:16: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(fontsize=8); plt.tight_layout(); savefig(fig, "06_xgb_luoi_cau_hinh"); plt.show()
+
+2026-11-19 23:30:36 | INFO | W&B chưa bật. Chạy Jupyter với BAT_WANDB=1 để ghi run thật và lấy link.
