@@ -1,0 +1,23 @@
+﻿noi_dung,so_trong_bao_cao_hoac_slide,so_trong_nguon,lech,ket_luan
+"Số dòng, số cột của tệp gốc (quality_control_table.csv)","2.075.259 dòng, 9 cột","2.075.259 dòng, 9 cột",0,Khớp
+Số giá trị thiếu mỗi cột đo (quality_control_table.csv),25.979,25.979,0,Khớp
+Tỷ lệ thiếu mỗi cột (CSV ghi 1.252%) (quality_control_table.csv),"1,252%",1.252%,0,Khớp (khác dấu thập phân)
+Số giờ sau tổng hợp (quality_control_table.csv),34.588 giờ,34.588 giờ,0,Khớp
+Số giờ có dữ liệu một phần (1–59 phút) (quality_control_table.csv),83 giờ,83 giờ,0,Khớp
+Số giờ dưới 30 phút bị coi là thiếu (quality_control_table.csv),11 giờ,11 giờ,0,Khớp
+Giờ thiếu ở mức giờ (quality_control_table.csv),"431 giờ thiếu (1,25%)",431 giờ thiếu (1.25%) trong 12 khoảng,0,Khớp (khác dấu thập phân)
+Số giờ điền tiến (quality_control_table.csv),20 giờ,Đã điền tiến 20 giờ,0,Khớp
+Số giờ còn NaN (quality_control_table.csv),411 giờ,411 giờ NaN,0,Khớp
+"12 khoảng mức giờ: 5 khoảng không quá 2 giờ, 7 khoảng dài hơn 2 giờ, dài nhất 120 giờ","12 khoảng liên tục (5 khoảng không quá 2 giờ, dài nhất 120 giờ)","431 giờ thiếu trong 12 khoảng, dài nhất 120 giờ; 5 khoảng <= 2 giờ, 7 khoảng > 2 giờ",0,Khớp
+Bảng 3.5: tổng số khoảng và tổng số phút thiếu (cộng cột; eda_00_do_dai_khoang_thieu.csv),71; 25.979,71; 25.979,0,Khớp
+Bảng 3.5: khoảng dài hơn 2 giờ,"25.538; 98,3","25.538; 98,3",0,Khớp
+"Bảng 3.6: 10 khoảng thiếu dài nhất, cột số phút (missing_gaps_top10.csv)",7.226; 5.237; 3.723; 3.305; 3.129; 2.027; 891; 83; 70; 47,7.226; 5.237; 3.723; 3.305; 3.129; 2.027; 891; 83; 70; 47,0,Khớp
+Bảng 3.8: số ngoại lệ theo IQR của 7 cột (outlier_iqr_table.csv),94.907; 40.420; 51.067; 100.961; 169.105; 77.151; 0,94.907; 40.420; 51.067; 100.961; 169.105; 77.151; 0,0,Khớp
+Bảng 3.8: % ngoại lệ Global_active_power và Voltage,"4,63; 2,49","4,63; 2,49",0,Khớp
+Bảng 3.3: trung bình và lớn nhất của Global_active_power (raw_describe.csv),"1,092; 11,122","1,092; 11,122",0,Khớp
+"Bảng 3.3: Voltage trung bình, độ lệch chuẩn","240,84; 3,24","240,84; 3,24",0,Khớp
+Bảng 3.3: Sub_metering_3 trung bình và lớn nhất,"6,458; 31","6,458; 31",0,Khớp
+Bảng 3.7: skewness và % bằng 0 của Sub_metering_1 (eda_00_thong_ke_phut.csv),"5,945; 91,7","5,945; 91,7",0,Khớp
+Đơn vị Global_reactive_power,"kW (Bảng 3.1, 3.3); kVAR (Bảng 3.7)","kVAR (eda_00_thong_ke_phut.csv, cột don_vi)",khác chữ,Lệch trong báo cáo: Bảng 3.1 và 3.3 nên ghi kVAR
+Tỷ lệ thiếu mỗi cột,"1,252% (mục 3.1, 3.2); 1,25% (mục 3.4, paper)",1.252 (eda_00_cach_ghi_thieu.csv),làm tròn,Khớp số; nên thống nhất cách viết
+Chạy lại notebook 01_cleaning,—,—,—,"Không chạy lại; đọc chéo output, log và CSV của Hân. Đã có lượt chạy lại của Nhung ngày 17/11 (log _KT_Nhung)"
