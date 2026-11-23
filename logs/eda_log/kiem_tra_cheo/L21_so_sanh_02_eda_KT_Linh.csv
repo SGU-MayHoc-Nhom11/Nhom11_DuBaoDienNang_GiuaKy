@@ -1,0 +1,18 @@
+﻿noi_dung,so_trong_bao_cao_hoac_slide,so_trong_nguon,lech,ket_luan
+Theo giờ: giờ cao nhất và thấp nhất (eda_rq1_theo_gio.csv),"1,899; 0,444; 4,3","1,899; 0,444; 4,3",0,Khớp
+Giờ cao nhất và thấp nhất là 20h và 4h,20h; 4h,20h; 4h,0,Khớp
+Đỉnh sáng 7h và 7h ngày thường / cuối tuần,"1,502; 1,715; 0,961","1,502; 1,715; 0,961",0,Khớp
+Ngày thường / cuối tuần và chênh lệch (trung bình 24 giờ trong eda_rq1_theo_gio.csv; khớp eda_E0.5_goi_y_nhan_xet.md),"1,035; 1,234; 19,2","1,035; 1,234; 19,2",0,Khớp
+"Thứ bảy cao nhất, thứ Năm thấp nhất","1,248; 0,982","1,248; 0,982",0,Khớp
+"Tháng 12 cao nhất, tháng 8 thấp nhất (eda_rq1_theo_thang_mua.csv)","1,490; 0,573","1,490; 0,573",0,Khớp
+"Bốn mùa: Đông, Thu, Xuân, Hè","1,418; 1,135; 1,103; 0,727","1,418; 1,135; 1,103; 0,727",0,Khớp
+Đông cao hơn Hè khoảng 95%,95,95,0,Khớp
+Trung bình theo năm vận hành và năm 4 so với năm 1 (eda_rq1_theo_nam.csv),"1,106; 1,088; 1,6","1,106; 1,088; 1,6",0,Khớp
+"Công tơ phụ: giờ cao điểm Sub 3, Sub 2, Sub 1 (eda_rq1_submeter_theo_gio.csv)",8h; 14h; 21h,8h; 14h; 21h,0,Khớp
+Công tơ phụ: công suất cao điểm,"759,5; 148,5; 169,2","759,5; 148,5; 169,2",0,Khớp
+Bảng 4.1: Pearson (eda_rq2_voi_global_active_power.csv),"-0,3794; 0,9994; 0,4964; 0,4402; 0,6955","-0,3794; 0,9994; 0,4964; 0,4402; 0,6955",0,Khớp
+Bảng 4.1: Spearman,"-0,3417; 0,9981; 0,4418; 0,1876; 0,6936","-0,3417; 0,9981; 0,4418; 0,1876; 0,6936",0,Khớp
+"Tương quan nhãn t+1 với biến tại giờ t (eda_rq2_tuong_quan_tre.csv, 4 chữ số)","0,714; 0,713; 0,455; 0,297; -0,288; 0,251; 0,238","0,7137; 0,7135; 0,4546; 0,2967; -0,2884; 0,2509; 0,2376","≤ 0,0005 (làm tròn)","Khớp (0,7135 làm tròn thành 0,713, khớp eda_E0.8_goi_y_nhan_xet.md)"
+"ACF trễ 1, 24, 168, 12 giờ","0,713; 0,436; 0,461; 0,239","log E0.7 (2026-11-14_0001_02_E0.7_…log, dòng đã ghi ở tab Nguồn số liệu của Hân)",0,Khớp với tab Nguồn số liệu; không mở lại file ACF
+Caption Hình 4.2 trong báo cáo,02_rql_theo_thu_heatmap.png,figures/eda_figures/02_rq1_theo_thu_heatmap.png,gõ nhầm,Lệch tên file trong caption (rql thay vì rq1)
+Chạy lại notebook E0.4–E0.8,—,—,—,"Không chạy lại; đọc chéo CSV và log của Hân (Nhung đã chạy lại 00_EDA_tong_hop_Han ngày 17/11, log _KT_Nhung)"
