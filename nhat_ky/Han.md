@@ -57,7 +57,7 @@ Tạo file ngày 14/11/2026; mục 13/11 ghi bù theo lịch sử commit và fil
   - H18: PowerPoint tổng hợp hình, bảng 44 trang (33 hình, 5 bảng), mỗi trang ghi file nguồn (961b65f); Hân sửa và đổi tên thành `slides/Tong_Hop_Hinh&Bang_Han.pptx` (244b169, cdf6a2b). Chưa có hình 05e (N8) và demo (N16).
   - H22 (một phần): README thêm 05d, 08a, 99, EXP-023 → 025, mô hình cuối, thứ tự chạy mới. Còn chờ N16 (cách chạy demo), L16 (bảng thành viên %), L18 (tài liệu tham khảo).
   - Bổ sung phân công giữa kỳ Ngày 2: `01_cleaning` lấy tên người chạy từ `git config`, bảng kiểm soát chất lượng tách 2 kiểu ghi thiếu (6 cột `?`, `Sub_metering_3` để trống) và thêm min/max, lưu thêm `.svg`; chạy lại, `hourly_clean.csv` không đổi (sha256 `89deffb7…a0e`). Đối chiếu E0.4–E0.8: 10/10 bảng `data/eda_data/` giống từng byte.
-- File log: `logs/tong_hop_log/2026-11-19_1944_99_tong_hop_Han.log` (lần đầu tự kiểm cả chính notebook 99), `2026-11-19_1946_…` (trước khi kéo main), `2026-11-19_2033_99_tong_hop_Han.log` (bản chính); `logs/tien_xu_ly_log/2026-11-19_1946_01_cleaning.log`; `logs/eda_log/2026-11-24_1746_02_E0.4-E0.8_doi_chieu_Han.log` (đối chiếu E0.4–E0.8, Hân chạy lại ngày 24/11 thay lần chạy 19/11; 10/10 bảng giống).
+- File log: `logs/tong_hop_log/2026-11-24_1805_99_tong_hop_Han.log`, `logs/tien_xu_ly_log/2026-11-24_1805_01_cleaning.log`, `logs/eda_log/2026-11-24_1746_02_E0.4-E0.8_doi_chieu_Han.log` (Hân chạy lại 99, 01_cleaning và đối chiếu E0.4–E0.8 ngày 24/11, thay các lần chạy 19/11; số liệu giống).
 - Ghi chú: các lần chạy ngày 19/11 (01_cleaning, 99, đối chiếu E0.4–E0.8) không có Jupyter nên chạy lần lượt từng ô bằng script.
 - Chưa làm được: H20 (tab CuoiKy trong Sheet), H21 (xuất sổ thí nghiệm .xlsx, ảnh GitHub Contributors) cần Hân mở Google Sheet và GitHub; H23 chờ N16; H24 cuối ngày sau khi gộp PR.
 
@@ -94,4 +94,5 @@ Tạo file ngày 14/11/2026; mục 13/11 ghi bù theo lịch sử commit và fil
   - C14: tải bù 41 file lên Drive (01_cleaning và bảng, hình tiền xử lý; 8 notebook E0; 08a notebook; thư mục lần chạy 08b và log, hình 08b; 3 log 99; notebook, log 07 và wandb_links; log 06; `Han_2026-11-18.docx`).
   - Chạy lại 06_phan_tich_sai_so lúc 14:49 (chỉ CV-Train, không nạp Test).
   - Chạy lại đối chiếu E0.4–E0.8 bằng `src/eda_src/doi_chieu_E04_E08_Han.py` lúc 17:46: 5 notebook chạy không lỗi, 10/10 bảng RQ1, RQ2 giống hệt bản đã commit; log `logs/eda_log/2026-11-24_1746_02_E0.4-E0.8_doi_chieu_Han.log` thay log 19/11.
+  - Chạy lại 01_cleaning (18:05): số liệu và `hourly_clean.csv` không đổi; chạy lại 99_tong_hop_Han (18:05): 26/26 notebook đạt, 7/7 thư mục lần chạy khớp log.
   - Rà và sửa sổ thí nghiệm (trừ tab Nguồn số liệu).

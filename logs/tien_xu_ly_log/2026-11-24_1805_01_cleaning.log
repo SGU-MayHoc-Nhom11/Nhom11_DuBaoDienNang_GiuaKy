@@ -1,4 +1,4 @@
-2026-11-19 19:46:13 | INFO | Bắt đầu chạy 01_cleaning – người chạy: Han – file log: /sessions/rcw-01bxkzb8hytc3jrzftj9td3z/mnt/Nhom11_DuBaoDienNang_GiuaKy/logs/tien_xu_ly_log/2026-11-19_1946_01_cleaning.log
+2026-11-24 18:05:50 | INFO | Bắt đầu chạy 01_cleaning – người chạy: Han – file log: /Users/caongochan/Documents/Nhom11_DuBaoDienNang_GiuaKy/logs/tien_xu_ly_log/2026-11-24_1805_01_cleaning.log
 Số ô ghi '?': {'Global_active_power': 25979, 'Global_reactive_power': 25979, 'Voltage': 25979, 'Global_intensity': 25979, 'Sub_metering_1': 25979, 'Sub_metering_2': 25979, 'Sub_metering_3': 0}
 Số ô để trống: {'Global_active_power': 0, 'Global_reactive_power': 0, 'Voltage': 0, 'Global_intensity': 0, 'Sub_metering_1': 0, 'Sub_metering_2': 0, 'Sub_metering_3': 25979}
 Số dòng: 2.075.259 | Số cột: 9
@@ -49,6 +49,6 @@ Tổng số giờ: 34.588
 Giờ thiếu: 431 (1.25%) trong 12 khoảng, dài nhất 120 giờ
 Khoảng thiếu <= 2 giờ: 5 | > 2 giờ: 7
 Giờ đã điền tiến: 20 | Giờ còn NaN sau điền tiến: 411 (1.19%)
-Đã lưu: /sessions/rcw-01bxkzb8hytc3jrzftj9td3z/mnt/Nhom11_DuBaoDienNang_GiuaKy/data/processed/hourly_clean.csv
+Đã lưu: /Users/caongochan/Documents/Nhom11_DuBaoDienNang_GiuaKy/data/processed/hourly_clean.csv
 Kích thước: (34588, 17) | Trục giờ liên tục: True
 Các cột: ['Global_active_power', 'Global_reactive_power', 'Voltage', 'Global_intensity', 'Sub_metering_1', 'Sub_metering_2', 'Sub_metering_3', 'Global_active_power_ffill', 'Global_reactive_power_ffill', 'Voltage_ffill', 'Global_intensity_ffill', 'Sub_metering_1_ffill', 'Sub_metering_2_ffill', 'Sub_metering_3_ffill', 'n_valid_min', 'is_missing', 'is_filled']
