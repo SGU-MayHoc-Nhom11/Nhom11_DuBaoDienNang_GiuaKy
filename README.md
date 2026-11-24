@@ -17,7 +17,7 @@ Thành viên:
 - **Thước đo:** RMSE (chọn cấu hình), MAE, R², tính bằng `src/evaluate.py`.
 - **Câu hỏi nghiên cứu:** RQ1 công suất thay đổi theo thời gian thế nào; RQ2 các biến đo liên hệ thế nào với công suất; RQ3 các mô hình khác nhau thế nào về sai số dự báo `t+1`.
 
-## 2. Cách nhóm giải quyết và vì sao ghi log
+## 2. Giải quyết vấn đề
 
 1. EDA dữ liệu thô mức phút trước (E0.1–E0.3) để biết dữ liệu khó ở đâu, rồi mới tiền xử lý (`01_cleaning`).
 2. Tổng hợp theo giờ, EDA theo giờ trả lời RQ1, RQ2 (E0.4–E0.8).
@@ -25,8 +25,6 @@ Thành viên:
 4. Baseline (Naive t−1, Naive t−24, Linear Regression), rồi Random Forest, XGBoost, XGBoost tinh chỉnh bằng `GridSearchCV`.
 5. Chọn cấu hình bằng `TimeSeriesSplit` 5 fold trong Train (12/2006–11/2009). Test (12/2009–11/2010) chỉ chấm một lần cho cấu hình đã chốt (EXP-018 → EXP-022), không chạy lại.
 6. Phân tích sai số theo giờ, mùa, ngày thường và cuối tuần.
-
-**Vì sao ghi log:** mỗi lần chạy notebook tạo một file log riêng có ngày giờ, tên người chạy và toàn bộ output console. Nhờ vậy mỗi con số trong báo cáo truy được về một lần chạy thật, và các lần chạy lại hay chạy lỗi vẫn để lại dấu vết. Log nằm trong `logs/<bước>_log/`, cùng tên bước với thư mục notebook.
 
 ## 3. Tài liệu
 
@@ -53,8 +51,6 @@ Thành viên:
 | Repo GitHub | https://github.com/SGU-MayHoc-Nhom11/Nhom11_DuBaoDienNang_GiuaKy |
 
 ## 4. Cây thư mục, người làm và commit
-
-Mã commit ghi theo dạng `commit tạo → commit sửa gần nhất`. `Hân` = tên commit Cao Ngọc Hân / CaoNgocHan13 (tài khoản GitHub `miuca13`); `Nhung` = tên commit An Nhung (tài khoản `nguyenannhung9-afk`); `Linh` = tài khoản `L83y12`.
 
 ```text
 data/                                     gom theo bước ngày 17/11 (c3bfb65), giống notebooks/ và logs/
@@ -175,7 +171,6 @@ requirements.txt                          Linh (d2d7a08 → 71808d3)
 
 ## 5. Bảng tổng hợp thí nghiệm
 
-Số trong bảng chép từ log và sổ thí nghiệm, không tính lại.
 
 | Mã | RQ | Chứng minh gì | Ai | Làm thế nào | Ngày | Notebook | Log | Kết quả chính |
 |---|---|---|---|---|---|---|---|---|
