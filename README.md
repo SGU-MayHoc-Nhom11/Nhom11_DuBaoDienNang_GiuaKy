@@ -19,8 +19,8 @@
 1. EDA dữ liệu thô mức phút trước (E0.1–E0.3) để biết dữ liệu khó ở đâu, rồi mới tiền xử lý (`01_cleaning`).
 2. Tổng hợp theo giờ, EDA theo giờ trả lời RQ1, RQ2 (E0.4–E0.8).
 3. Tạo đặc trưng, kiểm tra không rò rỉ tương lai.
-4. Baseline (Naive t−1, Naive t−24, Linear Regression), rồi Random Forest, XGBoost, XGBoost tinh chỉnh bằng `GridSearchCV`.
-5. Chọn cấu hình bằng `TimeSeriesSplit` 5 fold trong Train (12/2006–11/2009). Test (12/2009–11/2010) chỉ chấm một lần cho cấu hình đã chốt (EXP-018 → EXP-022), không chạy lại.
+4. Baseline (Naive t−1, Naive t−24, Linear Regression), rồi Random Forest, XGBoost, XGBoost tinh chỉnh bằng GridSearchCV. Bước này trả lời RQ3: mô hình nào dự báo giờ t+1 có RMSE nhỏ nhất và hơn baseline bao nhiêu.
+5. Chọn cấu hình bằng TimeSeriesSplit 5 fold trong Train (12/2006–11/2009). Test (12/2009–11/2010) chỉ chấm một lần cho cấu hình đã chốt (EXP-018 → EXP-022), không chạy lại. Kết quả Test trả lời RQ3 ở mục 4.4 đến 4.6.
 6. Phân tích sai số theo giờ, mùa, ngày thường và cuối tuần.
 
 ## 3. Tài liệu
