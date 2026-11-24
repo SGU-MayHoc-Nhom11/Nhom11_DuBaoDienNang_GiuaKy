@@ -8,9 +8,6 @@ Thành viên:
 | Trần Đỗ Khánh Linh | 3124411151 | Thiết kế thực nghiệm, baseline, phân tích sai số, gộp báo cáo, poster | https://github.com/L83y12 |
 | Nguyễn An Nhung | 3124411203 | Bài toán, đặc trưng, mô hình, demo, slide | https://github.com/nguyenannhung9-afk |
 
-Tỷ lệ đóng góp (%) của từng người: điền sau khi nhóm chốt ở biên bản H8, mục 4 (`evidence/bien_ban_hop_2026-11-17.md`), cùng số với bảng thành viên trong báo cáo.
-
-README này là bản đồ để rà repo: mỗi file và thư mục ghi **ai làm** và **commit nào**. Có thể kiểm lại bằng `git log --follow -- <đường dẫn>`. Ngày 17/11/2026 Hân gom notebook và log theo từng bước, lấy `notebooks/eda_notebooks/` và `logs/eda_log/` làm mẫu. Thư mục con đặt đuôi theo thư mục cha giống `logs/eda_log/`: `eda_notebooks/`, `eda_data/`, `eda_figures/`; script riêng của từng bước nằm trong `src/<bước>_src/`, file dùng chung giữ ở gốc `src/`. Lịch sử từng file vẫn còn, xem bằng `git log --follow`. Nhật ký trước 17/11 ghi đường dẫn cũ (`notebooks/<tên>.ipynb`, `logs/<tên>.log`).
 
 ## 1. Bài toán
 
