@@ -38,7 +38,7 @@ README này là bản đồ để rà repo: mỗi file và thư mục ghi **ai l
 | Báo cáo | `report/Nhom11_DuBaoDienNang_GiuaKy.docx` |
 | Báo cáo cuối kỳ chính thức (Google Doc `Nhom11_DuBaoDienNang_CuoiKy`) | https://docs.google.com/document/d/15f9aCTM4k6NHlXo_Y0gpuV5n2V2HTHjhSFXi7gDe7cg/edit?usp=sharing; khung gốc của Linh: `report/Nhom11_DuBaoDienNang_CuoiKy.docx` |
 | Báo cáo nháp và phân công (Google Doc, cả nhóm viết chung, mỗi mục ghi tên người viết) | https://docs.google.com/document/d/15LA4AhhtX61zjF3UKVNQ3kUsRURhfJxwHvpAHNR5DNY/edit?usp=sharing |
-| Slide | `slides/Nhom11_DuBaoDienNang_GiuaKy.pptx` (giữa kỳ) |
+| Slide | `slides/Slide_Nhom11-DuBaoDienNang.pdf` (cuối kỳ); `slides/Nhom11_DuBaoDienNang_GiuaKy.pptx` (giữa kỳ) |
 | Demo Streamlit | `app/app.py` (Nhung, N5 → N16); cách chạy ở mục 6.2 |
 | Hình, bảng tổng hợp cuối kỳ (PowerPoint, H18) | `slides/PowerPoint_tong_hop_hinh_bang_CK_Han.pptx`: mỗi trang một hình hoặc bảng, ghi file nguồn; phần của Linh: `slides/PowerPoint_tong_hop_hinh_bang_CK_Linh.pptx` |
 | Sổ thí nghiệm (RQ, kế hoạch, kết quả có link W&B, so sánh, phân công, nguồn số liệu, nhật ký, kiểm tra chéo) | Google Sheet `So_thi_nghiem_DuBaoDienNang_Nhom11`: https://docs.google.com/spreadsheets/d/1RtQVZ9b1St0k87rLDhcY1LoY_NWXwgwrkXPh-efEFhY/edit?usp=sharing |
