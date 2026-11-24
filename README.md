@@ -8,7 +8,7 @@ Thành viên:
 | Trần Đỗ Khánh Linh | 3124411151 | Thiết kế thực nghiệm, baseline, phân tích sai số, gộp báo cáo, poster | https://github.com/L83y12 |
 | Nguyễn An Nhung | 3124411203 | Bài toán, đặc trưng, mô hình, demo, slide | https://github.com/nguyenannhung9-afk |
 
-Tỷ lệ đóng góp (%) của từng người: điền sau khi nhóm chốt ở biên bản H8, mục 4 (`evidence/bien_ban_hop_2026-11-17.md`), cùng số với bảng thành viên trong báo cáo (L16).
+Tỷ lệ đóng góp (%) của từng người: điền sau khi nhóm chốt ở biên bản H8, mục 4 (`evidence/bien_ban_hop_2026-11-17.md`), cùng số với bảng thành viên trong báo cáo.
 
 README này là bản đồ để rà repo: mỗi file và thư mục ghi **ai làm** và **commit nào**. Có thể kiểm lại bằng `git log --follow -- <đường dẫn>`. Ngày 17/11/2026 Hân gom notebook và log theo từng bước, lấy `notebooks/eda_notebooks/` và `logs/eda_log/` làm mẫu. Thư mục con đặt đuôi theo thư mục cha giống `logs/eda_log/`: `eda_notebooks/`, `eda_data/`, `eda_figures/`; script riêng của từng bước nằm trong `src/<bước>_src/`, file dùng chung giữ ở gốc `src/`. Lịch sử từng file vẫn còn, xem bằng `git log --follow`. Nhật ký trước 17/11 ghi đường dẫn cũ (`notebooks/<tên>.ipynb`, `logs/<tên>.log`).
 
@@ -261,12 +261,6 @@ Người kiểm tra chạy lại notebook của người khác trên máy mình 
 - 2.075.259 dòng, 9 cột, mỗi phút từ 16/12/2006 17:24 đến 26/11/2010 21:02. Xem `data/mo_ta_goc_data/raw_data_info.md`.
 
 ## 8. Nguồn hỗ trợ
-
-| Thành viên | Công cụ | Dùng vào việc gì |
-|---|---|---|
-| Hân | Claude | Viết code notebook 08b, notebook 99_tong_hop và script kiểm tra chéo H25 (Hân chạy, kiểm tra số); chạy hộ 01_cleaning, 99 và đối chiếu E0.4–E0.8 ngày 19/11 trên máy ảo (không có Jupyter nên chạy từng ô bằng script); PowerPoint tổng hợp hình bảng; đối chiếu số trong báo cáo với log; xuất git log; sửa README; tải file kết quả lên Drive; rà và ghi sổ thí nghiệm; rà số liệu phần báo cáo của Linh |
-| Nhung | Claude | Viết code demo `app/app.py` (N5, N13, N16), code ban đầu 05a–05c và các ô log mới của 03_features theo yêu cầu, Nhung chạy thử và kiểm tra; dựng bố cục sơ đồ pipeline trên draw.io; chạy lệnh lấy bản cũ 05_models; so log và soạn nháp nhận xét khi kiểm tra chéo; soạn nội dung slide, thao tác Canva |
-| Linh | (Linh bổ sung) | |
 
 - Claude, ChatGPT, Gemini và NotebookLM được dùng hỗ trợ trình bày, rà soát câu chữ, tra cứu cú pháp và khái niệm, tóm tắt tài liệu, và kiểm tra chéo tính nhất quán giữa báo cáo, mã nguồn và Experiment Log.
 - Toàn bộ số liệu do mã nguồn nhóm tính, AI không tạo dữ liệu hay kết quả thực nghiệm.
