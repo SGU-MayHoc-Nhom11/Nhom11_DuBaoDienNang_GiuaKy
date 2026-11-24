@@ -36,7 +36,7 @@ README này là bản đồ để rà repo: mỗi file và thư mục ghi **ai l
 | Tài liệu | Vị trí |
 |---|---|
 | Báo cáo | `report/Nhom11_DuBaoDienNang_GiuaKy.docx` |
-| Báo cáo cuối kỳ (Google Doc, cả nhóm viết chung, mỗi mục ghi tên người viết) | https://docs.google.com/document/d/1_3A932cF3LDqhOQ3Do4BMN9FSCDWFhouBXjunt6Nc6I/edit; khung gốc của Linh: `report/Nhom11_DuBaoDienNang_CuoiKy.docx` |
+| Báo cáo cuối kỳ (Google Doc, cả nhóm viết chung, mỗi mục ghi tên người viết) | https://docs.google.com/document/d/15f9aCTM4k6NHlXo_Y0gpuV5n2V2HTHjhSFXi7gDe7cg/edit?usp=sharing; khung gốc của Linh: `report/Nhom11_DuBaoDienNang_CuoiKy.docx` |
 | Slide | `slides/Nhom11_DuBaoDienNang_GiuaKy.pptx` (giữa kỳ) |
 | Demo Streamlit | `app/app.py` (Nhung, N5 → N16); cách chạy ở mục 6.2 |
 | Hình, bảng tổng hợp cuối kỳ (PowerPoint, H18) | `slides/Tong_Hop_Hinh&Bang_Han.pptx`: mỗi trang một hình hoặc bảng, ghi file nguồn |
