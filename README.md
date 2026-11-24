@@ -13,15 +13,18 @@
 - **Đầu vào:** 26 đặc trưng tạo trong `notebooks/dac_trung_notebooks/03_features.ipynb`: trễ 1, 24, 168 giờ; trung bình và độ lệch chuẩn trượt 3, 24, 168 giờ; 6 phép đo tại `t`; lịch của `t+1`; cờ thiếu/điền; số phút đo.
 - **Đầu ra:** một số thực, công suất trung bình giờ `t+1`.
 - **Thước đo:** RMSE (chọn cấu hình), MAE, R², tính bằng `src/evaluate.py`.
-- **Câu hỏi nghiên cứu:** RQ1 công suất thay đổi theo thời gian thế nào; RQ2 các biến đo liên hệ thế nào với công suất; RQ3 các mô hình khác nhau thế nào về sai số dự báo `t+1`.
+- **Câu hỏi nghiên cứu:**
+- **RQ1:** công suất thay đổi thế nào theo giờ, thứ, tháng và mùa; các ngày gom lại thành những hồ sơ 24 giờ điển hình nào?
+- **RQ2:** các biến đo liên hệ thế nào với công suất `Global_active_power`; biến nào dùng làm đặc trưng được mà không gây rò rỉ?
+- **RQ3:** chỉ với thông tin đến hết giờ `t`, mô hình nào (LR, RF, XGBoost) dự báo giờ `t+1` có RMSE nhỏ nhất, và hơn baseline bao nhiêu?
 
 ## 2. Giải quyết vấn đề
 
-1. EDA dữ liệu thô mức phút trước (E0.1–E0.3) để biết dữ liệu khó ở đâu, rồi mới tiền xử lý (`01_cleaning`).
-2. Tổng hợp theo giờ, EDA theo giờ trả lời RQ1, RQ2 (E0.4–E0.8).
-3. Tạo đặc trưng, kiểm tra không rò rỉ tương lai.
-4. Baseline (Naive t−1, Naive t−24, Linear Regression), rồi Random Forest, XGBoost, XGBoost tinh chỉnh bằng GridSearchCV. Bước này trả lời RQ3: mô hình nào dự báo giờ t+1 có RMSE nhỏ nhất và hơn baseline bao nhiêu.
-5. Chọn cấu hình bằng TimeSeriesSplit 5 fold trong Train (12/2006–11/2009). Test (12/2009–11/2010) chỉ chấm một lần cho cấu hình đã chốt (EXP-018 → EXP-022), không chạy lại. Kết quả Test trả lời RQ3 ở mục 4.4 đến 4.6.
+1. EDA dữ liệu thô mức phút (E0.1–E0.3) để biết dữ liệu khó ở đâu, rồi tiền xử lý (`01_cleaning`).
+2. EDA theo giờ trả lời **RQ1** và **RQ2** (E0.4–E0.8).
+3. Tạo đặc trưng và kiểm tra không rò rỉ tương lai.
+4. Huấn luyện và so sánh mô hình: baseline (Naive t−1, Naive t−24, Linear Regression), rồi Random Forest, XGBoost, XGBoost tinh chỉnh bằng `GridSearchCV`. Bước này trả lời **RQ3**: mô hình nào có RMSE nhỏ nhất và hơn baseline bao nhiêu.
+5. Chọn cấu hình bằng `TimeSeriesSplit` 5 fold trong Train (12/2006–11/2009). Test (12/2009–11/2010) chỉ chấm một lần cho cấu hình đã chốt (EXP-018 → EXP-022), không chạy lại. Kết quả Test trả lời **RQ3** ở mục 6 và ở mục 4.4–4.6 của báo cáo.
 6. Phân tích sai số theo giờ, mùa, ngày thường và cuối tuần.
 
 ## 3. Tài liệu
@@ -252,11 +255,11 @@ Người kiểm tra chạy lại notebook của người khác trên máy mình 
 
 Thành viên:
 
-| Họ tên | MSSV | Vai trò | GitHub cá nhân | Tỉ lệ đóng góp |
-|---|---|---|---|---|
-| Cao Ngọc Hân | 3124411083 | Nhóm trưởng, phân công, kiểm tra tiến độ; dữ liệu, EDA, gom cụm, đóng gói | https://github.com/miuca13 | 34% |
-| Trần Đỗ Khánh Linh | 3124411151 | Thiết kế thực nghiệm, baseline, phân tích sai số, gộp báo cáo, poster | https://github.com/L83y12 | 33% |
-| Nguyễn An Nhung | 3124411203 | Bài toán, đặc trưng, mô hình, demo, slide | https://github.com/nguyenannhung9-afk | 33% |
+| Họ tên | MSSV | Vai trò | Phần công việc | Tỉ lệ đóng góp | GitHub cá nhân |
+|---|---|---|---|---|---|
+| Cao Ngọc Hân | 3124411083 | Nhóm trưởng; phụ trách phân công, kiểm tra tiến độ; dữ liệu, EDA, gom cụm, tổng hợp và đóng gói | Làm sạch dữ liệu và tổng hợp theo giờ (PRE-01); EDA E0.1–E0.8 (kiểm tra dữ liệu thô, thiếu dữ liệu, phân bố, theo giờ/thứ/tháng, chu kỳ, tương quan); gom cụm ngày (08a, 08b); tổng hợp và kiểm tra log (99); quản lý GitHub Issues và đóng gói nộp bài | 34% | https://github.com/miuca13 |
+| Trần Đỗ Khánh Linh | 3124411151 | Thiết kế thực nghiệm, baseline, phân tích sai số, gộp báo cáo, poster | Thiết kế cách chia dữ liệu và hàm đánh giá chung (`src/split.py`, `src/evaluate.py`); baseline Naive t−1, Naive t−24, hồi quy tuyến tính (EXP-001 → 006); phân tích sai số trên Test từ mô hình đã lưu (ERR); kiểm tra chênh lệch qua 5 fold (FOLD); gộp báo cáo và làm poster | 33% | https://github.com/L83y12 |
+| Nguyễn An Nhung | 3124411203 | Bài toán, đặc trưng, mô hình, demo, slide | Xây dựng 26 đặc trưng và kiểm tra rò rỉ dữ liệu (03_features); huấn luyện Random Forest, XGBoost mặc định và tinh chỉnh (EXP-011 → 013); sai số trên Train (EXP-015 → 017); chạy Test một lần (EXP-018 → 022); tinh chỉnh Random Forest (EXP-023 → 025); đặc trưng quan trọng (IMP); demo, slide | 33% | https://github.com/nguyenannhung9-afk |
 
 
 ## 9. Tài liệu tham khảo
