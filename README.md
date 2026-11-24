@@ -28,7 +28,7 @@ Thành viên:
 
 **Vì sao ghi log:** mỗi lần chạy notebook tạo một file log riêng có ngày giờ, tên người chạy và toàn bộ output console. Nhờ vậy mỗi con số trong báo cáo truy được về một lần chạy thật, và các lần chạy lại hay chạy lỗi vẫn để lại dấu vết. Log nằm trong `logs/<bước>_log/`, cùng tên bước với thư mục notebook.
 
-## 3. Tài liệu ở đâu
+## 3. Tài liệu
 
 | Tài liệu | Vị trí |
 |---|---|
