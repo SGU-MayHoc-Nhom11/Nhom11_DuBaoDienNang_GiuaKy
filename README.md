@@ -36,11 +36,12 @@ README này là bản đồ để rà repo: mỗi file và thư mục ghi **ai l
 | Tài liệu | Vị trí |
 |---|---|
 | Báo cáo | `report/Nhom11_DuBaoDienNang_GiuaKy.docx` |
-| Báo cáo cuối kỳ (Google Doc, cả nhóm viết chung, mỗi mục ghi tên người viết) | https://docs.google.com/document/d/15f9aCTM4k6NHlXo_Y0gpuV5n2V2HTHjhSFXi7gDe7cg/edit?usp=sharing; khung gốc của Linh: `report/Nhom11_DuBaoDienNang_CuoiKy.docx` |
+| Báo cáo cuối kỳ chính thức (Google Doc `Nhom11_DuBaoDienNang_CuoiKy`) | https://docs.google.com/document/d/15f9aCTM4k6NHlXo_Y0gpuV5n2V2HTHjhSFXi7gDe7cg/edit?usp=sharing; khung gốc của Linh: `report/Nhom11_DuBaoDienNang_CuoiKy.docx` |
+| Báo cáo nháp và phân công (Google Doc, cả nhóm viết chung, mỗi mục ghi tên người viết) | https://docs.google.com/document/d/15LA4AhhtX61zjF3UKVNQ3kUsRURhfJxwHvpAHNR5DNY/edit?usp=sharing |
 | Slide | `slides/Nhom11_DuBaoDienNang_GiuaKy.pptx` (giữa kỳ) |
 | Demo Streamlit | `app/app.py` (Nhung, N5 → N16); cách chạy ở mục 6.2 |
-| Hình, bảng tổng hợp cuối kỳ (PowerPoint, H18) | `slides/Tong_Hop_Hinh&Bang_Han.pptx`: mỗi trang một hình hoặc bảng, ghi file nguồn |
-| Sổ thí nghiệm (RQ, kế hoạch, kết quả có link W&B, so sánh, phân công, nguồn số liệu, nhật ký, kiểm tra chéo) | Google Sheet `So_thi_nghiem_DuBaoDienNang_Nhom11`: https://docs.google.com/spreadsheets/d/1RtQVZ9b1St0k87rLDhcY1LoY_NWXwgwrkXPh-efEFhY |
+| Hình, bảng tổng hợp cuối kỳ (PowerPoint, H18) | `slides/PowerPoint_tong_hop_hinh_bang_CK_Han.pptx`: mỗi trang một hình hoặc bảng, ghi file nguồn; phần của Linh: `slides/PowerPoint_tong_hop_hinh_bang_CK_Linh.pptx` |
+| Sổ thí nghiệm (RQ, kế hoạch, kết quả có link W&B, so sánh, phân công, nguồn số liệu, nhật ký, kiểm tra chéo) | Google Sheet `So_thi_nghiem_DuBaoDienNang_Nhom11`: https://docs.google.com/spreadsheets/d/1RtQVZ9b1St0k87rLDhcY1LoY_NWXwgwrkXPh-efEFhY/edit?usp=sharing |
 | Nhật ký thực nghiệm gốc (EXP-001 → EXP-025) | `logs/experiment_log.xlsx` |
 | W&B | project `cuoi-ky-du-bao-dien-nang`: https://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang; danh sách link `logs/wandb_links_experiment_log.csv` |
 | Log từng lần chạy | `logs/<bước>_log/` |
@@ -48,10 +49,11 @@ README này là bản đồ để rà repo: mỗi file và thư mục ghi **ai l
 | Bảng tổng kết mô hình | `tong_ket_mo_hinh/`; bảng cuối kỳ `tong_ket_mo_hinh/bang_tong_hop_CK.csv` (sinh bởi `99_tong_hop_Han`) |
 | Nhật ký cá nhân | `nhat_ky/<Tên>.md` |
 | Minh chứng | `evidence/` |
-| Kết quả thí nghiệm, mô hình lớn (Google Drive) | `Nhom11_CuoiKy_KetQua`: https://drive.google.com/drive/folders/1AGQbArTcCdNnMmWiS23X4Wjw61JWDXlT (thư mục con đặt tên giống `notebooks/`) |
+| Kết quả thí nghiệm, mô hình lớn (Google Drive) | `Nhom11_CuoiKy_KetQua`: https://drive.google.com/drive/folders/1AGQbArTcCdNnMmWiS23X4Wjw61JWDXlT?usp=drive_link (thư mục con đặt tên giống `notebooks/`) |
 | Hình, bảng tổng hợp (Google Slides) | `Nhom11_CuoiKy_Hinh`: https://docs.google.com/presentation/d/1TfDbwqyN7x_2i9r1XlfEE9hwcJ2DJYENgE6I3fnfJhw |
 | Phân công từng việc | GitHub Issues của repo, mỗi việc một issue, tên issue bắt đầu bằng mã việc (ví dụ `[L25]`); PR ghi `Closes #<số>` |
 | Quy ước nhóm | `QUY_UOC_NHOM11.md` |
+| Repo GitHub | https://github.com/SGU-MayHoc-Nhom11/Nhom11_DuBaoDienNang_GiuaKy |
 
 ## 4. Cây thư mục, người làm và commit
 
