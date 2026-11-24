@@ -46,7 +46,6 @@
 | Bảng tổng kết mô hình | `tong_ket_mo_hinh/`; bảng cuối kỳ `tong_ket_mo_hinh/bang_tong_hop_CK.csv` (sinh bởi `99_tong_hop_Han`) |
 | Minh chứng | `evidence/` |
 | Kết quả thí nghiệm, mô hình lớn (Google Drive) | `Nhom11_CuoiKy_KetQua`: https://drive.google.com/drive/folders/1AGQbArTcCdNnMmWiS23X4Wjw61JWDXlT?usp=drive_link (thư mục con đặt tên giống `notebooks/`) |
-| Phân công từng việc | GitHub Issues của repo, mỗi việc một issue, tên issue bắt đầu bằng mã việc; PR ghi `Closes #<số>` |
 | Quy ước nhóm | `QUY_UOC_NHOM11.md` |
 | Repo GitHub | https://github.com/SGU-MayHoc-Nhom11/Nhom11_DuBaoDienNang_GiuaKy |
 
