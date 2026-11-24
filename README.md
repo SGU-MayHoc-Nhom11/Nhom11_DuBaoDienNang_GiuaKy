@@ -5,7 +5,7 @@
 - *Individual Household Electric Power Consumption* – Hebrail & Bérard (2012), UCI Machine Learning Repository. DOI `10.24432/C58K54`, giấy phép CC BY 4.0. Hân tải ngày 30/10/2026.
 - ZIP trong `data/raw/` (19,68 MB), SHA-256 `9f84b46ade8a2d8e1286ec4b2b6c2987a45a755c59f263be3b3b3d10dfbda3ff`. Giải nén ra `household_power_consumption.txt` (126,80 MB, không đưa lên GitHub), SHA-256 `4259c9d7ece5dbee9ab8d53682baac68d791c864f0f64a52b4043cb3b90894b7`.
 - 2.075.259 dòng, 9 cột, mỗi phút từ 16/12/2006 17:24 đến 26/11/2010 21:02. Xem `data/mo_ta_goc_data/raw_data_info.md`.
-- Link tài liệu : https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption
+- Link dữ liệu : https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption
 
 ## 1. Bài toán
 
