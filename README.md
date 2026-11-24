@@ -1,29 +1,74 @@
-# Nhóm 11 – Dự báo công suất tiêu thụ điện năng hộ gia đình
+# ⚡ Nhóm 11 – Dự báo công suất tiêu thụ điện năng hộ gia đình
 
-## Nguồn dữ liệu
+> Dự báo `Global_active_power` trung bình của **giờ kế tiếp (t+1)** cho một hộ gia đình ở Sceaux (Pháp), từ dữ liệu đo mỗi phút trong gần 4 năm.
+
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white) ![XGBoost](https://img.shields.io/badge/XGBoost-EC6B23) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+
+**🔗 Liên kết nhanh:** 📄 [Báo cáo](https://docs.google.com/document/d/15f9aCTM4k6NHlXo_Y0gpuV5n2V2HTHjhSFXi7gDe7cg/edit?usp=sharing) · 🎞️ [Slide](slides/Slide_Nhom11-DuBaoDienNang.pdf) · 🚀 [Demo](app/app.py) · 📓 [Sổ thí nghiệm](https://docs.google.com/spreadsheets/d/1RtQVZ9b1St0k87rLDhcY1LoY_NWXwgwrkXPh-efEFhY/edit?usp=sharing) · 📊 [W&B](https://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang) · 🗂️ [Drive](https://drive.google.com/drive/folders/1AGQbArTcCdNnMmWiS23X4Wjw61JWDXlT?usp=drive_link)
+
+---
+
+## 🏆 Kết quả chính
+
+Kết quả trên tập **Test** (12/2009–11/2010), chấm một lần cho mỗi cấu hình đã chốt:
+
+| Mô hình | RMSE Test | R² Test |
+|---|---:|---:|
+| Naive t−1 | 0,6282 | 0,3884 |
+| Naive t−24 | 0,8411 | −0,0964 |
+| Linear Regression | 0,5471 | 0,5361 |
+| Random Forest mặc định | 0,4841 | 0,6367 |
+| **XGBoost tối ưu (mô hình cuối)** | **0,4750** | **0,6504** |
+
+> **Mô hình cuối:** XGBoost tối ưu, chọn theo RMSE CV-Train thấp nhất (0,5294, EXP-013). Số liệu lấy từ `logs/experiment_log.xlsx`.
+
+## 👥 Thành viên
+
+| Họ tên | MSSV | Vai trò | GitHub cá nhân | Tỉ lệ đóng góp |
+|---|---|---|---|---|
+| Cao Ngọc Hân | 3124411083 | Nhóm trưởng; dữ liệu, EDA, gom cụm, đóng gói | https://github.com/miuca13 | 34% |
+| Trần Đỗ Khánh Linh | 3124411151 | Thiết kế thực nghiệm, baseline, phân tích sai số, gộp báo cáo, poster | https://github.com/L83y12 | 33% |
+| Nguyễn An Nhung | 3124411203 | Bài toán, đặc trưng, mô hình, demo, slide | https://github.com/nguyenannhung9-afk | 33% |
+
+## 📑 Nội dung
+
+1. Nguồn dữ liệu
+2. Bài toán
+3. Cách làm
+4. Tài liệu
+5. Cây thư mục
+6. Bảng tổng hợp thí nghiệm
+7. Cách chạy lại
+8. Nguồn hỗ trợ
+9. Tài liệu tham khảo
+
+## 🗂️ 1. Nguồn dữ liệu
 
 - *Individual Household Electric Power Consumption* – Hebrail & Bérard (2012), UCI Machine Learning Repository. DOI `10.24432/C58K54`, giấy phép CC BY 4.0. Hân tải ngày 30/10/2026.
 - ZIP trong `data/raw/` (19,68 MB), SHA-256 `9f84b46ade8a2d8e1286ec4b2b6c2987a45a755c59f263be3b3b3d10dfbda3ff`. Giải nén ra `household_power_consumption.txt` (126,80 MB, không đưa lên GitHub), SHA-256 `4259c9d7ece5dbee9ab8d53682baac68d791c864f0f64a52b4043cb3b90894b7`.
 - 2.075.259 dòng, 9 cột, mỗi phút từ 16/12/2006 17:24 đến 26/11/2010 21:02. Xem `data/mo_ta_goc_data/raw_data_info.md`.
 
-## 1. Bài toán
+## 🎯 2. Bài toán
 
 - **Bài toán:** hồi quy chuỗi thời gian có giám sát. Dự báo `Global_active_power` (kW) trung bình của giờ kế tiếp `t+1`, từ thông tin có đến hết giờ `t`.
 - **Đầu vào:** 26 đặc trưng tạo trong `notebooks/dac_trung_notebooks/03_features.ipynb`: trễ 1, 24, 168 giờ; trung bình và độ lệch chuẩn trượt 3, 24, 168 giờ; 6 phép đo tại `t`; lịch của `t+1`; cờ thiếu/điền; số phút đo.
 - **Đầu ra:** một số thực, công suất trung bình giờ `t+1`.
 - **Thước đo:** RMSE (chọn cấu hình), MAE, R², tính bằng `src/evaluate.py`.
-- **Câu hỏi nghiên cứu:** RQ1 công suất thay đổi theo thời gian thế nào; RQ2 các biến đo liên hệ thế nào với công suất; RQ3 các mô hình khác nhau thế nào về sai số dự báo `t+1`.
+- **Câu hỏi nghiên cứu:**
+- **RQ1:** công suất thay đổi thế nào theo giờ, thứ, tháng và mùa; các ngày gom lại thành những hồ sơ 24 giờ điển hình nào?
+- **RQ2:** các biến đo liên hệ thế nào với công suất `Global_active_power`; biến nào dùng làm đặc trưng được mà không gây rò rỉ?
+- **RQ3:** chỉ với thông tin đến hết giờ `t`, mô hình nào (LR, RF, XGBoost) dự báo giờ `t+1` có RMSE nhỏ nhất, và hơn baseline bao nhiêu?
 
-## 2. Giải quyết vấn đề
+## 🧭 3. Cách làm
 
-1. EDA dữ liệu thô mức phút trước (E0.1–E0.3) để biết dữ liệu khó ở đâu, rồi mới tiền xử lý (`01_cleaning`).
-2. Tổng hợp theo giờ, EDA theo giờ trả lời RQ1, RQ2 (E0.4–E0.8).
-3. Tạo đặc trưng, kiểm tra không rò rỉ tương lai.
-4. Baseline (Naive t−1, Naive t−24, Linear Regression), rồi Random Forest, XGBoost, XGBoost tinh chỉnh bằng `GridSearchCV`.
-5. Chọn cấu hình bằng `TimeSeriesSplit` 5 fold trong Train (12/2006–11/2009). Test (12/2009–11/2010) chỉ chấm một lần cho cấu hình đã chốt (EXP-018 → EXP-022), không chạy lại.
+1. EDA dữ liệu thô mức phút (E0.1–E0.3) để biết dữ liệu khó ở đâu, rồi tiền xử lý (`01_cleaning`).
+2. EDA theo giờ trả lời **RQ1** và **RQ2** (E0.4–E0.8).
+3. Tạo đặc trưng và kiểm tra không rò rỉ tương lai.
+4. Huấn luyện và so sánh mô hình: baseline (Naive t−1, Naive t−24, Linear Regression), rồi Random Forest, XGBoost, XGBoost tinh chỉnh bằng `GridSearchCV`. Bước này trả lời **RQ3**: mô hình nào có RMSE nhỏ nhất và hơn baseline bao nhiêu.
+5. Chọn cấu hình bằng `TimeSeriesSplit` 5 fold trong Train (12/2006–11/2009). Test (12/2009–11/2010) chỉ chấm một lần cho cấu hình đã chốt (EXP-018 → EXP-022), không chạy lại. Kết quả Test trả lời **RQ3** ở mục 6 và ở mục 4.4–4.6 của báo cáo.
 6. Phân tích sai số theo giờ, mùa, ngày thường và cuối tuần.
 
-## 3. Tài liệu
+## 📚 4. Tài liệu
 
 | Tài liệu | Vị trí |
 |---|---|
@@ -31,7 +76,7 @@
 | Báo cáo cuối kỳ chính thức (Google Doc `Nhom11_DuBaoDienNang_CuoiKy`) | https://docs.google.com/document/d/15f9aCTM4k6NHlXo_Y0gpuV5n2V2HTHjhSFXi7gDe7cg/edit?usp=sharing; khung gốc của Linh: `report/Nhom11_DuBaoDienNang_CuoiKy.docx` |
 | Báo cáo nháp và phân công (Google Doc, cả nhóm viết chung, mỗi mục ghi tên người viết) | https://docs.google.com/document/d/15LA4AhhtX61zjF3UKVNQ3kUsRURhfJxwHvpAHNR5DNY/edit?usp=sharing |
 | Slide | `slides/Slide_Nhom11-DuBaoDienNang.pdf` (cuối kỳ); `slides/Nhom11_DuBaoDienNang_GiuaKy.pptx` (giữa kỳ) |
-| Demo Streamlit | `app/app.py` (Nhung, N5 → N16); cách chạy ở mục 6.2 |
+| Demo Streamlit | `app/app.py` (Nhung, N5 → N16); cách chạy ở mục 7.2 |
 | Hình, bảng tổng hợp cuối kỳ (PowerPoint, H18) | `slides/PowerPoint_tong_hop_hinh_bang_CK_Han.pptx`: mỗi trang một hình hoặc bảng, ghi file nguồn; phần của Linh: `slides/PowerPoint_tong_hop_hinh_bang_CK_Linh.pptx` |
 | Sổ thí nghiệm (RQ, kế hoạch, kết quả có link W&B, so sánh, phân công, nguồn số liệu, nhật ký, kiểm tra chéo) | Google Sheet `So_thi_nghiem_DuBaoDienNang_Nhom11`: https://docs.google.com/spreadsheets/d/1RtQVZ9b1St0k87rLDhcY1LoY_NWXwgwrkXPh-efEFhY/edit?usp=sharing |
 | Nhật ký thực nghiệm gốc (EXP-001 → EXP-025) | `logs/experiment_log.xlsx` |
@@ -47,7 +92,10 @@
 | Quy ước nhóm | `QUY_UOC_NHOM11.md` |
 | Repo GitHub | https://github.com/SGU-MayHoc-Nhom11/Nhom11_DuBaoDienNang_GiuaKy |
 
-## 4. Cây thư mục, người làm và commit
+## 🌳 5. Cây thư mục, người làm và commit
+
+<details>
+<summary>Bấm để xem cây thư mục đầy đủ</summary>
 
 ```text
 data/                                     gom theo bước ngày 17/11 (c3bfb65), giống notebooks/ và logs/
@@ -166,8 +214,9 @@ QUY_UOC_NHOM11.md                         Linh, Nhung (ea2f390 → 0ace656)
 requirements.txt                          Linh (d2d7a08 → 71808d3)
 ```
 
-## 5. Bảng tổng hợp thí nghiệm
+</details>
 
+## 🧪 6. Bảng tổng hợp thí nghiệm
 
 | Mã | RQ | Chứng minh gì | Ai | Làm thế nào | Ngày | Notebook | Log | Kết quả chính |
 |---|---|---|---|---|---|---|---|---|
@@ -196,9 +245,10 @@ requirements.txt                          Linh (d2d7a08 → 71808d3)
 | ERR | RQ3 | Mô hình sai ở đâu trên Test | Linh | Tính lại từ mô hình đã lưu, không train lại | 02–07/11 | `phan_tich_sai_so_notebooks/phien_ban_cu/06_…` | – | RMSE tính lại khớp EXP-018 → 022 |
 | FOLD | RQ3 | Chênh lệch ổn định qua fold không | Linh | So sánh cặp theo 5 fold | 06/11 | `src/phan_tich_sai_so_src/day6_fold_diagnostics.py` | – | XGB tối ưu thấp hơn Naive t−1 ở 5/5 fold |
 
-## 6. Cách chạy lại
+## ▶️ 7. Cách chạy lại
 
-### 6.1 Cài đặt
+
+### 7.1 Cài đặt
 
 Dùng môi trường ảo riêng: `requirements.txt` ghim cứng phiên bản (`pandas==2.3.3`, `scikit-learn==1.7.2`, `xgboost==3.4.1`…), cài thẳng vào môi trường chung (ví dụ `base` của conda) sẽ hạ hoặc nâng các gói đang có. Mỗi lệnh một dòng, không chép phần chú thích vào terminal.
 
@@ -229,9 +279,9 @@ Giải nén `data/raw/individual+household+electric+power+consumption.zip` vào 
 
 Mỗi lần chạy notebook tạo một file `logs/<bước>_log/<năm-tháng-ngày>_<giờphút>_<tên notebook>.log` (ô log PL1 bản 2 ở đầu notebook).
 
-### 6.2 Chạy demo
+### 7.2 Chạy demo
 
-Demo chỉ nạp mô hình cuối `models/xgboost_best_train_cv.joblib` và đọc `data/processed/features.csv`, `hourly_clean.csv`; không huấn luyện, không chấm Test. Trong môi trường ở mục 6.1:
+Demo chỉ nạp mô hình cuối `models/xgboost_best_train_cv.joblib` và đọc `data/processed/features.csv`, `hourly_clean.csv`; không huấn luyện, không chấm Test. Trong môi trường ở mục 7.1:
 
 ```bash
 python -m streamlit run app/app.py
@@ -239,27 +289,19 @@ python -m streamlit run app/app.py
 
 Trình duyệt mở `http://localhost:8501`. Chọn ngày và giờ t để xem dự báo công suất giờ t+1 và biểu đồ 24 giờ trước; chế độ "Nhập mức tiêu thụ gần đây" cho nhập công suất 3 giờ gần nhất để xem dự báo giả định. Giờ thuộc khoảng thiếu dữ liệu (ví dụ 17–22/08/2010) báo "Không có dữ liệu để dự báo".
 
-### 6.3 Kiểm tra chéo
+### 7.3 Kiểm tra chéo
 
 Người kiểm tra chạy lại notebook của người khác trên máy mình từ `main` mới nhất, không commit notebook của người khác; log để trong `logs/<bước>_log/kiem_tra_cheo/` với đuôi `_KT_<Tên>`, nhận xét ghi ở tab Kiểm tra chéo của sổ thí nghiệm. Ví dụ `src/tong_hop_src/kiem_tra_cheo_H25_Han.py` chạy lại 03, 05a–05e, 05_models trong một git worktree tạm và ghi bảng so sánh `logs/mo_hinh_log/kiem_tra_cheo/H25_so_sanh_KT_Han.csv`.
 
 
-## 8. Nguồn hỗ trợ
+
+## 🤖 8. Nguồn hỗ trợ
 
 - Claude, ChatGPT, Gemini và NotebookLM được dùng hỗ trợ trình bày, rà soát câu chữ, tra cứu cú pháp và khái niệm, tóm tắt tài liệu, và kiểm tra chéo tính nhất quán giữa báo cáo, mã nguồn và Experiment Log.
 - Toàn bộ số liệu do mã nguồn nhóm tính, AI không tạo dữ liệu hay kết quả thực nghiệm.
 - Nội dung được kiểm tra lại và người thực hiện chịu trách nhiệm về phần mình nộp.
 
-Thành viên:
-
-| Họ tên | MSSV | Vai trò | GitHub cá nhân | Tỉ lệ đóng góp |
-|---|---|---|---|---|
-| Cao Ngọc Hân | 3124411083 | Nhóm trưởng; dữ liệu, EDA, gom cụm, đóng gói | https://github.com/miuca13 | 34% |
-| Trần Đỗ Khánh Linh | 3124411151 | Thiết kế thực nghiệm, baseline, phân tích sai số, gộp báo cáo, poster | https://github.com/L83y12 | 33% |
-| Nguyễn An Nhung | 3124411203 | Bài toán, đặc trưng, mô hình, demo, slide | https://github.com/nguyenannhung9-afk | 33% |
-
-
-## 9. Tài liệu tham khảo
+## 📖 9. Tài liệu tham khảo
 
 Danh sách tạm, gom từ phần viết của 3 người; Linh chốt kiểu trích dẫn và danh sách cuối ở L18.
 
