@@ -264,8 +264,8 @@ Người kiểm tra chạy lại notebook của người khác trên máy mình 
 
 | Thành viên | Công cụ | Dùng vào việc gì |
 |---|---|---|
-| Hân | Claude (Cowork) | Soạn và chạy notebook 99_tong_hop, script kiểm tra chéo H25, PowerPoint tổng hợp hình bảng; đối chiếu số trong báo cáo với log; xuất git log; ghi sổ thí nghiệm. Các lần Claude chạy hộ ghi rõ trong `nhat_ky/Han.md` |
-| Nhung | Claude | Viết code demo `app/app.py` theo yêu cầu (ghi trong đầu file), dựng bố cục sơ đồ pipeline trên draw.io, so log khi kiểm tra chéo (`nhat_ky/Nhung.md`) |
+| Hân | Claude | Viết code notebook 08b, notebook 99_tong_hop và script kiểm tra chéo H25 (Hân chạy, kiểm tra số); chạy hộ 01_cleaning, 99 và đối chiếu E0.4–E0.8 ngày 19/11 trên máy ảo (không có Jupyter nên chạy từng ô bằng script); PowerPoint tổng hợp hình bảng; đối chiếu số trong báo cáo với log; xuất git log; sửa README; tải file kết quả lên Drive; rà và ghi sổ thí nghiệm; rà số liệu phần báo cáo của Linh |
+| Nhung | Claude | Viết code demo `app/app.py` (N5, N13, N16), code ban đầu 05a–05c và các ô log mới của 03_features theo yêu cầu, Nhung chạy thử và kiểm tra; dựng bố cục sơ đồ pipeline trên draw.io; chạy lệnh lấy bản cũ 05_models; so log và soạn nháp nhận xét khi kiểm tra chéo; soạn nội dung slide, thao tác Canva |
 | Linh | (Linh bổ sung) | |
 
 - Claude, ChatGPT, Gemini và NotebookLM được dùng hỗ trợ trình bày, rà soát câu chữ, tra cứu cú pháp và khái niệm, tóm tắt tài liệu, và kiểm tra chéo tính nhất quán giữa báo cáo, mã nguồn và Experiment Log.

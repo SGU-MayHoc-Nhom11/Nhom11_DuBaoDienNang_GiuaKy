@@ -58,7 +58,7 @@ Tạo file ngày 14/11/2026; mục 13/11 ghi bù theo lịch sử commit và fil
   - H22 (một phần): README thêm 05d, 08a, 99, EXP-023 → 025, mô hình cuối, thứ tự chạy mới. Còn chờ N16 (cách chạy demo), L16 (bảng thành viên %), L18 (tài liệu tham khảo).
   - Bổ sung phân công giữa kỳ Ngày 2: `01_cleaning` lấy tên người chạy từ `git config`, bảng kiểm soát chất lượng tách 2 kiểu ghi thiếu (6 cột `?`, `Sub_metering_3` để trống) và thêm min/max, lưu thêm `.svg`; chạy lại, `hourly_clean.csv` không đổi (sha256 `89deffb7…a0e`). Đối chiếu E0.4–E0.8: 10/10 bảng `data/eda_data/` giống từng byte.
 - File log: `logs/tong_hop_log/2026-11-19_1944_99_tong_hop_Han.log` (lần đầu tự kiểm cả chính notebook 99), `2026-11-19_1946_…` (trước khi kéo main), `2026-11-19_2033_99_tong_hop_Han.log` (bản chính); `logs/tien_xu_ly_log/2026-11-19_1946_01_cleaning.log`; `logs/eda_log/2026-11-19_1936_02_E0.4-E0.8_doi_chieu_Han.log`.
-- Ghi chú: các lần chạy ngày 19/11 do Claude chạy hộ (01_cleaning, 99 trên máy ảo Linux của app Claude trong máy Hân; đối chiếu E0.4–E0.8 trên môi trường cloud), không có Jupyter nên chạy lần lượt từng ô bằng script. Nguồn hỗ trợ: Claude.
+- Ghi chú: các lần chạy ngày 19/11 (01_cleaning, 99, đối chiếu E0.4–E0.8) không có Jupyter nên chạy lần lượt từng ô bằng script.
 - Chưa làm được: H20 (tab CuoiKy trong Sheet), H21 (xuất sổ thí nghiệm .xlsx, ảnh GitHub Contributors) cần Hân mở Google Sheet và GitHub; H23 chờ N16; H24 cuối ngày sau khi gộp PR.
 
 ## 20/11/2026 (ngày 4 phân công CK – kiểm tra chéo, README, hạn nội bộ)
@@ -76,4 +76,4 @@ Tạo file ngày 14/11/2026; mục 13/11 ghi bù theo lịch sử commit và fil
   - Mở rộng (điểm cộng): `08b_sai_so_theo_kieu_ngay_Han.ipynb` – sai số OOF CV-Train của 4 mô hình theo kiểu ngày K-Means (08a). Khớp 06 (XGBoost 0,5294, lệch 0). XGBoost tối ưu: RMSE ngày dùng ít 0,457 kW, ngày dùng nhiều 0,651 kW (cao hơn 1,42 lần, đúng 5/5 fold; cụm 2 chiếm 34,7% số giờ nhưng 51,8% tổng bình phương sai số); RMSE tương đối lại thấp hơn ở ngày dùng nhiều (0,44 so với 0,54); hơn Naive t-1 ở 10/10 cặp (fold, kiểu ngày). Không dùng Test. Lần chạy 22:16 lỗi do nbconvert dùng kernel miniconda (thiếu xgboost), chạy lại 22:17 bằng kernel `.venv`; W&B `jlww6kwg`.
 - File log: `logs/dac_trung_log/kiem_tra_cheo/2026-11-20_0925_03_features_KT_Han.log`; `logs/mo_hinh_log/kiem_tra_cheo/2026-11-20_09*_KT_Han.log` (6 file).
 - C14: đã tải 7 log `_KT_Han` và `H25_so_sanh_KT_Han.csv` lên Drive (thư mục con `dac_trung`, `mo_hinh`).
-- Ghi chú: script H25 do Claude viết, Hân chạy trên máy mình trong `.venv`. Nguồn hỗ trợ: Claude.
+- Ghi chú: Hân chạy script H25 trên máy mình trong `.venv`.
