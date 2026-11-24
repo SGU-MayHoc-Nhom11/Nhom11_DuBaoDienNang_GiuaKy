@@ -5,6 +5,7 @@
 - *Individual Household Electric Power Consumption* – Hebrail & Bérard (2012), UCI Machine Learning Repository. DOI `10.24432/C58K54`, giấy phép CC BY 4.0. Hân tải ngày 30/10/2026.
 - ZIP trong `data/raw/` (19,68 MB), SHA-256 `9f84b46ade8a2d8e1286ec4b2b6c2987a45a755c59f263be3b3b3d10dfbda3ff`. Giải nén ra `household_power_consumption.txt` (126,80 MB, không đưa lên GitHub), SHA-256 `4259c9d7ece5dbee9ab8d53682baac68d791c864f0f64a52b4043cb3b90894b7`.
 - 2.075.259 dòng, 9 cột, mỗi phút từ 16/12/2006 17:24 đến 26/11/2010 21:02. Xem `data/mo_ta_goc_data/raw_data_info.md`.
+- Link tài liệu : https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption
 
 ## 1. Bài toán
 
@@ -27,23 +28,22 @@
 
 | Tài liệu | Vị trí |
 |---|---|
+| Tài liệu gốc | https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption |
 | Báo cáo | `report/Nhom11_DuBaoDienNang_GiuaKy.docx` |
-| Báo cáo cuối kỳ chính thức (Google Doc `Nhom11_DuBaoDienNang_CuoiKy`) | https://docs.google.com/document/d/15f9aCTM4k6NHlXo_Y0gpuV5n2V2HTHjhSFXi7gDe7cg/edit?usp=sharing; khung gốc của Linh: `report/Nhom11_DuBaoDienNang_CuoiKy.docx` |
-| Báo cáo nháp và phân công (Google Doc, cả nhóm viết chung, mỗi mục ghi tên người viết) | https://docs.google.com/document/d/15LA4AhhtX61zjF3UKVNQ3kUsRURhfJxwHvpAHNR5DNY/edit?usp=sharing |
+| Báo cáo cuối kỳ chính thức (Google Doc `Nhom11_DuBaoDienNang_CuoiKy`) | https://docs.google.com/document/d/15f9aCTM4k6NHlXo_Y0gpuV5n2V2HTHjhSFXi7gDe7cg/edit?usp=sharing; khung gốc: `report/Nhom11_DuBaoDienNang_CuoiKy.docx` |
+| Báo cáo nháp và phân công | https://docs.google.com/document/d/15LA4AhhtX61zjF3UKVNQ3kUsRURhfJxwHvpAHNR5DNY/edit?usp=sharing |
 | Slide | `slides/Slide_Nhom11-DuBaoDienNang.pdf` (cuối kỳ); `slides/Nhom11_DuBaoDienNang_GiuaKy.pptx` (giữa kỳ) |
-| Demo Streamlit | `app/app.py` (Nhung, N5 → N16); cách chạy ở mục 6.2 |
-| Hình, bảng tổng hợp cuối kỳ (PowerPoint, H18) | `slides/PowerPoint_tong_hop_hinh_bang_CK_Han.pptx`: mỗi trang một hình hoặc bảng, ghi file nguồn; phần của Linh: `slides/PowerPoint_tong_hop_hinh_bang_CK_Linh.pptx` |
+| Demo Streamlit | `app/app.py` ; cách chạy ở mục 6.2 |
+| Hình, bảng tổng hợp cuối kỳ (PowerPoint) | `slides/PowerPoint_tong_hop_hinh_bang_CK_Han.pptx`: mỗi trang một hình hoặc bảng, ghi file nguồn: `slides/PowerPoint_tong_hop_hinh_bang_CK_Linh.pptx` |
 | Sổ thí nghiệm (RQ, kế hoạch, kết quả có link W&B, so sánh, phân công, nguồn số liệu, nhật ký, kiểm tra chéo) | Google Sheet `So_thi_nghiem_DuBaoDienNang_Nhom11`: https://docs.google.com/spreadsheets/d/1RtQVZ9b1St0k87rLDhcY1LoY_NWXwgwrkXPh-efEFhY/edit?usp=sharing |
 | Nhật ký thực nghiệm gốc (EXP-001 → EXP-025) | `logs/experiment_log.xlsx` |
 | W&B | project `cuoi-ky-du-bao-dien-nang`: https://forge.coreweave.com/wandb/sgu-mayhoc-nhom11/cuoi-ky-du-bao-dien-nang; danh sách link `logs/wandb_links_experiment_log.csv` |
 | Log từng lần chạy | `logs/<bước>_log/` |
 | Kết quả từng thí nghiệm (bảng từng fold, đối chiếu) | `thi_nghiem/` |
 | Bảng tổng kết mô hình | `tong_ket_mo_hinh/`; bảng cuối kỳ `tong_ket_mo_hinh/bang_tong_hop_CK.csv` (sinh bởi `99_tong_hop_Han`) |
-| Nhật ký cá nhân | `nhat_ky/<Tên>.md` |
 | Minh chứng | `evidence/` |
 | Kết quả thí nghiệm, mô hình lớn (Google Drive) | `Nhom11_CuoiKy_KetQua`: https://drive.google.com/drive/folders/1AGQbArTcCdNnMmWiS23X4Wjw61JWDXlT?usp=drive_link (thư mục con đặt tên giống `notebooks/`) |
-| Hình, bảng tổng hợp (Google Slides) | `Nhom11_CuoiKy_Hinh`: https://docs.google.com/presentation/d/1TfDbwqyN7x_2i9r1XlfEE9hwcJ2DJYENgE6I3fnfJhw |
-| Phân công từng việc | GitHub Issues của repo, mỗi việc một issue, tên issue bắt đầu bằng mã việc (ví dụ `[L25]`); PR ghi `Closes #<số>` |
+| Phân công từng việc | GitHub Issues của repo, mỗi việc một issue, tên issue bắt đầu bằng mã việc; PR ghi `Closes #<số>` |
 | Quy ước nhóm | `QUY_UOC_NHOM11.md` |
 | Repo GitHub | https://github.com/SGU-MayHoc-Nhom11/Nhom11_DuBaoDienNang_GiuaKy |
 
@@ -254,7 +254,7 @@ Thành viên:
 
 | Họ tên | MSSV | Vai trò | GitHub cá nhân | Tỉ lệ đóng góp |
 |---|---|---|---|---|
-| Cao Ngọc Hân | 3124411083 | Nhóm trưởng; dữ liệu, EDA, gom cụm, đóng gói | https://github.com/miuca13 | 34% |
+| Cao Ngọc Hân | 3124411083 | Nhóm trưởng, phân công, kiểm tra tiến độ; dữ liệu, EDA, gom cụm, đóng gói | https://github.com/miuca13 | 34% |
 | Trần Đỗ Khánh Linh | 3124411151 | Thiết kế thực nghiệm, baseline, phân tích sai số, gộp báo cáo, poster | https://github.com/L83y12 | 33% |
 | Nguyễn An Nhung | 3124411203 | Bài toán, đặc trưng, mô hình, demo, slide | https://github.com/nguyenannhung9-afk | 33% |
 
