@@ -1,6 +1,6 @@
 """H25 – Kiểm tra chéo (Hân): chạy lại từ đầu 03_features, 05a–05e, 05_models của Nhung.
 
-Tác giả: Cao Ngọc Hân (Nhóm 11). Ngày tạo: 20/11/2026. Viết cùng Claude.
+Tác giả: Cao Ngọc Hân (Nhóm 11). Ngày tạo: 20/11/2026.
 
 Cách làm (theo quy định kiểm tra chéo 17/11 và quy tắc ngày 20/11):
 - Không sửa, không commit notebook của Nhung. Script tạo một git worktree TẠM từ origin/main mới nhất,

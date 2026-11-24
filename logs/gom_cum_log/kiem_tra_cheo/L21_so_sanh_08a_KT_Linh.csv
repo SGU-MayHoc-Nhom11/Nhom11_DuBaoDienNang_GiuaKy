@@ -1,0 +1,15 @@
+﻿noi_dung,so_trong_bao_cao_hoac_slide,so_trong_nguon,lech,ket_luan
+Bảng 4.2: Silhouette k = 2 … 8 (bang_chon_k.csv),"0,2348; 0,1444; 0,1451; 0,1133; 0,1134; 0,1145; 0,1172","0,2348; 0,1444; 0,1451; 0,1133; 0,1134; 0,1145; 0,1172",0,Khớp
+"Bảng 4.2: Davies–Bouldin k = 2, 3","1,751; 1,921","1,751; 1,921",0,Khớp
+"Bảng 4.2: ARI nhỏ nhất k = 2, 3, 7, 8","0,992; 0,997; 0,625; 0,609","0,992; 0,997; 0,625; 0,609",0,Khớp
+Bảng 4.2: inertia k = 2 và k = 8,12.996; 8.990,12.996; 8.990,0,Khớp
+Bảng 4.2: cụm nhỏ nhất (ngày) k = 2 … 8,396; 282; 138; 103; 34; 32; 31,396; 282; 138; 103; 34; 32; 31,0,Khớp
+Bảng 4.3: số ngày hai cụm,672; 396,672; 396,0,Khớp
+Bảng 4.3: kWh/ngày trung bình và độ lệch chuẩn,"20,20; 6,30; 36,45; 8,10","20,20; 6,30; 36,45; 8,10",0,Khớp
+Bảng 4.3: công suất giờ đỉnh và nền đêm 0–5h,"1,53; 2,82; 0,43; 0,62","1,53; 2,82; 0,43; 0,62",0,Khớp
+Bảng 4.3: tỷ lệ cuối tuần,"18,8; 44,2","18,8; 44,2",0,Khớp
+Bảng 4.3: tỷ lệ mùa Đông / Xuân / Hè / Thu của cụm 1,"11,9; 25,9; 37,2; 25,0","11,9; 25,9; 37,2; 25,0",0,Khớp
+Bảng 4.3: tỷ lệ mùa của cụm 2,"43,7; 25,0; 5,1; 26,3","43,7; 25,0; 5,1; 26,3",0,Khớp
+PCA: hai thành phần đầu (tom_tat.json),"36,8; 12,9; 49,7","36,8; 12,9; 49,7",0,Khớp
+Số ngày Train đủ 24 giờ,1.068,1.068,0,Khớp
+Chạy lại notebook 08a,—,—,—,"Không chạy lại; đọc chéo bang_chon_k.csv, mo_ta_cum_k2.csv, tom_tat.json. Nhung đã chạy lại 08a ngày 18/11 (log _KT_Nhung)"

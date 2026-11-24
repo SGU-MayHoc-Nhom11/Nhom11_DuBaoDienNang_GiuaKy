@@ -1,0 +1,24 @@
+﻿noi_dung,so_trong_bao_cao_hoac_slide,so_trong_nguon,lech,ket_luan
+Bảng 7 (trang 19): RMSE Train của 7 mô hình (bang_train_cv_test_rmse.csv),"0,6955; 0,9851; 0,6021; 0,1999; 0,4144; 0,3453; 0,4697","0,6955; 0,9851; 0,6021; 0,1999; 0,4144; 0,3453; 0,4697",0,Khớp
+Bảng 7: RMSE CV-Train của 7 mô hình,"0,6841; 0,9414; 0,5933; 0,5573; 0,5370; 0,5814; 0,5294","0,6841; 0,9414; 0,5933; 0,5573; 0,5370; 0,5814; 0,5294",0,Khớp
+Bảng 7: RMSE Test của 6 mô hình đã chấm Test,"0,6282; 0,8411; 0,5471; 0,4841; 0,4781; 0,4750","0,6282; 0,8411; 0,5471; 0,4841; 0,4781; 0,4750",0,Khớp
+"Bảng 8 (trang 21): RMSE OOF theo mùa, cuối tuần, tứ phân vị (notebook 06, output ô 13 và 15)","0,6062; 0,5456; 0,4483; 0,5418; 0,6172; 0,4944; 0,2853; 0,4393; 0,4557; 0,8074","0,6062; 0,5456; 0,4483; 0,5418; 0,6172; 0,4944; 0,2853; 0,4393; 0,4557; 0,8074",0,Khớp
+Bảng 8: độ lệch trung bình theo tứ phân vị,"-0,208; -0,282; -0,071; 0,410","-0,208; -0,282; -0,071; 0,410",0,Khớp
+Trang 22: RMSE từng fold của XGBoost tối ưu (day6_fold_rmse_cv_train.csv),"0,5745; 0,6037; 0,4849; 0,5355; 0,4483","0,5745; 0,6037; 0,4849; 0,5355; 0,4483",0,Khớp
+Trang 22: độ lệch chuẩn 5 fold của XGBoost tối ưu,"0,0635","0,0635",0,Khớp
+Trang 22: độ lệch chuẩn nhãn Test và CV validation gộp,"0,803; 0,895","0,803; 0,895",0,Khớp
+"Trang 19, 22, 24: giảm RMSE Test so với Naive t-1 và Linear Regression","24,4; 13,2","24,4; 13,2",0,Khớp
+"Trang 22, 24: XGBoost tối ưu hơn RF tinh chỉnh ở CV và Test","0,0076; 0,0031","0,0076; 0,0031",0,Khớp
+Bảng 6 (trang 17): Pearson và Spearman của Global_intensity và Sub_metering_2,"0,9994; 0,9981; 0,4402; 0,1876","0,9994; 0,9981; 0,4402; 0,1876",0,Khớp
+"Trang 15, 16: đỉnh tối, đáy, đỉnh sáng, cuối tuần, mùa","1,899; 0,444; 1,502; 1,234; 1,418; 0,727","1,899; 0,444; 1,502; 1,234; 1,418; 0,727",0,Khớp
+Trang 18: K-Means k = 2 (08a),"0,2348; 1,751; 1.068; 672; 396; 20,20; 36,45","0,2348; 1,751; 1.068; 672; 396; 20,20; 36,45",0,Khớp
+Trang 5: thống kê mô tả 7 cột đo (raw_describe.csv),"1,092; 11,122; 240,84; 4,628; 6,458","1,092; 11,122; 240,84; 4,628; 6,458",0,Khớp
+"Trang 5, 6, 9: số dòng, số phút thiếu",2.075.259; 25.979; 7.226; 34.588; 431; 411,2.075.259; 25.979; 7.226; 34.588; 431; 411,0,Khớp
+"Trang 11: chuỗi lọc dòng, tính lại từ data/processed/features.csv bằng cách làm của src/split.py",34.588; 168; 432; 171; 33.817,34.588; 168; 432; 171; 33.817,0,Khớp
+Trang 13: số dòng fit và validation của 5 fold,4.260 → 21.288; 4.257,day6_fold_rmse_cv_train.csv: n_fit 4260 … 21288; n_val 4257,0,Khớp
+Trang 14: cấu hình được chọn,"XGBoost 0,05; 6; 100 cây; RF depth 12, leaf 5, features 0,5",05c bang_cau_hinh_train_valid.csv (C03); 05d bang_cau_hinh.csv (hạng 1),0,Khớp
+"Trang 8, Hình 1 (pipeline)",Ô 4: “GridSearchCV chọn XGBoost theo RMSE”; ô 5 không có Random Forest tinh chỉnh; ô 6 không có phân tích sai số OOF,"Bản N11 mới (commit 320e7d0, 23/11 23:41): ô 4 có RF (24) và XGBoost (8) và chốt XGBoost tối ưu; ô 5 có RF tinh chỉnh; ô 6 có phân tích OOF",khác nội dung,Chưa khớp: cần thay hình trang 8 bằng bản mới
+Cột “RMSE Train” ở Bảng 7 và Bảng 9,"Fit toàn Train (0,1999; 0,4144; 0,3453; 0,4697)",Bảng 4.7 trong báo cáo (fit toàn Train); Bảng 4.6 dùng Train trung bình fold,0,Khớp với Bảng 4.7; nên ghi chú dưới bảng
+Trang 17 và trang 5: điện áp và đơn vị,“~240 V”; Global_reactive_power đơn vị kW,báo cáo: quanh 241 V; eda_00_thong_ke_phut.csv: kVAR,lệch nhỏ,Nên sửa cho khớp
+Trang 18: trích dẫn [12],[12] k-means++ đặt cạnh “thử k = 2…8”,"k-means++ là cách khởi tạo tâm, không phải cách chọn k",—,Nên đặt [12] cạnh chỗ nói khởi tạo
+File được kiểm,"mission_2311/DuBaoDienNang_mayhoc.pptx (25 trang, lưu 24/11 00:23)","slides/Slide_CK_Nhung.pptx khác ở trang 5, 6, 9, 11, 14, 15, 16, 17, 20, 22",—,Slide không chạy được nên không có log chạy; đọc chéo từng số
