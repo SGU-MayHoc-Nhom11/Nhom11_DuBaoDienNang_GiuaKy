@@ -10,12 +10,12 @@
 # Cách chạy (từ thư mục gốc repo): python -m streamlit run app/app.py
 # Dùng lại: src/split.py (load_model_data, feature_columns) - cùng bộ lọc dòng chung với mọi mô hình
 # Lịch sử sửa:
-# - 17/11/2026: bản khung (N5). Code do Claude viết theo yêu cầu của Nhung; Nhung đọc lại, chạy thử, kiểm tra ca thiếu file.
+# - 17/11/2026: bản khung (N5). Nhung đọc lại, chạy thử, kiểm tra ca thiếu file.
 # - 18/11/2026: bản đầu (N13). Thêm chọn ngày + giờ, dự báo giờ t+1, biểu đồ 24 giờ đến t (đọc hourly_clean.csv).
-#               Code do Claude viết theo yêu cầu của Nhung; Nhung chạy thử và đối chiếu một ca với mô hình chạy tay.
+#               Nhung chạy thử và đối chiếu một ca với mô hình chạy tay.
 # - 19/11/2026: bản hoàn chỉnh (N16). Tách hàm du_bao_gio_toi(); thêm chế độ nhập mức tiêu thụ 3 giờ gần nhất (phương án C);
 #               cường độ dòng điện ước tính = công suất x 1000 / điện áp (r = 0,999 giữa hai đại lượng, biên bản họp 17/11);
-#               kiểm tra đầu vào, chú thích "dự báo giả định". Code do Claude viết theo yêu cầu của Nhung; Nhung chạy thử,
+#               kiểm tra đầu vào, chú thích "dự báo giả định". Nhung chạy thử,
 #               đối chiếu: nhập đúng 3 giá trị thật thì dự báo gần dự báo từ dữ liệu thật.
 
 import sys

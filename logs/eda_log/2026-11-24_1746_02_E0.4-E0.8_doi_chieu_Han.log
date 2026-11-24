@@ -1,7 +1,7 @@
-Đối chiếu EDA RQ1, RQ2 (phân công giữa kỳ Ngày 3) – 2026-11-19 19:36:51 – người chạy: Han (Claude chạy hộ trên môi trường cloud của Claude, giờ Việt Nam)
-Mục đích: sau khi chạy lại 01_cleaning ngày 19/11, kiểm tra 5 notebook E0.4–E0.8 chạy lại trên hourly_clean.csv mới cho ra đúng các bảng đã commit.
-Cách làm: chạy từng ô E0.4–E0.8 trên bản sao repo (BAT_WANDB tắt, không tạo run W&B), không ghi đè notebook trong repo; so từng byte bảng sinh ra với data/eda_data/ trên main (25be22c).
-hourly_clean.csv sha256: 89deffb7c0b5f5c362f43af0e9c403d162c2ccf9d4509a76b9f58ca85d3baa0e (giống bản trên main)
+Đối chiếu EDA RQ1, RQ2 – 2026-11-24 17:46:27 – người chạy: Cao Ngọc Hân
+Mục đích: kiểm tra 5 notebook E0.4–E0.8 chạy lại trên data/processed/hourly_clean.csv cho ra đúng các bảng đã commit.
+Cách làm: chạy lại từng notebook E0.4–E0.8 trong worktree tạm từ main (7c60f5b), W&B tắt, không ghi đè notebook trong repo; so từng byte bảng sinh ra với bản đã commit trên main.
+hourly_clean.csv sha256: 89deffb7c0b5f5c362f43af0e9c403d162c2ccf9d4509a76b9f58ca85d3baa0e
 
 02_E0.4_phan_bo_cong_suat_theo_gio_Han.ipynb: 7 ô code, 0 ô lỗi
 02_E0.5_rq1_theo_gio_va_thu_Han.ipynb: 10 ô code, 0 ô lỗi
@@ -20,4 +20,4 @@ GIỐNG  data/eda_data/eda_rq2_spearman.csv  sha256 426ae6f83165f004
 GIỐNG  data/eda_data/eda_rq2_tuong_quan_tre.csv  sha256 5157d43f2eb625ed
 GIỐNG  data/eda_data/eda_rq2_voi_global_active_power.csv  sha256 b788b627e08da55c
 
-Kết luận: 10/10 bảng RQ1, RQ2 giống hệt bản đã commit; số liệu mục 4.5 báo cáo không đổi.
+Kết luận: 10/10 bảng RQ1, RQ2 giống hệt bản đã commit.

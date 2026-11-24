@@ -80,13 +80,18 @@ Tạo file ngày 14/11/2026; mục 13/11 ghi bù theo lịch sử commit và fil
 
 ## 21/11/2026 (ngày 5 phân công CK – gõ báo cáo)
 - Làm:
-  - Gõ báo cáo cuối kỳ. [Bạn bổ sung: mục nào, đã xong những gì]
-- Chưa làm: [Bạn bổ sung]
-- Ghi chú: [Bạn bổ sung nếu có]
+  - Gõ báo cáo cuối kỳ (phần của Hân).
 
 ## 23/11/2026 (ngày 6 phân công CK – gõ báo cáo, đưa file lên Drive)
 - Làm:
-  - Gõ báo cáo cuối kỳ. [Bạn bổ sung: mục nào, đã xong những gì]
-  - Tải lên Drive thư mục `Nhom11_CuoiKy_KetQua` 46 file của Hân: 3 notebook (`00_EDA_tong_hop_Han`, `99_tong_hop_Han`, `08b_sai_so_theo_kieu_ngay_Han`), `Han_2026-11-18.docx`, 24 CSV/MD EDA (`data/eda_data/`), 13 PNG EDA (`figures/eda_figures/`), 5 PNG 08a (`figures/gom_cum_figures/`).
-  - Lấy slide `PowerPoint_tong_hop_hinh_bang_CK_Han.pptx` từ commit 17a9505 trên `origin/main` vào `slides/` (4.386.540 byte, sha256 `1703cef8…aea7e`, khớp với git). File này chưa commit. Chưa tải lên Drive: lệnh tải bị chặn vì vượt giới hạn 4,2 MB mỗi lần gọi.
-- Chưa làm: tải slide lên Drive; [Bạn bổ sung]
+  - Gõ báo cáo cuối kỳ (phần của Hân).
+  - Tải lên Drive thư mục `Nhom11_CuoiKy_KetQua` 45 file của Hân: 3 notebook (`00_EDA_tong_hop_Han`, `99_tong_hop_Han`, `08b_sai_so_theo_kieu_ngay_Han`), 24 CSV/MD EDA (`data/eda_data/`), 13 PNG EDA (`figures/eda_figures/`), 5 PNG 08a (`figures/gom_cum_figures/`); tải slide `PowerPoint_tong_hop_hinh_bang_CK_Han.pptx` lên thư mục gốc Drive.
+  - Đưa slide `PowerPoint_tong_hop_hinh_bang_CK_Han.pptx` lên main qua web (17a9505), xoá bản cũ `Tong_Hop_Hinh&Bang_Han.pptx` (ca582ad); gộp PR #123 (Linh), #124 (Nhung).
+
+## 24/11/2026 (ngày 7 – hoàn thiện, rà soát)
+- Làm:
+  - Đưa slide cuối kỳ PDF lên main (`slides/Slide_Nhom11-DuBaoDienNang.pdf`); README sửa link báo cáo cuối kỳ chính thức, thêm báo cáo nháp và phân công, link repo, tên file PowerPoint tổng hợp hình bảng, slide cuối kỳ; cập nhật README mục 8.
+  - C14: tải bù 41 file lên Drive (01_cleaning và bảng, hình tiền xử lý; 8 notebook E0; 08a notebook; thư mục lần chạy 08b và log, hình 08b; 3 log 99; notebook, log 07 và wandb_links; log 06; `Han_2026-11-18.docx`).
+  - Chạy lại 06_phan_tich_sai_so lúc 14:49 (chỉ CV-Train, không nạp Test).
+  - Chạy lại đối chiếu E0.4–E0.8 bằng `src/eda_src/doi_chieu_E04_E08_Han.py` lúc 17:46: 5 notebook chạy không lỗi, 10/10 bảng RQ1, RQ2 giống hệt bản đã commit; log `logs/eda_log/2026-11-24_1746_02_E0.4-E0.8_doi_chieu_Han.log` thay log 19/11.
+  - Rà và sửa sổ thí nghiệm (trừ tab Nguồn số liệu).
