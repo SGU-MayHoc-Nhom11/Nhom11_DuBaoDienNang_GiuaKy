@@ -1,13 +1,10 @@
 # Nhóm 11 – Dự báo công suất tiêu thụ điện năng hộ gia đình
 
-Thành viên:
+## Nguồn dữ liệu
 
-| Họ tên | MSSV | Vai trò | GitHub cá nhân |
-|---|---|---|---|
-| Cao Ngọc Hân | 3124411083 | Nhóm trưởng; dữ liệu, EDA, gom cụm, đóng gói | https://github.com/miuca13 |
-| Trần Đỗ Khánh Linh | 3124411151 | Thiết kế thực nghiệm, baseline, phân tích sai số, gộp báo cáo, poster | https://github.com/L83y12 |
-| Nguyễn An Nhung | 3124411203 | Bài toán, đặc trưng, mô hình, demo, slide | https://github.com/nguyenannhung9-afk |
-
+- *Individual Household Electric Power Consumption* – Hebrail & Bérard (2012), UCI Machine Learning Repository. DOI `10.24432/C58K54`, giấy phép CC BY 4.0. Hân tải ngày 30/10/2026.
+- ZIP trong `data/raw/` (19,68 MB), SHA-256 `9f84b46ade8a2d8e1286ec4b2b6c2987a45a755c59f263be3b3b3d10dfbda3ff`. Giải nén ra `household_power_consumption.txt` (126,80 MB, không đưa lên GitHub), SHA-256 `4259c9d7ece5dbee9ab8d53682baac68d791c864f0f64a52b4043cb3b90894b7`.
+- 2.075.259 dòng, 9 cột, mỗi phút từ 16/12/2006 17:24 đến 26/11/2010 21:02. Xem `data/mo_ta_goc_data/raw_data_info.md`.
 
 ## 1. Bài toán
 
@@ -246,17 +243,21 @@ Trình duyệt mở `http://localhost:8501`. Chọn ngày và giờ t để xem 
 
 Người kiểm tra chạy lại notebook của người khác trên máy mình từ `main` mới nhất, không commit notebook của người khác; log để trong `logs/<bước>_log/kiem_tra_cheo/` với đuôi `_KT_<Tên>`, nhận xét ghi ở tab Kiểm tra chéo của sổ thí nghiệm. Ví dụ `src/tong_hop_src/kiem_tra_cheo_H25_Han.py` chạy lại 03, 05a–05e, 05_models trong một git worktree tạm và ghi bảng so sánh `logs/mo_hinh_log/kiem_tra_cheo/H25_so_sanh_KT_Han.csv`.
 
-## 7. Nguồn dữ liệu
-
-- *Individual Household Electric Power Consumption* – Hebrail & Bérard (2012), UCI Machine Learning Repository. DOI `10.24432/C58K54`, giấy phép CC BY 4.0. Hân tải ngày 30/10/2026.
-- ZIP trong `data/raw/` (19,68 MB), SHA-256 `9f84b46ade8a2d8e1286ec4b2b6c2987a45a755c59f263be3b3b3d10dfbda3ff`. Giải nén ra `household_power_consumption.txt` (126,80 MB, không đưa lên GitHub), SHA-256 `4259c9d7ece5dbee9ab8d53682baac68d791c864f0f64a52b4043cb3b90894b7`.
-- 2.075.259 dòng, 9 cột, mỗi phút từ 16/12/2006 17:24 đến 26/11/2010 21:02. Xem `data/mo_ta_goc_data/raw_data_info.md`.
 
 ## 8. Nguồn hỗ trợ
 
 - Claude, ChatGPT, Gemini và NotebookLM được dùng hỗ trợ trình bày, rà soát câu chữ, tra cứu cú pháp và khái niệm, tóm tắt tài liệu, và kiểm tra chéo tính nhất quán giữa báo cáo, mã nguồn và Experiment Log.
 - Toàn bộ số liệu do mã nguồn nhóm tính, AI không tạo dữ liệu hay kết quả thực nghiệm.
 - Nội dung được kiểm tra lại và người thực hiện chịu trách nhiệm về phần mình nộp.
+
+Thành viên:
+
+| Họ tên | MSSV | Vai trò | GitHub cá nhân | Tỉ lệ đóng góp |
+|---|---|---|---|---|
+| Cao Ngọc Hân | 3124411083 | Nhóm trưởng; dữ liệu, EDA, gom cụm, đóng gói | https://github.com/miuca13 | 34% |
+| Trần Đỗ Khánh Linh | 3124411151 | Thiết kế thực nghiệm, baseline, phân tích sai số, gộp báo cáo, poster | https://github.com/L83y12 | 33% |
+| Nguyễn An Nhung | 3124411203 | Bài toán, đặc trưng, mô hình, demo, slide | https://github.com/nguyenannhung9-afk | 33% |
+
 
 ## 9. Tài liệu tham khảo
 
